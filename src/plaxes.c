@@ -29,6 +29,7 @@ void P_ax(float zmi,
           char *text,
           int isix) {
    extern float P_dashplits,P_angle,P_sx,P_sy,P_symhig,P_ppmm,P_xangle,P_xorig, P_yangle;
+   extern float P_red,P_green,P_blue;
    extern int P_precision;
    double z,d,fl,p,q,r,rverse,sk,skd,skip,ssx,zmax,zmin,zmk,strpos;
    float symwid=plsize("0")*P_ppmm,zero,symw,symh,long_tick,short_tick;
@@ -171,15 +172,15 @@ L48: // plotting of axis segment
             }
             if (gr && strpos!=P_xorig) {               // plotting of grid line
                P_yangle=aang;
-               P_push(P_dashplits);
-               P_dashplits=P_ppmm*.1;
                P_set();
                p=fabs(alen)*P_ppmm/(amax-amin);
+               // reduce color intensity to 25%
+               plcolor(1-(1-P_red)/4, 1-(1-P_green)/4, 1-(1-P_blue)/4);
                plu(strpos,(amax-aorig)*p);
-               plot(strpos,(amin-aorig)*p,1515);
+               pld(strpos,(amin-aorig)*p);
                P_yangle=zang+90;
-               P_dashplits=P_pop();
                P_set();
+               plcolor(1-(1-P_red)*4, 1-(1-P_green)*4, 1-(1-P_blue)*4);
             }
          }
          plu(strpos,0);     // go back to axis
