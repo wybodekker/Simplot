@@ -15,5 +15,6 @@
 010108: The problem is: plinit is programmed such that you can change PS into PSL
 	and leave A4 there. But if you replace A4 with 210,297 you need to swap
 	the two numbers after changging from PS to PSL. This is counterintuitive.
+030408:	doc/{plfill,plfunc,plhiss}.c generate wrong eps bounding boxes
 
 $Id$
