@@ -200,8 +200,7 @@ void plinit(int drvr,char *file,
     xv_set(canvas_paint_window(P_canvas),
         WIN_EVENT_PROC,         P_event, // see definition in P_event.h and simplot.h
         WIN_CONSUME_EVENTS,
-            LOC_DRAG, WIN_ASCII_EVENTS, WIN_MOUSE_BUTTONS,
-            NULL,
+           KBD_USE, KBD_DONE, LOC_WINENTER, LOC_DRAG, WIN_ASCII_EVENTS, WIN_MOUSE_BUTTONS, NULL,
         NULL);
     P_menu=xv_create(0,MENU,
       MENU_TITLE_ITEM, "Simplot",
