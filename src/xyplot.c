@@ -57,13 +57,20 @@ int print_coef=FALSE;
 float dot=1;
 double *polcoef;
 
-void setpoly(int i) {
-   if (i>=ipoln)
-      plmess("Not enough points for %d degree polynomial!",i);
-   else {
-      poldeg=i;
-      polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
+int setpoly(int i) {
+   int j;
+   if (i>=ipoln) {
+      j = ipoln - 1;
+      plmess("Polynomial degraded from %d to %d",i,j);
+   } else {
+      j = poldeg = i;
    }
+   if ( j >50 ) {
+      j = 50; // the maximum for simplot
+      plmess("Polynomial degraded to %d (the maximum)\n",j);
+   }
+   polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
+   return j;
 }
 
 void print_help(void) {
@@ -77,7 +84,7 @@ void print_help(void) {
       "-x <string> text for the x-axis\n"
       "-y <string> text for the y-axis\n"
       "-t <string> caption for the picture\n"
-      "-p <string> plot in_file\n"
+      "-p <string> plot file name (default: xyplot)\n"
       "-X <n>      length of the x-axis in mm (default: 120)\n"
       "-Y <n>      length of the y-axis in mm (default: 120)\n"
       "-d <n>      fit polynomial of degree n through the points\n"
@@ -114,7 +121,7 @@ void extrema(void) {
 void pldraw(void) {
    extern float xmin_cur,ymin_cur,xmax_cur,ymax_cur,*x,*y;
    extern int n,poldeg,conn;
-   int i,j;
+   int i,j,poldeg_now;
    float s,ss,d,xx;
    void (*pl)(float x, float y);
    if (xmin_cur==xmax_cur||ymin_cur==ymax_cur) {
@@ -124,17 +131,21 @@ void pldraw(void) {
       ymax_cur=ymax;
    }
 
-   if (plget(PLOTTER)==X) {
-      plpage();
-      plfcolor(LightYellow);
-      plset(RECTFILL,TRUE);
-   }
+   if (plget(PLOTTER) == X) plpage();
+
+   // light yellow background
+   plfcolor(LightYellow);
+   plset(RECTFILL,TRUE);
    plrectm(0,0,xl,yl);
    plset(RECTFILL,FALSE);
+
+   // axes
    plset(XGRID,grid);
    plset(YGRID,grid);
    plaxes(xmin_cur,ymin_cur,xmax_cur,ymax_cur,xl,yl,xtext,ytext,text);
    plclipm(0,0,xl,yl);
+
+   // data
    ifirst=odd?1:0;
    idel=(even||odd)?2:1;
    if (stickmode) {
@@ -207,8 +218,8 @@ void pldraw(void) {
             ipoln++;
          }
          print_coef=TRUE;
-         setpoly(poldeg);
-         plpoly(x+ipol1,y+ipol1,ipoln,poldeg,xmin_cur,xmax_cur,DOWN);
+         poldeg_now = setpoly(poldeg);
+         plpoly(x+ipol1,y+ipol1,ipoln,poldeg_now,xmin_cur,xmax_cur,DOWN);
          for (s=ss=xx=i=0;i<n;i++) {
             d=plpolv(x[i])-y[i];
             s+=d;
@@ -221,7 +232,7 @@ void pldraw(void) {
          d=sqrt(ss-s*s/n)/(n-1);
          plformat(.5,3.5,"Delta_max_=%g sd=%g (%.3g%% of the range)",xx,d,d*100/(ymax-ymin));
          if (print_coef)
-            for (i=0;i<=poldeg;i++) {
+            for (i=0;i<=poldeg_now;i++) {
                plformat(.5,.5-i-i,"%2d %+#8e",i,*(polcoef+i));
                printf("%2d %+#8e\n",i,*(polcoef+i));
             }
@@ -419,11 +430,12 @@ void plevent(float xpointer,float ypointer,int key) {
          exit(0);
       case 'r':		// calculate residuals
          if (!residuals) {
-            if (!poldeg) {
+            int poldg = poldeg;
+            if (!poldg) {
                plmess("No polynomial defined");
                break;
             }
-            poldeg=0;
+            poldg=0;
             for (i=0;i<n;i++)
                y[i]-=plpolv(x[i]);
             residuals=TRUE;
@@ -486,7 +498,7 @@ void plevent(float xpointer,float ypointer,int key) {
                   break;
                area+=y[i];
             }
-            plmess("x=%.9g y=%.9g area=%.4g y(x)=%.4g",
+            plmess("x=%.9g y=%.9g area=%.9g y(x)=%.9g",
                    xpointer,ypointer,area,plpolv(xpointer));
          } else if (expanding) {
             plrect(xmin_cur,ymin_cur,xmax_cur,ymax_cur);  // replot previous rect, erasing it
@@ -566,7 +578,6 @@ int main(int argc, char *argv[]) {
             case 'd':
                poldeg=atoi(argv[i+1]);
                sprintf(numstring,"%d",poldeg);
-               polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
                i+=2;
                continue;
             case 'D':
