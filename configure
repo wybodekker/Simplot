@@ -24,13 +24,16 @@ REMOVE= \
 # use perl to remove:
 remove=perl -e '$$_=shift; unlink if $(REMOVE)'
 
-all:  lib simplter simpltps simplot xyplot manpages
+all:  lib simplter simpltps simplot xyplot simple manpages
 
 lib: src
 	cd src; make lib
 
 simplot: lib src/simplot.c
 	cd src; make ot
+
+simple: lib src/simple.c
+	cd src; make si
 
 xyplot: lib src/xyplot.c
 	cd src; make xy
@@ -163,6 +166,7 @@ er: ../bin/simplter
 ps: ../bin/simpltps
 ot: ../bin/simplot
 xy: ../bin/xyplot
+si: ../bin/simple
 lib: ../lib/libsimplot.a
 
 ../lib/libsimplot.a: $(OBJ)
@@ -171,6 +175,7 @@ lib: ../lib/libsimplot.a
 
 ../bin/simplot:  simplot.o  lib; gcc -o $@ simplot.o  $(LDFLAGS)
 ../bin/xyplot:   xyplot.o   lib; gcc -o $@ xyplot.o   $(LDFLAGS)
+../bin/simple:   simple.o   lib; gcc -o $@ simple.o   $(LDFLAGS)
 ../bin/simpltps: simpltps.o lib; gcc -o $@ simpltps.o $(LDFLAGS)
 ../bin/simplter: simplter.o lib; gcc -o $@ simplter.o $(LDFLAGS)
 
