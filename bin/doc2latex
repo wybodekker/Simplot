@@ -1,0 +1,185 @@
+#!/usr/bin/perl -w
+use vars qw($d);
+
+@ARGV=('simplot.doc','program.doc','xyplot.doc',glob('pl*.doc'));
+open(OUT,">manual.tex") or die "could not open $file.html\n";
+print OUT <<'EOF';
+\documentclass[a4page,english,twoside]{article}
+\usepackage{multicol,fancyhdr,longtable,txfonts,ctable,colortbl,graphicx,hyperref}
+
+\usepackage[verbose,
+            dvips=false,pdftex=false,vtex=false,
+            a4paper,
+            text={160mm,62\baselineskip},
+            foot=2\baselineskip,
+            left=25mm,
+            twosideshift=-7.5mm,
+            twoside
+           ]{geometry}
+
+\definecolor{pink}{rgb}{1,.8,.8}
+\definecolor{lightblue}{rgb}{.8,.8,1}
+\newcommand{\pink}[1]{\multicolumn{1}{>{\columncolor{pink}}l}{#1}}
+\newcommand{\lightblue}[1]{\multicolumn{1}{>{\columncolor{lightblue}}l}{#1}}
+\author{Wybo Dekker\\\texttt{wybo@dekkerdocumenten.nl}}
+\title{{\Huge simplot} -- a plot package for C\\including an interpreter}
+\hypersetup{a4paper,colorlinks=true}
+\pagestyle{fancy}
+\fancyhead[RO,LE]{\textsl{SIMPLOT -- THE MANUAL}}
+
+\parskip2ex
+\parindent0pt
+\begin{document}
+\pagenumbering{alph}\setcounter{page}{0}
+\maketitle
+\newpage
+\mbox{}\thispagestyle{empty}
+\newpage
+\pagenumbering{arabic}\setcounter{page}{2}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\columnsep=10mm
+\begin{multicols}{3}
+\parskip-1ex
+\columnseprule=.2pt
+\tableofcontents
+\end{multicols}
+\newpage
+EOF
+
+$intab=$name=$see=0;
+while(<>) {
+  next if /\$Id/;
+  chomp;
+  replace();
+  #s|\\item|<li>|;
+  s|^UL$|\\begin{itemize}|;		# unordered list
+  s|^ENDUL$|\\end{itemize}|;
+  s|^OL$|\\begin{enumerate}|;		# ordered list
+  s|^ENDOL$|\\end{enumerate}|;
+  s|^DL$|\\begin{description}|;		# description list
+  s|^ENDDL$|\\end{description}|;
+
+  /^$/ and do {
+    #print OUT "<p>\n";
+  },next;
+  /^NAME/ and do {
+    s|^NAME\s+||;
+    print OUT "\\newpage\\section[$_]{\\hypertarget{$_}{$_} - ";
+    $name=$_;
+  },next;
+  /^SHORT/ and do {
+    s|^SHORT\s+||;
+    print OUT "$_}\n";
+  },next;
+  /^TYPE/ and do { 
+    ($d,$return)=split;
+  },next;
+  /^GIF / and do {
+    s|^GIF (.*)|\n\n\\includegraphics[scale=.8]{images/$1}\n\n|;
+    print OUT;
+  },next;
+  /^FILE / and do {
+    s|^FILE ||;
+    verbatim("$_");
+  },next;
+  /^ARG/ and do {
+    $intab or ptabhead();
+    $intab=1;
+    s|^ARG\s*||;
+    $line=join('&',split(/\s+/,$_,5));
+    print OUT "$line\\NN\n";
+  },next;
+  /^KEYSTROKES/ and do {
+    print OUT "\\subsection{KEYSTROKES}\n";
+  },next;  
+  /^OPTIONS/ and do {
+    print OUT "\\subsection{OPTIONS}\n";
+  },next;  
+  /^DESCRIPTION/ and do {
+    $intab and ptabtail();
+    $intab=0;
+  },next;  
+  /^EXAMPLES/ and do {
+    print OUT "\\subsection{Examples}\n";
+  },next;
+  /^SEE / and do {
+    print OUT "\\subsection{See also}\n";
+    $see=1;
+  },next;
+  /^SEEEX$/ and do {
+    $see or print OUT $see ? "\\\\" : "\\subsection{See also}\n";
+    print OUT "(for examples:)\n";
+  },next;
+  /^PAR$/ and do {
+    print OUT "\n\n";
+  },next;
+  /^TAB (.*)/ and do {
+    print OUT "\n\n\\begin{longtable}{\@{}$1\@{}}\n";
+    while (<>) {
+      last if /^ENDTAB/;
+      replace();
+      if (s/\\b$//) {	# blue lines end in \b
+        s/^/\\rowcolor{lightblue}/;
+	s/\|/\&/g;
+      } else {		# blue cells start with \b:
+        s/\|\\b (\w+)/|\\lightblue{$1}/g;	# |\b -> <td bgcolor=lightblue>
+	s/\|/\&/g;				# |   -> <td>
+      }
+      s|$|\\NN|;
+      print OUT;
+    }
+    print OUT "\\end{longtable}\n\n";
+  },next;
+  /^VERB/ and do {
+    print OUT "\\begin{verbatim}\n";
+  },next;
+  /^ENDVERB/ and do {
+    print OUT "\\end{verbatim}\n";
+  },next;
+  /^USAGE/ and do {
+    s|^USAGE ||;
+    print OUT "\\subsection{USAGE}$_\n\\subsection{DESCRIPTION}\n";
+  },next;
+
+  print OUT "$_\n";
+}
+print OUT "\\end{document}\n";
+close OUT;
+system("mk --noview --noprint manual");
+
+sub ptabhead {
+  print OUT "\n\n\\begin{tabular}{\@{}lllll\@{}}\\FL\n".
+            "\\rowcolor{lightblue}parameter&type&units&description\\ML\n";
+}
+sub ptabtail {
+  print OUT "\\pink{returns:}&$return&&\\LL\n".
+            "\\end{tabular}\n\n".
+	    "\\subsection{Description}\n";
+}
+sub verbatim {
+  $file=shift;
+  open(FILE,$file) or die "$file not found\n";
+  print OUT "\\begin{verbatim}\n";
+  while(<FILE>) {
+    next if /\$Id/;
+    s|^#!\.\.|#!/usr|;
+    print OUT;
+  }
+  print OUT "\\end{verbatim}\n";
+  close FILE;
+}
+sub replace {
+  s/([_^#\$%&])/\\$1/g;
+  s/\\n /\\$&/;
+  s|\\this|\\textbf{$name}|g if $name;
+  s|\\arg\s+(\S+)|\\textbf{$1}|g;
+  s|\\rout\s+(\w+)|\\hyperlink{$1}{$1}|g;
+  s|\^(\d+)|\\textsuperscript{$1}|g;
+  s|\\dt\s+(\S+)|\\item\[$1]| and s|\\_| |g;
+  s|\\it\s+(\S+)|\\emph{$1}|g;
+  s|\\tt\s+(\S+)|\\texttt{$1}|g;
+}
+
+# $Id$
+
