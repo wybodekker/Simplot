@@ -5,7 +5,8 @@ ARG func(float,float)     float* uu   function of x and y to be traced
 ARG xmin,ymin,xmax,ymax   float  uu   in this window
 ARG resol                 float  mm   resolution (=stepsize)
 ARG grid                  float  mm   search grid's linedistance
-ARG ident                 char*  ---    marker to be plotted with the curve
+ARG ident                 char*  ---  marker to be plotted with the curve
+ARG linetype              int    ---  see \rout plot
 
 DESCRIPTION
 \this traces a function in the rectangle xmin,ymin,xmax,ymax.  For example:
@@ -17,7 +18,8 @@ and the centre at the origin. But, of course, pltrace is not the most
 efficient method for plotting a circle.
 
 \arg resol is the resolution of the plot in mm, i.e., the curve will be
-plotted in steps of \arg resol mm long.  \arg grid is the line-distance of
+plotted in steps of \arg resol mm long. It can not be set to less than 0.05 mm.
+\arg grid is the line-distance of
 an imaginary grid placed over the plotting area. It is used for searching
 starting points of (sub)curves.  If a (sub)curve happens to lie completely
 within a ``pixel'' of the grid, then it will not be found.
