@@ -32,7 +32,7 @@ char ytext[511]="";
 char in_file[255]="/tmp/XXXXXX";// taken from command line or, by default, created with mkstemp
 char out_file[255]="xyplot.txt";// in_file.txt or, if in_file was empty: xyplot.txt
 char bin_file[255]="xyplot.out";// in_file.out or, if in_file was empty: xyplot.out
-char plot_file[255]="xyplot";	// in_file.eps or, if in_file was empty: xyplot (plinit will hang-on the .eps)
+char plot_file[255]="";      	// in_file.eps or, if in_file was empty: xyplot (plinit will hang-on the .eps)
 char plot_command[255]="lpr ";
 char temp[511];
 char numstring[100]="";
@@ -59,6 +59,7 @@ int even=FALSE,odd=FALSE;
 int ifirst,idel;
 int print_coef=FALSE;
 int batch=FALSE;
+int leftdigits = 0;
 float dot=1;
 double *polcoef;
 
@@ -149,6 +150,11 @@ void pldraw(void) {
    plset(RECTFILL,TRUE);
    plrectm(0,0,xl,yl);
    plset(RECTFILL,FALSE);
+   // force room for leftdigits left of y-axis
+   plcolor(White); 
+   plum(0,0);
+   pldm(-(leftdigits+1)*plsize("0"),0);
+   plcolor(Black);
 
    // axes
    plset(XGRID,grid);
@@ -568,6 +574,10 @@ int main(int argc, char *argv[]) {
                grid=TRUE;
                i++;
                continue;
+            case 'l':
+               leftdigits = atoi(argv[i+1]);
+               i+=2;
+               continue;
             case 'x':
                strcpy(xtext,argv[i+1]);
                i+=2;
@@ -699,7 +709,8 @@ int main(int argc, char *argv[]) {
       fclose(tmp);
       if (!*text) strcpy(text,"standard input");
    } else {
-      strcpy(plot_file,in_file); // plinit will hang-on the .eps
+      if (*plot_file == 0)
+          strcpy(plot_file,*in_file ? in_file : "xyplot"); // plinit will attach the .eps or .pdf
       strcpy(out_file,in_file);
       strcat(out_file,".txt");
       strcpy(bin_file,in_file);
