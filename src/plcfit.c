@@ -3,7 +3,8 @@
 // see plcfit.f below
 // and acm 433, from which plcfit.f was derived
 
-#include <simplot.h>#include <math.h>
+#include <simplot.h>
+#include <math.h>
 // __________ plcfit __________
 
 void plcfit(double *x,double *y,int l,int ic)
