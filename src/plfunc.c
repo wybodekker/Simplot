@@ -31,13 +31,13 @@ L20:
    d2 = y2-y1;               // d2 is present dy, d1 is previous one
    dd = fabs(d2-d1);
    if (dd>=dg) {   // steps are too big: halve dx and try again
-      if (dx>1)   // unless dx is already 1 plit or less; then plot anyway
-      { dx /= 2;
+      if (dx>1) { // unless dx is already 1 plit or less; then plot anyway
+        dx /= 2;
          d1 /= 2;
          goto L20;
       }
-   } else if (dd<=dk)    // steps were too small. float dx and continue
-   { dx *= 2;
+   } else if (dd<=dk) {  // steps were too small. float dx and continue
+     dx *= 2;
       d1 *= 2;
    }
    P_p(x2,y2,ic);
@@ -46,6 +46,5 @@ L20:
 
    plclip(xloold,yloold,xhiold,yhiold);
 }
-
 
 // $Id$
