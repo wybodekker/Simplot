@@ -1,6 +1,10 @@
 #!/usr/bin/perl -w
 
-$install_directory='/usr/local'; # change this eventually
+$install_directory		= '/usr/local'	; # change this eventually
+$dots_per_inch			= 600		; # dots/inch for the printer
+$pixels_per_mm			= 1280/368	; # pixels/mm for the screen
+$printer_default_char_height	= 2		; # default symbol height for printer
+$screen_default_char_height	= 3		; # default symbol height for screen
 
 use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
 
@@ -10,7 +14,13 @@ for (qw/gs pnmcrop ppmtogif pdflatex convert/) {
 
 open(OUT,">include/simpltfn.h") or
    die "could not open include/simpltfn.h for writing: $!\n";
-print OUT "#define SIMPLOTFONTDIR \"$install_directory/simplot/fonts\"\n";
+print OUT <<EOF
+#define SIMPLOTFONTDIR "$install_directory/simplot/fonts"
+#define DOTSPERINCH $dots_per_inch. // dots/inch for the printer
+#define SCREEN_PIXELS_PER_MM $pixels_per_mm // pixels/mm for the screen
+#define SYMHIG (P_driver==X?$screen_default_char_height:$printer_default_char_height) // symbol height for printer and screen
+EOF
+;
 close OUT;
 
 mkdir('lib',0755);

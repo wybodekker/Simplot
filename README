@@ -13,9 +13,7 @@ Install as follows:
 
         tar xzf simplot-x.y.tar.gz
 	cd simplot-x.y
-	  # if you don't want to install in /usr/local, 
-	  # then edit the second line of configure
-        edit include/simpltsy.h, first few lines
+        edit ./configure, first paragraph
 	perl configure
 	make
 	make install  # as root
@@ -34,8 +32,8 @@ The plot routines
 Simplot is, in essence, a package of C plot routines. The first
 routine to be called is normally plinit. Plinit does the following:
 
-- It chooses the output format: either PostScript or X
-- It sets the output file (only necessary for PostScript)
+- It chooses the output format: either PostScripti, PDF or X
+- It sets the output file (only necessary for PostScript and PDF)
 - It sets the paper/window size
 - It sets the origin
 - It chooses the two fonts that can be used 
@@ -53,7 +51,7 @@ parameters from an ASCII file (a simplot script) and executes them.
 
 The manual pages
 ================
-Simplot is documented in html as well as a PDF document.
+Simplot is documented in html as well as a PDF document (manual.pdf).
 
 The install directory
 =====================
@@ -81,7 +79,6 @@ install:
          |
          |___doc        manual.pdf
          |
-         |___fonts	(font metric files and 3 files with PostScript 
-                         data for the Artist and Triplex fonts)
+         |___fonts	(font metric files)
 
 $Id$

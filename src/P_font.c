@@ -1,6 +1,5 @@
 #include <simpltsy.h>
 #include <string.h>
-#include <simpltfn.h>
 // __________ P_font __________
 // choose new font
 
