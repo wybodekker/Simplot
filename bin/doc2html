@@ -142,6 +142,7 @@ sub verbatim {
   close FILE;
 }
 sub replace {
+  s/<(.*?)>/&lt;$1&gt;/g;
   s|\\this|\\rout $name|g if $name;
   s|\\arg\s+(\w+)|<b>$1</b>|g;
   s|\\rout\s+(\w+)|<a href=$1.html>$1</a>|g;
