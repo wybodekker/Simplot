@@ -55,6 +55,13 @@ install:
 	cp -af doc/{images,*.html} $(INSTALLDIR)/simplot/html; \
 	cp -af fonts/* $(INSTALLDIR)/simplot/fonts;
 
+instbin:
+	mkdir -p $(INSTALLDIR)/{lib,include,bin}; \
+	cp -af lib/libsimplot.a $(INSTALLDIR)/lib; \
+	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
+	cp -af bin/simpl{ot,ter,tps} bin/{simman,xyplot} $(INSTALLDIR)/bin; \
+	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot;
+
 clean:
 	find . -type f -exec $(remove) {} \; 
 
