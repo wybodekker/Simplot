@@ -2,6 +2,10 @@
 use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
 executable('pnmpad',1) or exit 1;
 $install_directory='/usr/local';
+open(OUT,">include/simpltfn.h") or
+   die "could not open include/simpltfn.h for writing: $!\n";
+print OUT "#define SIMPLOTFONTDIR \"$install_directory/simplot/fonts\"\n";
+close OUT;
 
 mkdir('lib',0755);
 %handles=(DOT=>'.',DOC=>'doc',SRC=>'src');
