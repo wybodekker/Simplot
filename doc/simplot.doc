@@ -4,7 +4,95 @@ SHORT overview of available routines
 DESCRIPTION
 Simplot is a plot package, especially designed for C programmers. It also
 contains a program \rout program for use by those having no
-programming experience at all.  The type of parameters is shown as follows:
+programming experience at all.
+
+A very simple program, let's call it simple.c,  looks like this:
+
+VERB
+#include <simplot.h>
+ 
+int main(void) {
+   plinit(X,"",200,200,15,15,"","");
+   plloop();
+   exit(0);
+}
+ENDVERB
+
+This program simply displays an X window of 200 x 200 millimeters, which has the
+origin at 15 mm from the left side and 15 mm from the bottom. It makes use of the
+default \tt plevent routine, which recognises only a few interactions: the key stroke
+\tt q
+ends your program, and the left mouse button displays cross hairs and their \tt (x,y)
+position. The window also shows one button `Quit', which you can click with obvious
+results. 
+
+Assuming that you installed Simplot in the default location, \tt /simplot, you can
+compile this program with:
+
+VERB
+cc -I/usr/openwin/include \
+   -I/simplot/include \
+   -c -o simple.o simple.c
+
+cc -L/simplot/lib \
+   -L/usr/openwin/lib \
+   -L/usr/X11R6/lib \
+   -lsimplot -lxview -lolgx -lX11 -lm \
+   -o simple simple.o \
+ENDVERB
+
+You can make your own \tt plevent routine to have more functionality. Here is an example:
+
+VERB
+#include <simplot.h>
+  
+void plevent(float x, float y, int key) {
+   static float xx,yy;
+   static int leftdown=FALSE;
+   switch(key) {
+      case 'q':
+         plend();
+         exit(0);
+         break;
+      case MouseMiddleDown:
+         plmess("%g %g",x,y);
+         plhairs(x,y,TRUE,TRUE);
+         break;
+      case MouseLeftDown:
+         leftdown=TRUE;
+         plmess("%g %g",x,y);
+         plu(xx=x,yy=y);
+         break;
+      case MouseDrag:
+         plmess("%g %g",x,y);
+         if (leftdown) {
+    	   plu(xx,yy);
+	   pld(xx=x,yy=y);
+         } else {
+           plhairs(x,y,TRUE,TRUE);
+         }
+         break;
+      case MouseLeftUp:
+      case MouseMiddleUp:
+         leftdown=FALSE;
+         plhairs(x,y,FALSE,FALSE);
+         plmess("");
+         break;
+   }
+}
+
+int main(void) {
+   plinit(X,"",200,200,15,15,"","");
+   plloop();
+   exit(0);
+}
+ENDVERB
+
+This program shows the same cross hairs as the previous example, but in this case on
+pressing the middle mouse button. The left button now lets you draw free-hand curves. 
+
+Here is an overview of all Simplot's routines; click on the routine names for full
+detail:
 
 TAB lll
 a|\rout plarc      |xcenter,ycenter,radius,start_angle,arc ,line_style \b
