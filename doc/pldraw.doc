@@ -1,0 +1,18 @@
+NAME plevent
+SHORT is the user's drawing routine
+TYPE void
+ARG - void - -
+
+DESCRIPTION
+\this is the user's drawing routine.  The standard one, delivered with the
+\rout SIMPLOT-package does nothing at all.  The user should use a
+copy of \arg pldraw and change it to his needs.
+<p>
+
+EXAMPLES
+See \rout plloop for a more complex example of \rout pldraw.
+SEEEX
+\rout plloop
+\rout xyplot
+
+$Id$
