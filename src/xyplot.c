@@ -429,7 +429,7 @@ void plevent(float xpointer,float ypointer,int key)
 }
 int main(int argc, char *argv[])
 { int nmax,i,bin=FALSE,wordlen=4;
-  long k,datapoint,datalen=0,offset=0;
+  long k,datapoint=0,datalen=0,offset=0;
   FILE *out,*in;
   float xx,yy;
   str8 mm;
