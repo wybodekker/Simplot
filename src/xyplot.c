@@ -334,9 +334,9 @@ void plevent(float xpointer,float ypointer,int key) {
     case 'P':		to_plotter=TRUE;
     case 'p':	
       plend();
-      plinit(PS,
+      plinit(xl>yl ? PDFL : PDF,
              plot_file,
-	     xl+20,yl+20,
+	     A4,
 	     15,15,
 	     "H","ZD"
 	    );
@@ -500,7 +500,7 @@ int main(int argc, char *argv[]) {
 
   }
   strcat(plot_command,plot_file);
-  strcat(plot_command,".eps");
+  strcat(plot_command,".pdf");
   if ((in = fopen(in_file,bin?"rb":"rt")) == NULL)
   { fprintf(stderr,"Input file %s not found\n",in_file);
     exit(1);
@@ -599,7 +599,6 @@ next:
       }
     }
   }
-          
   plinit(X,"",xl+20,yl+20,15,15,"","");
   plset(HEIGHT,3);
 
