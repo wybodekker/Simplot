@@ -1,8 +1,6 @@
 #include <simpltsy.h>
-#include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include <simpltfn.h>
 // simpltps - generate header for plotfile
 // parameters:
 // 1 fontname
@@ -20,9 +18,6 @@ typedef struct {
 }
 str8to32;
 str8to32 tab[]={
-                  {"A",     "Artist"},
-                  {"AB",    "Artist-Bol**d"},
-                  {"T",     "Triplex"},
                   {"AGB",   "AvantGarde-Book"},
                   {"AGBO",  "AvantGarde-BookOblique"},
                   {"AGD",   "AvantGarde-Demi"},
@@ -70,13 +65,8 @@ char *name(char *code) {
    return 0;
 }
 int main(int argc, char *argv[]) {
-   char *c,*orient,*font0,*font1,line[100];
-   char *filename[3]={"/ar",
-                      "/arbo",
-                      "/tr"};
-   char pathname[256];
-   int i;
-   FILE *in,*out;
+   char *orient,*font0,*font1;
+   FILE *out;
    time_t t=time((time_t)NULL);
    if (argc!=8) {
       fprintf(stderr,"%s: illegal parameter count\n",argv[0]);
@@ -177,18 +167,6 @@ int main(int argc, char *argv[]) {
            "     0 symsize 2 div neg rmoveto\n"
            "    } def\n"
           );
-
-   for (i=0;i<3;i++)
-      if (file[i]) {
-         strcpy(pathname,SIMPLOTFONTDIR);
-         strcat(pathname,filename[i]);
-         in=fopen(pathname,"r");
-         do {
-            c=fgets(line,100,in);
-            if (c)
-               fputs(line,out);
-         } while (c);
-      }
 
    fprintf(out,
            "%%%%EndSetup\n\n"
