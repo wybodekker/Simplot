@@ -16,7 +16,7 @@ void P_event(Xv_Window window, Event *event)
   //   return;
   // }
   
-  if (event_id(event)==LOC_WINENTER) {
+  if (event_id(event)==LOC_WINENTER || event_id(event)==WIN_REPAINT ) {
     win_set_kbd_focus(window,xv_get(window,XV_XID));
     return;
   }
