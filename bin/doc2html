@@ -47,7 +47,7 @@ while(<IN>) {
     ($d,$return)=split;
   },next;
   /^GIF / and do {
-    s|^GIF (.*)|<p><img src=images/$1.gif><p>|;
+    s|^GIF (.*)|<p><img src=images/$1.gif alt=$1><p>|;
     print OUT;
   },next;
   /^FILE / and do {
@@ -57,10 +57,10 @@ while(<IN>) {
   /^ARG/ and do {
     $intab or ptabhead();
     $intab=1;
-    $line=join('<td>',split(/\s+/,$_,5));
-    $line=~s|^ARG||;
-    $line=~s|<td>-|<td>&nbsp|g;
-    print OUT "<tr>$line\n";
+    $line=join('</td><td>',split(/\s+/,$_,5));
+    $line=~s|^ARG</td>||;
+    $line=~s|<td>-|<td>&nbsp;|g;
+    print OUT "<tr>$line</td></tr>\n";
   },next;
   /^OPTIONS/ and do {
     print OUT "<p>OPTIONS<p>\n";
@@ -88,16 +88,17 @@ while(<IN>) {
     while (<IN>) {
       last if /^ENDTAB/;
       replace();
-      s/\s+\|/&nbsp|/g;
-      s/\|\s*$/\|&nbsp/;
+      s/\s+\|/&nbsp;|/g;
+      s/\|\s*$/\|&nbsp;/;
       if (s/\\b$//) {	# blue lines end in \b
         s/^/<tr bgcolor=lightblue><td>/;
-	s/\|/<td>/g;
+	s/\|/<\/td><td>/g;
       } else {		# blue cells start with \b:
 	s/^/<tr>\|/;
         s/\|\\b /<td bgcolor=lightblue>/g;	# |\b -> <td bgcolor=lightblue>
 	s/\|/<td>/g;				# |   -> <td>
       }
+      s|$|</td></tr>|;
       print OUT;
     }
     print OUT "</table><p>\n";
@@ -119,10 +120,10 @@ print OUT "</body>\n</html>";
 
 sub ptabhead {
   print OUT "<p><table border>\n".
-            "<tr bgcolor=lightblue><th>parameter<th>type<th>units<th>description\n";
+            "<tr bgcolor=lightblue><th>parameter</th><th>type</th><th>units</th><th>description</th></tr>\n";
 }
 sub ptabtail {
-  print OUT "<tr><td bgcolor=pink>returns:<td>$return<td>&nbsp<td>&nbsp\n".
+  print OUT "<tr><td bgcolor=pink>returns:</td><td>$return</td><td>&nbsp;</td><td>&nbsp;</tr>\n".
             "</table><p>\n".
 	    "<h1>Description</h1>\n";
 }
