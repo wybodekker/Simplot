@@ -95,7 +95,7 @@ LDFLAGS	= $(LIBDIR) $(LIBS)
 
 .sim.eps: ../bin/simplot
 	../bin/simplot $<
-	
+
 .doc.html:
 	../bin/doc2html $<
 
