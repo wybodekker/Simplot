@@ -1,6 +1,5 @@
 #include "../include/version.h"
 
-#ifdef linux
 Display		*P_display;
 Xv_Window	P_win;
 Frame		P_frame;
@@ -11,7 +10,6 @@ GC		P_gc;
 XFontStruct     *P_font_info;
 Colormap	P_colormap;
 Event		*P_Event;
-#endif
 FILE	*P_file;
 char	*P_font1;
 char	*P_font0;

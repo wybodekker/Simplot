@@ -6,10 +6,8 @@
    (I found this by unning cpp on a routine containing these)
    so P_defs.h must be included before those to prevent the message:
    */
-#ifdef linux
 #define __USE_BSD 1
 #define __i386__ 1
-#endif
 
 /* standard symbol height in mm this is a nice size for PostScript plots.*/
 /* For the X-screen it is too small but we don't want to set sizes for */

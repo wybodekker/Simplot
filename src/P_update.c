@@ -6,13 +6,10 @@ void P_update(void) {
    extern FILE *P_file;
    extern float P_pndia_actual,P_pndia,P_dashplits;
    extern int P_exc,P_excplus,P_excmin;
-#ifdef linux
-
    extern Display *P_display;
    extern GC      P_gc;
    extern float P_capstyle,P_joinstyle;
    extern float P_capstyle_actual,P_joinstyle_actual;
-#endif
 
    static float dash_list[4];
    static char idash_list[4];
@@ -42,15 +39,11 @@ void P_update(void) {
          case PS:
             fprintf(P_file,"s %g l ",P_pndia);
             break;
-#ifdef linux
-
          case X:
             XSetLineAttributes(P_display,P_gc,(int)P_pndia,
                                P_dashing ? LineOnOffDash : LineSolid,
                                (int)P_capstyle,
                                (int)P_joinstyle);
-#endif
-
       }
    P_pndia_actual=P_pndia;
    // update the linecap if necessary
@@ -61,15 +54,11 @@ void P_update(void) {
             // is same as in X, minus 1
             fprintf(P_file,"s %g setlinecap ",P_capstyle-1);
             break;
-#ifdef linux
-
          case X:
             XSetLineAttributes(P_display,P_gc,(int)P_pndia,
                                P_dashing ? LineOnOffDash : LineSolid,
                                (int)P_capstyle,
                                (int)P_joinstyle);
-#endif
-
       }
    P_capstyle_actual = P_capstyle;
    // update the linejoin if necessary
@@ -80,15 +69,11 @@ void P_update(void) {
             // is same as in X
             fprintf(P_file,"s %g setlinejoin ",P_joinstyle);
             break;
-#ifdef linux
-
          case X:
             XSetLineAttributes(P_display,P_gc,(int)P_pndia,
                                P_dashing ? LineOnOffDash : LineSolid,
                                (int)P_capstyle,
                                (int)P_joinstyle);
-#endif
-
       }
    P_joinstyle_actual = P_joinstyle;
    if (P_style==P_last_style)
@@ -98,13 +83,9 @@ void P_update(void) {
          case PS:
             fprintf(P_file,"s ss ");
             break;
-#ifdef linux
-
          case X:
             XSetLineAttributes(P_display,P_gc,(int)P_pndia,LineSolid,(int)P_capstyle,(int)P_joinstyle);
             break;
-#endif
-
       }
       P_dashing=FALSE;
    } else {
@@ -120,12 +101,8 @@ void P_update(void) {
             }
          }
          P_curdash=P_style;
-#ifdef linux
-
          if (P_driver==X)
             XSetDashes(P_display,P_gc,0,idash_list,4);
-#endif
-
       }
       switch(P_driver) {
          case PS:
@@ -136,8 +113,6 @@ void P_update(void) {
                        dash_list[2],
                        dash_list[3]);
             break;
-#ifdef linux
-
          case X:
             XSetLineAttributes(P_display,
                                P_gc,
@@ -145,8 +120,6 @@ void P_update(void) {
                                LineOnOffDash,
                                (int)P_capstyle,
                                (int)P_joinstyle);
-#endif
-
       }
       P_dashing=TRUE;
    }

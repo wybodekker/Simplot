@@ -319,10 +319,7 @@ void pldraw() {
    extern int P_kpol;
    extern FILE *P_file;
    extern int P_driver;
-#ifdef linux
-
    extern Display *P_display;
-#endif
 
    char s1[255]="",s2[255]="",s3[255]="",*frc,*ptr;
    double coeff[MXPOLDEG+1];	// for returning polynomial coefficients
@@ -356,13 +353,9 @@ Nextroutine:                   // read name of routine to be executed:
                }
                psplot=FALSE;
                return;
-#ifdef linux
-
             case X:
                XFlush(P_display);
                return;
-#endif
-
             case 0:	      	      // may happen if plinit was not called, for example
                exit(0); 	      // if only plpolf, plpolc were used
          }

@@ -166,7 +166,7 @@ void plevent(float xpointer,float ypointer,int key)
   }
 }
 
-int main(int argc)
+int main(int argc,char *argv[])
 { // without an argument, just make a PostScript plotfile and quit
   // with an argument, run under X 
   if (argc==1)

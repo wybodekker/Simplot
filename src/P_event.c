@@ -1,4 +1,3 @@
-#ifdef linux
 #include <simplot.h>
 
 // serves just to make Xview syntax invisible for the user
@@ -25,6 +24,5 @@ void P_event(Xv_Window window, Event *event) {
    P_pd(event_x(event),P_ysize-event_y(event),&xevent,&yevent);
    plevent(xevent,yevent,P_key);
 }
-#endif
 
 // $Id$

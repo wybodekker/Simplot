@@ -13,12 +13,9 @@ void plpgon(float *x,
    plot(*x,*y,UP);
    plot(*x,*y,DOWN);
    switch(P_driver) {
-#ifdef linux
       case X:
          plpline(x,y,n,"",dash);
          break;
-#endif
-
       case PS:
          if (first)
             fprintf(P_file,"s ");

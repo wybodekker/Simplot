@@ -16,7 +16,7 @@ void pldraw(void)
   plframe(5,3);
 }
 
-int main(int argc)
+int main(int argc,char *argv[])
 { // without an argument, make a PS file and quit; use X otherwise
   plinit(argc==1 ? PS : X,"plfill",100,100,15,15,"","");
   plset(HEIGHT,4);

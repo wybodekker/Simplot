@@ -14,12 +14,10 @@ void P_rect(float x1,
    extern float P_red,P_green,P_blue;
    float r,g,b;
    float x,y,dx,dy;
-#ifdef linux
 
    extern Display *P_display;
    extern XID     P_win;
    extern GC      P_gc;
-#endif
 
    P_update(); // update linewidth
    if (d_or_m2p) {
@@ -49,13 +47,9 @@ void P_rect(float x1,
          case PS:
             fprintf(P_file,"\n%g %g %g %g rectfill ",x,y,dx,dy);
             break;
-#ifdef linux
-
          case X:
             XFillRectangle(P_display,P_win,P_gc,ROUND(x),ROUND(P_ysize-y-dy),ROUND(dx),ROUND(dy));
             break;
-#endif
-
       }
       plcolor(r,g,b);
    }
@@ -65,11 +59,7 @@ void P_rect(float x1,
             fprintf(P_file,"s ss\n%g %g %g %g rectstroke ",x,y,dx,dy);
             break;
          case X:
-#ifdef linux
-
             XDrawRectangle(P_display,P_win,P_gc,(int)x,(int)(P_ysize-y-dy),(int)dx,(int)dy);
-#endif
-
             break;
       }
    }

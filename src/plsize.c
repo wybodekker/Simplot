@@ -8,11 +8,7 @@ float plsize(char *s) {
    extern float *P_curwidths,*P_widths0,*P_widths1;
    extern int P_driver;
    extern float P_ppmm;
-#ifdef linux
-
    extern XFontStruct     *P_font_info;
-#endif
-
    float *widths_ptr;
    float factor=1;
    int offset=0;
@@ -49,11 +45,7 @@ float plsize(char *s) {
          }
          break;
       case X:
-#ifdef linux
-
          width=XTextWidth(P_font_info,s,strlen(s))/P_ppmm;
-#endif
-
          break;
    }
    return width;

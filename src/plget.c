@@ -6,10 +6,7 @@ float plget(int name) {
    extern float P_angle,P_sx,P_sy,P_symhig,P_ppmm,P_pndia;
    extern float P_xangle,P_xorig,P_xsize,P_xpen,P_yangle,P_yorig,P_ysize;
    extern float P_lineskip,P_ppmm,P_ypen,P_version;
-#ifdef linux
-
    extern Event *P_Event;
-#endif
 
    float dummy,value;
 
@@ -21,7 +18,6 @@ float plget(int name) {
          P_err(11,"");
 
    switch (name) {
-#ifdef linux
       case EVENT_UP:
          return event_is_up(P_Event);
       case EVENT_DOWN:
@@ -34,8 +30,6 @@ float plget(int name) {
          return event_is_ascii(P_Event);
       case EVENT_KEY:
          return P_key;
-#endif
-
       case LINESKIP:
          return P_lineskip;
       case ANGLE:
@@ -89,6 +83,5 @@ float plget(int name) {
          return 0;
    }
 }
-
 
 // $Id$

@@ -13,12 +13,10 @@ void P_p(float x, float y, int style)  	       // move to (x,y) in plits
    int dx,dy;
    extern int P_style,P_dxup,P_dyup,P_xbas0,P_ybas0; // must be extern for (re)initialization by plinit
    static int n=0;
-#ifdef linux
 
    extern Display *P_display;
    extern XID  	 P_win;
    extern GC      P_gc;
-#endif
 
    if (P_dashplits==0)
       P_err(11,"");	// check if plinit was called
@@ -60,8 +58,6 @@ void P_p(float x, float y, int style)  	       // move to (x,y) in plits
          break;
       case X: {
             if (dx || dy || P_pndia>1)
-#ifdef linux
-
                XDrawLine(P_display,P_win,P_gc,
                          TRUNC(P_xbas0),
                          TRUNC(P_ysize-P_ybas0),
@@ -73,8 +69,6 @@ void P_p(float x, float y, int style)  	       // move to (x,y) in plits
                           TRUNC(P_xbas0),
                           TRUNC(P_ysize-P_ybas0)
                          );
-#endif
-
          }
          break;
    }

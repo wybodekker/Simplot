@@ -5,12 +5,10 @@ void plmess(char *format,...) {
    static char message[1024]=""; // hold the last messages displayed
    extern float P_xmessage,P_ymessage,P_red,P_green,P_blue;
    extern int P_mode,P_driver,P_print;
-#ifdef linux
 
    static float red=0,green=0,blue=0;  // color of that last message
    char *c;
    extern Display *P_display;
-#endif
 
    va_list ap;
 
@@ -20,7 +18,6 @@ void plmess(char *format,...) {
       va_end(ap);
       fprintf(stderr,message);
    } else {
-#ifdef linux
       plsave();
       plunclip();
 
@@ -53,8 +50,6 @@ void plmess(char *format,...) {
       plset(PLOTMODE,(int)P_popi());
       XFlush(P_display);
       plunsave();
-#endif
-
    }
 }
 

@@ -15,15 +15,11 @@ void plset(int name,float value) {
    extern float		*P_widths0;
    extern float		*P_widths1;
    extern float P_last_height;
-#ifdef linux
-
    extern Display     	*P_display;
    extern GC		P_gc;
    extern XFontStruct    *P_font_info;
    char s3[3],temp[]="-*-fixed-*-*-*-*-  -*-*-*-*-*-*-*";
    static short xsizes[]={7,8,9,10,12,13,14,15,16,17,18,20,24,26,40,-1};
-#endif
-
    int i,j;
    float factor;
 
@@ -44,8 +40,6 @@ void plset(int name,float value) {
                }
                fprintf(P_file,"currentfont %g scalefont setfont\n/symsize symsize %g mul def\n",factor,factor);
                break;
-#ifdef linux
-
             case X:
 #define MM2PT 4.444
 #define PT2PLIT .76
@@ -62,8 +56,6 @@ void plset(int name,float value) {
                XSetFont(P_display,P_gc,P_font_info->fid);
                P_symhig=j*PT2PLIT+1;
                break;
-#endif
-
          }
          P_set();
          break;
@@ -159,8 +151,6 @@ void plset(int name,float value) {
          P_precision = (int)value;
          break;
       case PLOTMODE:
-#ifdef linux
-
          if (P_driver!=X)
             break;
          if (P_mode==value)
@@ -171,8 +161,6 @@ void plset(int name,float value) {
          // will be called with 1-P_red etc.:
 
          plcolor(P_red,P_green,P_blue);
-#endif
-
          break;
       case PENDIA:
          P_pndia=value*P_ppmm;
