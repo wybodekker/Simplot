@@ -76,3 +76,5 @@ done
 echo converting all files to dos-format...
 find /$mountpoint/simplot -type f -exec recode lat1:ibmpc {} \;
 
+
+# $Id$

@@ -41,3 +41,5 @@ void plhairs(float xp, float yp,int hor,int vert)
   P_p(xplit,yplit,UP);
   plset(PLOTMODE,(int)P_popi());
 }
+
+// $Id$

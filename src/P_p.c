@@ -71,3 +71,5 @@ void P_p(float x, float y, int style)  	       // move to (x,y) in plits
   }
   P_xbas0+=dx; P_ybas0+=dy;
 }
+
+// $Id$

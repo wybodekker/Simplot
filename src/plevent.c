@@ -7,3 +7,5 @@ void plevent(float x, float y, int key)
     case MouseLeftUp: 	plhairs(x,y,FALSE,FALSE); plmess("");          break;
   }
 }
+
+// $Id$

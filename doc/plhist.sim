@@ -12,3 +12,5 @@ plaxes 0 0 6 5 30 30 "" "" "STICKS base=0"
 plrect 0 0 6 5
        plhist n STICKS TRUE 0
 plframe 5 3
+
+# $Id$

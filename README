@@ -149,3 +149,5 @@ The environment variable SIMPLOTFONTS should be set by entering:
 	set SIMPLOTFONTS=C:\simplot\fonts
 
 in autoexec.bat and autoexec.emu. Also, c:\simplot should be added to the PATH.
+
+$Id$

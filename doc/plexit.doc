@@ -5,3 +5,5 @@ ARG *message         char*   -    message to be printed
 
 DESCRIPTION
 \this prints the message to standard error and exits the progam
+
+$Id$

@@ -6,3 +6,5 @@ void plpolar(float size,float angle,int pen)
 { angle*=Deg2Rad;
   plotr(size*cos(angle),size*sin(angle),pen);
 }
+
+// $Id$

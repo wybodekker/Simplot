@@ -13,3 +13,5 @@
 	plinit PSL t 100 50 15 15 "" "" plaxes 0 0 100 100 50 30 "" "" "" 
 	I therefore had to remove using PSL instead of PS when xl>yl in xyplot
 
+
+$Id$

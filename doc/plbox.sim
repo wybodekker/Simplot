@@ -4,3 +4,5 @@ plset HEIGHT 5
 plu 40 15 plformat 0 0 "Box in a Rectangle"
 plrect 0 0 80 30
 plbox 1 1 79 29 3
+
+# $Id$

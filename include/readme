@@ -63,3 +63,5 @@ x/yextlo,x/yexthi: outer limits so far reached on page;
                         used in /plfram/ and /p0odir/.
 x/ywinlo, x/ywinhi: coordinates of window borders;
 x/ybase: lower left corner of area reserved by plorig
+
+$Id$

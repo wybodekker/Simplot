@@ -44,3 +44,5 @@ int main()
   curve(concho,10,20  ,"nicomedes' conchoid",   "(y-a)^2^(x^2^+y^2^)=b^2^y^2^"); 
   exit(0);
 }
+
+// $Id$

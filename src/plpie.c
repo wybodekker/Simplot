@@ -46,3 +46,5 @@ void plpie(float *v,
   plset(HEIGHT,h*bottomfac);
   plformat(0,-.5,bottomtext);
 }
+
+// $Id$

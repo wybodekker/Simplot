@@ -52,3 +52,5 @@ while (<>)
 print "\\end{document}\n";
 close(OUT);
 
+
+# $Id$

@@ -37,3 +37,5 @@ void P_mous(void) {
   // just to have file "objects containing P_mous.o for msdos
 }
 #endif
+
+// $Id$

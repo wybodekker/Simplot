@@ -13,3 +13,5 @@ at least one fullsized character such as capital X is present, lower case
 characters are normally not suitable for use in label strings. Also,
 asymmetric characters would look like not nicely centered. One should
 therefore use characters like X, O, or characters from the ZapfDingbats font.
+
+$Id$

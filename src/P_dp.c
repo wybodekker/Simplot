@@ -12,3 +12,5 @@ void P_dp(float xx,float yy,float *x,float *y)
   *x = xx*P_xcos+yy*P_ycos+P_xoff;
   *y = xx*P_xsin+yy*P_ysin+P_yoff;
 }
+
+// $Id$

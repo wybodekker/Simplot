@@ -26,3 +26,5 @@ ENDVERB
 which tells that the equation of the polynomial is:
 PAR
 y = 9801503565.8875 - 9844259.1106 x + 2471.8004 x^2
+
+$Id$

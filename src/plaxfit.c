@@ -22,3 +22,5 @@ void plaxfit(float *x,
   plaxes(xmin-dx,ymin-dy,xmax+dx,ymax+dy,xl,yl,xtext,ytext,text);
 }
  
+
+// $Id$

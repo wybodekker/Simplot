@@ -8,3 +8,5 @@ DESCRIPTION
 wants to do something with the PostScript output other than merely plot it.
 Just returns if plotter driver is X.
 
+
+$Id$

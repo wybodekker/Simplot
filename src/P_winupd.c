@@ -28,3 +28,5 @@ void P_winupd(float x,float y)
   P_xbboxhi=MAX(P_xbboxhi,x+xdia);
   P_ybboxhi=MAX(P_ybboxhi,y+ydia);
 }
+
+// $Id$

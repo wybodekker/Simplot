@@ -15,3 +15,5 @@ If \arg arc is larger than 360 degrees it is truncated to that value.
 
 SEE ALSO
 \rout plarc, \rout plarcr, \rout plarcrm
+
+$Id$

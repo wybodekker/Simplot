@@ -6,3 +6,5 @@ void plpolarm(float size,float angle,int pen)
 { angle*=Deg2Rad;
   plotrm(size*cos(angle),size*sin(angle),pen);
 }
+
+// $Id$

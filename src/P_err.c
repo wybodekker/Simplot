@@ -11,3 +11,5 @@ void P_err(int errno,char *str)
   free(temp);
   exit(1);
 }
+
+// $Id$

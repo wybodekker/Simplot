@@ -10,3 +10,5 @@ void plybar(float v1,float v2)
 { P_ybar(v1,v2);
   P_ybar(-v1,-v2);
 }
+
+// $Id$

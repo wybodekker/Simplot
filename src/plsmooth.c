@@ -36,3 +36,5 @@ void plsmooth(float *a,int n,int k)
   for (d/=m,y/=m,i=0;i<m;i++) { a[i]=d; a[n-1-i]=y; }
   free(s); free(c);
 }
+
+// $Id$

@@ -11,3 +11,5 @@ ARG transparant	int      -    true for transparant, false for opaque drawing
 DESCRIPTION
 \this draws the labels in \arg labels at the positions in \arg x and \arg y,
 
+
+$Id$

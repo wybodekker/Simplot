@@ -26,3 +26,5 @@ if (!$opt_k) {
 }
 exit(0) if $found;		# not found ? try standard man
 system("/usr/bin/man $opts $f");
+
+# $Id$

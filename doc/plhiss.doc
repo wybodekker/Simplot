@@ -24,3 +24,5 @@ the histogram may also be hatched by setting \arg distance to a non-zero value.
 EXAMPLES
 FILE plhiss.c
 GIF plhiss
+
+$Id$

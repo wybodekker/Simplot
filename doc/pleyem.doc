@@ -6,3 +6,5 @@ ARG xfoc,yfoc,zfoc   float   mm   position of the eye's focus
 
 DESCRIPTION
 \this set eye-position and focus position in millimeter units.
+
+$Id$

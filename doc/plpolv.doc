@@ -12,3 +12,5 @@ The following program plot a polynomial and then instructs you how to
 interpolate on it by hand. The program itself interpolates by using {\bf
 FILE plpolv.c
 GIF plpolv
+
+$Id$

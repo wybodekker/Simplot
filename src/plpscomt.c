@@ -6,3 +6,5 @@ void plpscomt(char *comment)
   P_update();
   fprintf(P_file,"\n%%%s\n",comment);
 }
+
+// $Id$

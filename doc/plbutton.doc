@@ -20,3 +20,5 @@ plbutton("Quit",plend);
 This is an example of a Simplot X-window showing this button:
 
 GIF plbutton
+
+$Id$

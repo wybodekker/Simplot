@@ -10,3 +10,5 @@ gs -q -dNOPAUSE \
       -sPAPERSIZE=a4 $1 </dev/null >/dev/null
 pnmcrop /tmp/$$.ppm 2> /dev/null |pnmpad -white -l5 -r5 -t5 -b5 |ppmtogif 2>/dev/null > images/$base.gif
 rm /tmp/$$.ppm
+
+# $Id$

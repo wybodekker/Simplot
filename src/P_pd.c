@@ -15,3 +15,5 @@ void P_pd(float xx,float yy,float *x,float *y)
   if (P_ylog>0) *y = pow(10.,MIN(MAX(rmax,*y),-rmax));
 }
  
+
+// $Id$

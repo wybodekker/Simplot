@@ -12,3 +12,5 @@ int main()
   plfunc(func,-1,-2,1,2,DOWN);
   exit(0);
 }
+
+// $Id$

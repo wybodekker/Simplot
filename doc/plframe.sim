@@ -2,3 +2,5 @@
 plinit PS plframe A4 0 0 "" ""
 plu 50 50 plformat 0 0 tekst1 plframe 2 0 plframe 1 0 plframe -1 0
 plu 50 30 plformat 0 0 tekst2 plframe 2 0 plframe 1 0
+
+# $Id$

@@ -36,3 +36,5 @@ void P_clip(float xmi,float ymi,float xma,float yma,int mm)
   P_clipbs();
   // plframe(-1,0);
 }
+
+// $Id$

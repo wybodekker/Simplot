@@ -289,3 +289,5 @@ int isin( char c, char *s)
 { while (*s) if (*s++ == c) return 1;
   return 0;
 }
+
+// $Id$

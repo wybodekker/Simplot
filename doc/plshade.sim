@@ -6,3 +6,5 @@ plinit PS plshade A4 50 50 "" ""
 plshade n 45 2 DOWN
 plshade n  0 2 DASH
 plpline n "O" DOWN
+
+# $Id$

@@ -6,3 +6,5 @@ int P_popi()
   if (--P_stackptr<P_stacktop) P_err(28,""); // stack underflow
   return (int)(*P_stackptr);
 }
+
+// $Id$

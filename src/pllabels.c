@@ -27,3 +27,5 @@ void pllabels(
   P_set();
   P_text_transparant=P_popi();
 }
+
+// $Id$

@@ -6,3 +6,5 @@ void P_pushi(int value)
   if (P_stackptr>P_stackbottom) P_err(23,""); // stack full
   *(P_stackptr++) = value;
 }
+
+// $Id$

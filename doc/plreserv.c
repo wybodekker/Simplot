@@ -14,3 +14,5 @@ int main()
   plrect(0,0,160,160); // plot clipping window 
   exit(0);
 }
+
+// $Id$

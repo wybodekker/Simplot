@@ -3,3 +3,5 @@
 
 void pltext0(char *text) { plformat(.5,.5,text); }
  
+
+// $Id$

@@ -10,3 +10,5 @@ void plarcr(float dx,
         plget(YPEN)+dy,
         hypot(dx,dy),atan2(dy,dx)/Deg2Rad+180.,a,plot,ic);
 }
+
+// $Id$

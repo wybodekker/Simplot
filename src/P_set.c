@@ -17,3 +17,5 @@ void P_set()
   P_symcos = cos(P_angle*Deg2Rad);
 }
  
+
+// $Id$

@@ -11,3 +11,5 @@ plformat  0  0 sin(@a+3b@)^3^+a_%d_\ncenter 90
 plot 3 1 UP plarc 3 1 r 0 a DOWN
 plformat -s -s sin(@a+3b@)^3^+a_%d_\ntop-right 90
 plframe 5 3
+
+# $Id$

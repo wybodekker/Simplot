@@ -6,3 +6,5 @@ float P_pop()
   if (--P_stackptr<P_stacktop) P_err(28,""); // stack underflow
   return *P_stackptr;
 }
+
+// $Id$
