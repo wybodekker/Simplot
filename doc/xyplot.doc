@@ -6,18 +6,22 @@ USAGE \this [options] [file]
 for the use of the simplot routines. The source can be a convenient starting point 
 for your own applications.
 PAR
-\this reads a file (or standard input by default) containing graphic
-information and plots it.  The file may either be an ascii file with 1 to 3
-columns, or it may be a binary file.
+\this reads a file (or standard input by default) containing coordinates
+of datapoints and perhaps markers for those points, and plots it. Data
+must be sorted on x, or part of the data may be lost on expansion. This
+is because \this otherwise would not be able to efficiently handle
+expansion of large amounts of data. The file may either be an ascii file
+with 1 to 3 columns, or it may be a binary file.
 PAR
 Ascii files may have comment lines starting with # and comments (not
 necessarily starting with a #) may be added after the two numbers on a line.
 PAR
 Without one of the options -w, -o or -n, an ascii input file is assumed, and
-\arg xyplot reads the columns that are plotted in an x-y frame. The number of
+\this reads the columns that are plotted in an x-y frame. The number of
 columns in an ASCII file depends on the options -1 and -m:
 DL
-\dt (no_options) two columns, with x and y values
+\dt (no_options) two columns, with x and y values; a third column, with markers, may
+be present, but will not be used.
 \dt -1 one column, with y-values; the corresponding x-values are assumed
   to be 0, 1, 2, ... etcetera.
 \dt -m three columns: x-value, y-value, and a marker which is plotted
@@ -36,13 +40,13 @@ X 1 0 0
 ENDVERB
 then a marker <i>testX</i> will be plotted as <i>test</i> in red. A marker <i>X</i>
 will generate a red dot.
-
+PAR
 
 OPTIONS
 Options -w, -o and -n cause the input file to be considered a binary file. In that
 case binary words are read and each word is considered a y-value. The
 corresponding x-value is set to the next available integer, starting
-at 1. Thus the first y-value will have x=0. Numbers quoting datalength or offset
+at 0. Thus the first y-value will have x=0. Numbers quoting datalength or offset
 may contain a trailing k,K,M,or m, which multiplies the number with 1024 or 1024x1024.
 Especially useful for offsets is a trailing w, setting the offset
 count in units of a word, or a trailing D, setting the offset count in
@@ -51,18 +55,18 @@ units of displayed datalength.
 TAB ll
 <b>-s</b>                     | sets stickmode (see keystrokes)
 <b>-g</b>                     | sets grid on
-<b>-w</b> <i>wordlength</i>    | sets the length of the word to be read in bytes; default: 4 bytes
-<b>-o</b> <i>offset</i>        | sets the number of bytes to be skipped at the start of the file
-<b>-n</b> <i>datalength</i>    | sets the length of the data in words. Used to cut off the end of the file
-<b>-x</b> <i>xtext</i>         | sets the string plotted along the x-axis
-<b>-y</b> <i>ytext</i>         | sets the string plotted along the y-axis
-<b>-t</b> <i>text</i>          | sets the string plotted in the lower left corner; default: the filename
+<b>-w</b> <i>wordlength</i>   | sets the length of the word to be read in bytes; default: 4 bytes
+<b>-o</b> <i>offset</i>       | sets the number of bytes to be skipped at the start of the file
+<b>-n</b> <i>datalength</i>   | sets the length of the data in words. Used to cut off the end of the file
+<b>-x</b> <i>xtext</i>        | sets the string plotted along the x-axis
+<b>-y</b> <i>ytext</i>        | sets the string plotted along the y-axis
+<b>-t</b> <i>text</i>         | sets the string plotted in the lower left corner; default: the filename
 <b>-1</b>                     | (default for binary data): the datafile contains only y-data, x's are set to 0,1,2,3,...
 <b>-m</b>                     | the dataset has an extra column containing a marker of up to 7 characters. These markers are used instead of bullets to mark the datapoints, as described before.
-<b>-X</b> <i>size</i>          | sets the axes lengths (both x an y) in mm; default: 120
-<b>-Y</b> <i>size</i>          | sets the y-axis length (only y) in mm; default: same as x-axis length.
-<b>-D</b> <i>size</i>          | sets the dot size in mm; default: 1
-<b>-d</b> <i>degree</i>        | sets the polynomial degree; default: 0 (no polynomial)
+<b>-X</b> <i>size</i>         | sets the axes lengths (both x an y) in mm; default: 120
+<b>-Y</b> <i>size</i>         | sets the y-axis length (only y) in mm; default: same as x-axis length.
+<b>-D</b> <i>size</i>         | sets the dot size in mm; default: 1
+<b>-d</b> <i>degree</i>       | sets the polynomial degree; default: 0 (no polynomial)
 ENDTAB
 
 KEYSTROKES
