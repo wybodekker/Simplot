@@ -1,3 +1,7 @@
+#define DOTSPERINCH 600.                  // dots/inch for the printer
+#define SCREEN_PIXELS_PER_MM (1280./368.) // pixels/mm for the screen
+#define SYMHIG (P_driver==X?3:2)          // symbol height for printer and screen
+
 #ifndef _P_SIM_H_
 #define _P_SIM_H_
 /* this prevents error message from makedepend
@@ -13,8 +17,6 @@
 /* For the X-screen it is too small but we don't want to set sizes for */
 /* program in the simplot manual, so don't make it 3*/
 
-#define SYMHIG (P_driver==X?3:2)     
-#define DOTSPERINCH 600.
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>

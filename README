@@ -15,6 +15,7 @@ Install as follows:
 	cd simplot-x.y
 	  # if you don't want to install in /usr/local, 
 	  # then edit the second line of configure
+        edit include/simpltsy.h, first few lines
 	perl configure
 	make
 	make install  # as root
