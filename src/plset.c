@@ -20,8 +20,8 @@ void plset(int name,float value) {
    extern Display     	*P_display;
    extern GC		P_gc;
    extern XFontStruct    *P_font_info;
-   char s3[3],temp[]="-adobe-helvetica-medium-r-*-*-  -*-*-*-*-*-*-*";
-   static short xsizes[]={8,10,12,14,18,24,-1};
+   char s3[3],temp[]="-*-fixed-*-*-*-*-  -*-*-*-*-*-*-*";
+   static short xsizes[]={7,8,9,10,12,13,14,15,16,17,18,20,24,26,40,-1};
 #endif
 
    int i,j;
