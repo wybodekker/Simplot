@@ -2,8 +2,8 @@
 #define LVALUE (fabs(value)>MINFLOAT)
   // TRUE if value!=0
 
-void plset(int name,float value)
-{ extern float
+void plset(int name,float value) {
+  extern float
     P_red,P_green,P_blue,P_capstyle,P_joinstyle,
     P_angle,P_ppmm,P_symhig,P_dashplits,P_pndia,P_lineskip,
     P_xangle,P_xcross,P_yangle,P_ycross,P_xmark,P_ymark;
@@ -26,16 +26,16 @@ void plset(int name,float value)
   float factor;
 
   if (P_ppmm==0) P_err(11,"");
-  switch (name)
-  { case HEIGHT:
+  switch (name) {
+    case HEIGHT:
       if (value==P_last_height) return;
       P_last_height=value;
-      switch(P_driver)
-      { case PS:
+      switch(P_driver) {
+        case PS:
           factor=value*P_ppmm/P_symhig;
           P_symhig*=factor;
-          for (i=0;i<256;i++)
-          { P_widths0[i]*=factor;
+          for (i=0;i<256;i++) {
+            P_widths0[i]*=factor;
             P_widths1[i]*=factor;
           }
           fprintf(P_file,"currentfont %g scalefont setfont\n/symsize symsize %g mul def\n",factor,factor);

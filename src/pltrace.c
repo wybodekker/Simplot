@@ -44,21 +44,21 @@ void pltrace( float (*f)(float,float),
   float      yynew,yyynew,     yyold,yyyold,yymid,pryold;
   int n,closed,idir,ifirst=0,iturn,iturn0=0,ntrac0;
 
-  // define step-directions:
-  //
-  //
-  //	      2
-  //	  3   !   1
-  //	   \  !  /
-  //	    \ ! /
-  //	     \!/
-  //	 4----.----0
-  //	     /!\
-  //	    / ! \
-  //	   /  !  \
-  //	  5   !   7
-  //	      6
+  /* define step-directions:
   
+  
+  	      2
+  	  3   !   1
+  	   \  !  /
+  	    \ ! /
+  	     \!/
+  	 4----.----0
+  	     /!\
+  	    / ! \
+  	   /  !  \
+  	  5   !   7
+  	      6
+  */
 
   if (P_ppmm==0) P_err(11,"");
   P_ntrac=ntrac0=P_otrac=P_itrac=0;
