@@ -1,6 +1,7 @@
 #!../bin/simplot
 plinit PS plreserv1 A4 0 0 "" ""
 plmvorg 10 10 plclip 0 0 130 25
+plframe -1 0
 plreserv 5 0 7 pltext john       plframe 1 0 plframe -1 0
 plreserv 5 0 7 pltext john       plframe 1 0 plframe -1 0
 plreserv 5 0 7 pltext gerald     plframe 1 0 plframe -1 0
