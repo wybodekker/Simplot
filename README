@@ -52,65 +52,13 @@ parameters from an ASCII file (a simplot script) and executes them.
 
 The manual pages
 ================
-Simplot is documented in manual pages, written in Latex. This choice
-was made, instead of using the standard nroff format, as it makes it
-possible to include graphics.
+Simplot is documented in html as well as a PDF document.
 
-A Perl script, simman, is provided. This script first tries to find
-the manpage in the directories specified by the environment variable
-MANDVIPATH. If it finds the manpage, it is displayed (or a PostScript
-file is written to standard output if the -t option is given). If no
-manpage was found, then the standard man is called with the same
-parameters and options.
-
-Environment variables
+The install directory
 =====================
-Currently, two environment variables are relevant for Simplot:
-SIMPLOTFONTS - should be set to the directory where the simplot
-               executables (simplot, simpltps,simerr,simman) and font- and
-               man-subdirectories can be found.
-MANDVIPATH -   colon-concatenated paths where simman finds the DVI manpages. 
-               Normally this path should also contain
-	       ...:$SIMPLOTDIR/man/dvi:...
-
-These variables should probably be defined in /etc/profile. In the
-default installation, and using bash, the definitions would be:
-
-	export SIMPLOTFONTS=/usr/local/simplotfonts
-	export MANDVIPATH=/usr/local/man/dvi
-
-Users who like to prepare their own manpages in latex could also use
-the simplotman class and would add (in .bashrc) their own path to
-MANDVIPATH:
-
-	export MANDVIPATH=$MANDVIPATH:$HOME/man/dvi
-
-They also would need to make simplotman.cls available with:
-	
-	export TEXINPUTS=$TEXINPUTS:/usr/local/tex
-
-The simplot directory tree
-==========================
-This is the tree after make:
-
-simplot			Makefile README libsimplot.a makedos maketar
-|      			simman simplot simplter simpltps xyplot
-| 
-|___fonts		(files containing font metrics and PostScript
-|			 definitions for some fonts)
-|
-|___include		readme simplot.h simpltio.h simpltsy.h
-|
-|___man			(latex sources, programs, simplotscripts,
-|                        dvi- and .eps-files needed
-|    			 for the manpages), Makefile
-|
-|___src			(C sources, objectfiles),
-                        Makefile Objects externals.h
-
 The make install command copies all files that are required for
 Simplot applications to the INSTALLDIRectory, defined in the head of
-the Makefile. The default for this directory is /usr/local, and the
+the configure script. The current distribution uses /usr/local, and the
 make install command should therefore normally be executed with root
 privileges. The following files are created or overwritten by make
 install:
@@ -118,36 +66,21 @@ install:
 /usr
  |___local
      |
+     |___lib 		libsimplot.a
+     |
      |___bin            simplot simplter simpltps xyplot
      |
-     |___include	simplot.h simpltsy.h
+     |___include	simplot.h simpltsy.h simpltfn.h
      |
-     |___man		(.dvi and .eps files for the manpages)
-     |
-     |___simplotfonts	(font metric files and 3 files with PostScript 
-     |                   data for the Artist and Triplex fonts)
-     |
-     |___tex		simplotman.cls	
- 
-
-
-MSDOS-files
-===========
-The MS-DOS version (currently producing only PostScript output) can be
-installed with:
-	make msdos
-
-The MS-DOS C: directory will be mounted on /c, so fstab should
-contain an appropriate entry.  After copying the files, dosemu should
-be started and the library and executables are produced with:
-
-	cd \simplot\src
-	make
-
-The environment variable SIMPLOTFONTS should be set by entering:
-	
-	set SIMPLOTFONTS=C:\simplot\fonts
-
-in autoexec.bat and autoexec.emu. Also, c:\simplot should be added to the PATH.
+     |___simplot
+         |
+         |___html	html files of the documentation
+         |   |
+         |   |___images images for html documentation 
+         |
+         |___doc        manual.pdf
+         |
+         |___fonts	(font metric files and 3 files with PostScript 
+                         data for the Artist and Triplex fonts)
 
 $Id$

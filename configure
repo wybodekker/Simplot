@@ -26,7 +26,8 @@ REMOVE= \
 || /^core$$/ \
 || /~$$/ \
 || /Makefile/ \
-|| /manual/
+|| /manual/ \
+|| /simpltfn.h
 
 # use perl to remove:
 remove=perl -e '$$_=shift; unlink if $(REMOVE)'
@@ -57,20 +58,14 @@ manpages:
 	cd ..;
 
 install:
-	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplot/fonts,simplot/html/images}; \
+	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplot/{fonts,doc},simplot/html/images}; \
 	cp -af lib/libsimplot.a $(INSTALLDIR)/lib; \
 	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
 	cp -af bin/simpl{ot,ter,tps} bin/{simman,xyplot} $(INSTALLDIR)/bin; \
-	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot; \
+	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps,tfn} $(INSTALLDIR)/bin/xyplot; \
 	cp -af doc/{images,*.html} $(INSTALLDIR)/simplot/html; \
+	cp -af doc/manual.pdf $(INSTALLDIR)/simplot/doc; \
 	cp -af fonts/* $(INSTALLDIR)/simplot/fonts;
-
-instbin:
-	mkdir -p $(INSTALLDIR)/{lib,include,bin}; \
-	cp -af lib/libsimplot.a $(INSTALLDIR)/lib; \
-	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
-	cp -af bin/simpl{ot,ter,tps} bin/{simman,xyplot} $(INSTALLDIR)/bin; \
-	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot;
 
 clean:
 	find . -type f -exec $(remove) {} \; 
