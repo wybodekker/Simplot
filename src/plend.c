@@ -60,7 +60,6 @@ void plend()
            i=strlen(temp)-9;		// length of plotfilename
            strcat(temp,"; rm ");	// epstopdf plot.eps; rm 
            strncat(temp,temp+9,i);	// epstopdf plot.eps; rm plot.eps
-           fprintf(stderr,"%s\n",temp);
            system(temp);
         }
 	free(temp);
