@@ -44,6 +44,8 @@ print <<'EOF';
 
 all:  lib simplter simpltps simplot xyplot simple manpages
 
+nodoc:  lib simplter simpltps simplot xyplot simple
+
 lib: src
 	cd src; make lib
 
@@ -67,7 +69,7 @@ manpages:
 	make; \
 	cd ..;
 
-install:
+install: all
 	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplot/{fonts,doc},simplot/html/images}; \
 	cp -af lib/libsimplot.a $(INSTALLDIR)/lib; \
 	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
