@@ -146,7 +146,7 @@ while(<>) {
 }
 print OUT "\\end{document}\n";
 close OUT;
-system("mk --noview --noprint manual");
+system("pdflatex -interaction=batchmode manual; pdflatex -interaction=batchmode manual");
 
 sub ptabhead {
   print OUT "\n\n\\begin{tabular}{\@{}lllll\@{}}\\FL\n".
