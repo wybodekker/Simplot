@@ -27,7 +27,7 @@ REMOVE= \
 || /~$$/ \
 || /Makefile/ \
 || /manual/ \
-|| /simpltfn.h
+|| /simpltfn.h/
 
 # use perl to remove:
 remove=perl -e '$$_=shift; unlink if $(REMOVE)'
