@@ -68,7 +68,7 @@ TAB lp{130mm}
 \arg -Y  \it Ysize            | sets the y-axis length (only y) in mm; default: same as x-axis length.
 \arg -D  \it dotsize          | sets the dot size in mm; default: 1
 \arg -d  \it degree           | sets the polynomial degree; default: no polynomial
-\arg -H  \it symbol \it height| sets the symbol height; default 3, minimum .8, maximum 8
+\arg -H  \it symbol \it height | sets the symbol height; default 3, minimum .8, maximum 8
 \arg -l  \it count            | makes for count digits left of the y-axis; useful if you generate several pictures and them to be all the same width. 
 \arg -b                       | no X display presented, PDF plot generated
 \arg -B                       | no X display presented, PDF plot generated and sent to the plotter
