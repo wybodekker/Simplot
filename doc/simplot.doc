@@ -35,7 +35,7 @@ c|\rout plclip     |x1,y1,x2,y2 \b
 |                 |set clipping rectangle in user units
 |\rout plclipm    |x1,y1,x2,y2 \b
 |                 |set clipping rectangle in millimeter units
-|\rout plcontor   |*xy,*x,*y ,nx,ny,nxa ,height ,*ident ,line_style ,*flag \b
+|\rout plcont     |*xy,*x,*y ,nx,ny,nxa ,height ,*ident ,line_style ,*flag \b
 |                 |plot contours in an (x,y) array
 |\rout plcolor    |red,green,blue \b
 |                 |set the current color
@@ -103,7 +103,7 @@ o|\rout plot       |x,y ,line_style \b
 |                 |move the pen to a new relative 2D position in millimeter units
 |\rout plotr3     |x,y,z ,line_style \b
 |                 |move the pen to a new relative 3D position in user units
-|\rout plotr3m    |x,y,z ,line_style \b
+|\rout plotrm3    |x,y,z ,line_style \b
 |                 |move the pen to a new relative 3D position in millimeter units
 p|\rout plpage     |(void)\b
 |                 |feed a new page / clear the screen
@@ -193,8 +193,9 @@ TAB llll
 | F9		    | GXcopy	        | GXxor		    | HEIGHT
 | Home		    | Insert	        | LEVENTS	    | MouseDrag
 | MouseLeftDown	    | MouseLeftUp       | MouseMiddleDown   | MouseMiddleUp
-| MouseRightDown    | MouseRightUp      | OPAQUETEXT	    | PENDIA
-| PLOTMODE	    | PLOTTER	        | PRECISION	    | PS
+| MouseRightDown    | MouseRightUp      | OPAQUETEXT	    | PDF
+| PDFL		    | PENDIA            | PLOTMODE	    | PLOTTER
+| PRECISION	    | PS                | PSL
 | PageDown	    | PageUp	        | RECTFILL	    | RECTSTROKE
 | RESOLUTION	    | UP	        | X		    | XANGLE
 | XCROSS	    | XGRID	        | XIN		    | XLOG
