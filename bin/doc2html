@@ -10,11 +10,11 @@ print OUT <<EOF;
    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 
-<body text	=	"#000000"
-      vlink	=	"#a04045"
-      background=       "images/back.gif"
-      alink	=	"#a6302d"
-      link	=	"#4040BD"
+<body text="#000000"
+      vlink="#a04045"
+      bgcolor="#fff0b8"
+      alink="#a6302d"
+      link="#4040BD"
 >
 EOF
 
