@@ -100,6 +100,8 @@ typedef char string_16[16];
 #define PRINT           171
 #define PS              18
 #define PSL             19 
+#define PDF		191
+#define PDFL		192
 #define RECTFILL	20
 #define RECTSTROKE      21
 #define RESOLUTION      22
@@ -136,14 +138,13 @@ typedef char string_16[16];
 #define FALSE     0
 #endif
 #define TINY      1.e-38
-#ifndef MAX
-#define MAX(a,b)  ((a>b) ? a : b)
-#endif
-#ifndef MIN
-#define MIN(a,b)  ((a<b) ? a : b)
-#endif
 #ifndef ROUND
 #define ROUND(f)  ((int)((f>0) ? floor(f+.5) : ceil(f-.5)))
+#endif
+
+#ifndef MIN
+#define	MIN(a,b) (((a)<(b))?(a):(b))
+#define	MAX(a,b) (((a)>(b))?(a):(b))
 #endif
 
 /* colors */
@@ -829,6 +830,8 @@ void	plarcm(float xcentr, float ycentr, float radius, float angl, float arc,
 void	plarcr(float dx, float dy, float a, int dash);
 void	plarcrm(float dx, float dy, float a, int dash);
 void	plarrow(float dx, float dy, float dptr, float angs, float angl,
+		int dubbel, int open, int filled, int perp, char *text);
+void	plarrowm(float dx, float dy, float dptr, float angs, float angl,
 		int dubbel, int open, int filled, int perp, char *text);
 void	plaxes(float xleft, float ybot, float xright, float ytop, float xlen,
 	       float ylen, char *xtext, char *ytext, char *text);
