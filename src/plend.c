@@ -14,7 +14,7 @@ void plend() {
 #endif
 
    long  bboxpos=40; // see simplotps
-   int bytes_read,i;
+   int bytes_read;
    char *temp=(char *)malloc(512);
    if (P_ended)
       return;
@@ -46,23 +46,23 @@ void plend() {
                        (int)(P_ybboxhi*MMTOPT)+1);
             }
          }
-         if (P_filter) {	// copy the plotfile to stdout
-            bytes_read=fseek(P_file,0,0);
-            bytes_read=1;
-            while(bytes_read>0) {
-               bytes_read=fread(temp,1,512,P_file);
-               fwrite(temp,1,bytes_read,stdout);
-            }
-         }
-         fclose(P_file);
          if (P_pdf) {
-            // temp ends in <space><P_plotfilename>.eps
-            strcpy(temp,"epstopdf ");	// epstopdf
-            strcat(temp,P_plotfilename);	// epstopdf plot.eps
-            i=strlen(temp)-9;		// length of plotfilename
-            strcat(temp,"; rm ");	// epstopdf plot.eps; rm
-            strncat(temp,temp+9,i);	// epstopdf plot.eps; rm plot.eps
-            system(temp);
+           fclose(P_file);
+           strcpy(temp,"epstopdf ");	// epstopdf
+           if (P_filter) strcat(temp,"--filter <");
+           strcat(temp,P_plotfilename);
+           strcat(temp,";rm ");
+           strcat(temp,P_plotfilename);
+           system(temp);
+         } else {
+           if (P_filter) {	// copy the plotfile to stdout
+              bytes_read=fseek(P_file,0,0);
+              bytes_read=1;
+              while(bytes_read>0) {
+                 bytes_read=fread(temp,1,512,P_file);
+                 fwrite(temp,1,bytes_read,stdout);
+              }
+           }
          }
          free(temp);
          break;
