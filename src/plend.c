@@ -10,7 +10,7 @@ void plend() {
    extern char P_plotfilename[];
    extern Frame P_frame;
 
-   int bboxpos=40; // see simplotps
+   long bboxpos=40; // see simplotps
    int bytes_read;
    char *temp=(char *)malloc(512);
    if (P_ended)
@@ -19,7 +19,7 @@ void plend() {
    switch (P_driver) {
       case PS:
          fprintf(P_file,"s h\n%%%%EOF\n");
-         fsetpos(P_file,&bboxpos);
+         fseek(P_file,bboxpos,SEEK_SET);
          // write bounding box info
          // because of rotation by 90 degrees, translation by P_ysize in the
          // x-direction and scaling by MMTOPT:
