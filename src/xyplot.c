@@ -37,6 +37,7 @@ char plot_command[255]="lpr ";
 char temp[511];
 char numstring[100]="";
 int mark=FALSE;
+char *p;
 
 typedef struct {
    char id[16];		// short identifier for the window
@@ -47,6 +48,9 @@ xwindow;
 
 xwindow win[WINMAX];
 float *x,*y,xl=120,yl=120;
+float hsym = 3;
+float dx,dy; //origin position
+
 float xmin_cur,ymin_cur,xmax_cur,ymax_cur,xmin,ymin,xmax,ymax,number=0;
 float x1=HUGE,x2=HUGE;
 int n=0,poldeg=0,conn=FALSE,nwin=0;
@@ -54,6 +58,7 @@ int stickmode=FALSE,grid=FALSE;
 int even=FALSE,odd=FALSE;
 int ifirst,idel;
 int print_coef=FALSE;
+int batch=FALSE;
 float dot=1;
 double *polcoef;
 
@@ -76,23 +81,26 @@ int setpoly(int i) {
 void print_help(void) {
    printf(
       "-1          datafile contains y-values only, x set to i++\n"
-      "-m          datafile contains extra column with markers\n"
-      "-s          set stick mode\n"
+      "-B          no X display, just make pdf and send it to plotter\n"
+      "-b          no X display, just make pdf\n"
       "-c          set connect mode\n"
+      "-d <n>      fit polynomial of degree n through the points\n"
+      "-D <n>      set dot-diameter to n mm (default: 1)\n"
+      "-e <n> <m>  initial expansion in the x direction\n"
       "-g          set grid on\n"
       "-h          print this help\n"
-      "-x <string> text for the x-axis\n"
-      "-y <string> text for the y-axis\n"
-      "-t <string> caption for the picture\n"
-      "-p <string> plot file name (default: xyplot)\n"
-      "-X <n>      length of the x-axis in mm (default: 120)\n"
-      "-Y <n>      length of the y-axis in mm (default: 120)\n"
-      "-d <n>      fit polynomial of degree n through the points\n"
-      "-e <n> <m>  initial expansion in the x direction\n"
-      "-D <n>      set dot-diameter to n mm (default: 1)\n"
-      "-o <n>      offset in bytes\n"
+      "-H <n>      set symbol height\n"
+      "-m          datafile contains extra column with markers\n"
       "-n <n>      maximum number of datapoints to read\n"
+      "-o <n>      offset in bytes\n"
+      "-p <string> plot file name (default: xyplot)\n"
+      "-s          set stick mode\n"
+      "-t <string> caption for the picture\n"
       "-w <n>      wordlength\n"
+      "-X <n>      length of the x-axis in mm (default: 120)\n"
+      "-x <string> text for the x-axis\n"
+      "-Y <n>      length of the y-axis in mm (default: 120)\n"
+      "-y <string> text for the y-axis\n"
       "\nsuffixes for counters:\n"
       "k 1024        K 1024*wordlength\n"
       "m 1024*1024   M 1024*1024*wordlength\n"
@@ -131,7 +139,10 @@ void pldraw(void) {
       ymax_cur=ymax;
    }
 
-   if (plget(PLOTTER) == X) plpage();
+   if (plget(PLOTTER) == X) {
+      plpage();
+      plset(HEIGHT,hsym); // plpage resets most vars
+   }
 
    // light yellow background
    plfcolor(LightYellow);
@@ -411,16 +422,14 @@ void plevent(float xpointer,float ypointer,int key) {
          plinit(xl>yl&&xl>150 ? PDFL : PDF,
                 plot_file,
                 A4,
-                15,15,
+                dx,dy,
                 "H","ZD"
                );
-         plset(HEIGHT,2);
          pldraw();
          plend();
          if (to_plotter)
             system(plot_command);
-         plinit(X,"",xl+20,yl+20,15,15,"","");
-         plset(HEIGHT,3);
+         plinit(X,"",xl+dx+5,yl+dy+hsym,dx,dy,"","");
          plloop();
          break;
       case 'q':
@@ -535,6 +544,14 @@ int main(int argc, char *argv[]) {
                y_only=TRUE;
                i++;
                continue;
+            case 'b':
+               batch=1;
+               i++;
+               continue;
+            case 'B':
+               batch=2;
+               i++;
+               continue;
             case 'm':
                mark=TRUE;
                i++;
@@ -567,6 +584,12 @@ int main(int argc, char *argv[]) {
                strcpy(plot_file,argv[i+1]);
                i+=2;
                continue;
+            case 'H':
+               hsym=atof(argv[i+1]);
+               if (hsym<.8) hsym=.8;
+               if (hsym>8) hsym=8;
+               i+=2;
+               continue;
             case 'X':
                xl=yl=atoi(argv[i+1]);
                i+=2;
@@ -594,6 +617,7 @@ int main(int argc, char *argv[]) {
             case 'h':
                print_help();
                exit(0);
+               continue;
          }
 
          p=argv[i+1];
@@ -802,18 +826,35 @@ next:
          break;
       }
    }
-
-   plinit(X,"",xl+20,yl+20,15,15,"","");
-   plset(HEIGHT,3);
-
    extrema();
    shrink(.1);
-   if (x1!=HUGE)
-      xmin_cur=x1;
-   if (x2!=HUGE)
-      xmax_cur=x2;
-
-   plloop();
+   if (x1!=HUGE) xmin_cur=x1;
+   if (x2!=HUGE) xmax_cur=x2;
+   dx = hsym*4+5;
+   dy = hsym*3.6667+5;
+   // allow for \n in text:
+   p = text;
+   while ((p=strstr(p,"\\n"))) {
+      dy += hsym*2;
+      p+=2;
+   }
+   
+   if (batch) {
+      plinit(xl>yl&&xl>150 ? PDFL : PDF,
+             plot_file,
+             A4,
+             dx,dy,
+             "H","ZD"
+            );
+      plset(HEIGHT,hsym);
+      pldraw();
+      plend();
+      if ( batch == 2 ) system(plot_command);
+   } else {
+      plinit(X,"",xl+dx+5,yl+dy+hsym*2,dx,dy,"","");
+      plset(HEIGHT,hsym);
+      plloop();
+   }
    exit(0);
 }
 
