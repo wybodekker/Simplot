@@ -1,7 +1,7 @@
 NAME plinit
 SHORT initialize the system
 TYPE void
-ARG driver           int     -    plotter driver, currently PS, PSL or X
+ARG driver           int     -    plotter driver, currently PS, PSL, PDF, PDFL or X
 ARG file             char*   -    plotfile name, stdout if empty, not used when driver is X
 ARG xsize,ysize      float   mm   paper size
 ARG xorg,yorg        float   mm   position of the origin relative to lower left of the paper
@@ -13,8 +13,10 @@ DESCRIPTION
 (re)initializes plot package. It chooses a new plotter driver.
 Currently three drivers are available: 
 DL
-\dt PS portrait oriented PostScript plotter
-\dt PSL landscape oriented PostScript plotter
+\dt PS portrait oriented PostScript
+\dt PSL landscape oriented PostScript
+\dt PDF portrait oriented PDF
+\dt PDFL landscape oriented PDF
 \dt X for plotting on the screen (X-windows or VGA).
 ENDDL
 
@@ -42,7 +44,7 @@ A6              |       105 |x| 146
 A7              |        74 |x| 105
 ENDTAB
 
-Using PSL for the plotter driver automatically exchanges paper width and
+Using PSL or PDFL for the plotter driver automatically exchanges paper width and
 height.  Thus A4 is the normal papersize, both for PS and for PSL.  For
 PostScript plotting, the papersize given should be the actual papersize of the
 plotter. It may be tempting to use other papersizes instead, for example to
