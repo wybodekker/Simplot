@@ -4,7 +4,8 @@ plinit PS plarrow A4 30 30 "" ""
 dx=130 dy=40 dptr=50 angs=20 angl=60
 
 # plot the big arrow
-plset PENDIA .5 plarrow dx dy dptr 20 60 0 0 0 0 text
+plfcolor 0.8 0.8 1
+plset PENDIA .5 plarrow dx dy dptr 20 60 0 0 1 0 text
 
 # plot instructive arrows
 plset PENDIA .1 angs=10 angl=20 dptr=8
