@@ -20,7 +20,7 @@ LEVENTS   |FALSE    |in X, if TRUE, list events on standard output
 LINESKIP  |2        |distance between lines in plformat in units of symbol height
 OPAQUETEXT|FALSE    |if TRUE, the background will be cleared before plotting text
 PENDIA    |0.1      |set the pen diameter. For pen plotters PENDIA should be set to the physical pen diameter, for PostScript printers a value of 0 mm sets the linewidth to the minimum displayable linewidth. In X, a value of <= the pixel size draw lines with a width equal to the pixel size. This is usually much faster than larger widths
-PLOTMODE  |GXxor    |set the plotting mode. Can be GXcopy (the default and only possibility for PS) or GXxor (the default for X).  Effective only for X-windows.
+PLOTMODE  |GXcopy   |set the plotting mode. Can be GXcopy (the default and only possibility for PS) or GXxor (the default for X).  Effective only for X-windows.
 PRINT     |FALSE    |if TRUE, plmess will print its message to stdout in addition to its normal behaviour
 RECTFILL  |FALSE    |if TRUE, rectangles will be filled with the current fill color
 RECTSTROKE|TRUE     |If TRUE, outlines of rectangles are drawn.
