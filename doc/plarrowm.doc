@@ -1,4 +1,4 @@
-NAME plarrow
+NAME plarrowm
 SHORT plot an arrow
 TYPE void
 ARG dx,dy            float   mm   displacement of the arrow
