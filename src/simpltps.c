@@ -78,7 +78,6 @@ int main(int argc, char *argv[])
   int i;
   FILE *in,*out;
   time_t t=time((time_t)NULL);
-
   if (argc!=8) 
   { fprintf(stderr,"%s: illegal parameter count\n",argv[0]);
     exit(1);
@@ -186,6 +185,7 @@ int main(int argc, char *argv[])
   fprintf(out,
     "%%%%EndSetup\n\n"
   );
+  exit(0);
 }
 
 // $Id$
