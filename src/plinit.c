@@ -185,8 +185,8 @@ void plinit(int drvr,char *file,
          P_ppmm = 4.063;
          P_xsize = xsize*P_ppmm;
          P_ysize = ysize*P_ppmm;
-         P_font0=strlen(fnt0)?fnt0:"-*-helvetica-medium-r-*-*-15-*-*-*-*-*-*-*";
-         P_font1=strlen(fnt1)?fnt1:"-*-symbol-medium-r-*-*-15-*-*-*-*-*-*-*";
+         P_font0=strlen(fnt0)?fnt0:"-*-helvetica-medium-r-*-*-14-*-*-*-*-*-*-*";
+         P_font1=strlen(fnt1)?fnt1:"-*-symbol-medium-r-*-*-14-*-*-*-*-*-*-*";
          xv_init(0);		// Connect to X server
          P_frame = xv_create(0,FRAME,
                              FRAME_LABEL,	file,
