@@ -5,13 +5,12 @@ use vars qw($d);
 open(OUT,">manual.tex") or die "could not open $file.html\n";
 print OUT <<'EOF';
 \documentclass[a4page,english,twoside]{article}
-\usepackage{multicol,fancyhdr,longtable,txfonts,booktabs,colortbl,graphicx,hyperref}
+\usepackage{paralist,multicol,fancyhdr,longtable,txfonts,booktabs,colortbl,graphicx,hyperref}
 
 \usepackage[
    pdftex,
    papersize={210mm,297mm},
-   body={160mm,252mm},
-   bottom=20mm,
+   margin=20mm,
    twoside 
 ]{geometry}
 
@@ -57,12 +56,12 @@ while(<>) {
   chomp;
   replace();
   #s|\\item|<li>|;
-  s|^UL$|\\begin{itemize}|;		# unordered list
-  s|^ENDUL$|\\end{itemize}|;
-  s|^OL$|\\begin{enumerate}|;		# ordered list
-  s|^ENDOL$|\\end{enumerate}|;
-  s|^DL$|\\begin{description}|;		# description list
-  s|^ENDDL$|\\end{description}|;
+  s|^UL$|\\begin{compactitem}|;		# unordered list
+  s|^ENDUL$|\\end{compactitem}|;
+  s|^OL$|\\begin{compactenum}|;		# ordered list
+  s|^ENDOL$|\\end{compactenum}|;
+  s|^DL$|\\begin{compactdesc}|;		# description list
+  s|^ENDDL$|\\end{compactdesc}|;
 
   /^PAGE/ and do {
     print OUT "\\newpage\n";
@@ -177,15 +176,16 @@ sub verbatim {
   close FILE;
 }
 sub replace {
-  s/([_^#\$%&])/\\$1/g;
   s/\\n /\\$&/;
-  s|\\this|\\textbf{$name}|g if $name;
-  s|\\arg\s+(\S+)|\\textbf{$1}|g;
-  s|\\rout\s+(\w+)|\\hyperlink{$1}{$1}|g;
-  s|\^(\d+)|\\textsuperscript{$1}|g;
-  s|\\dt\s+(\S+)|\\item\[$1]| and s|\\_| |g;
-  s|\\it\s+(\S+)|\\emph{$1}|g;
-  s|\\tt\s+(\S+)|\\texttt{$1}|g;
+  s/\\this/\\textbf{$name}/g if $name;
+  s/\\arg\s+(\S+)/\\textbf{$1}/g;
+  s/\\rout\s+(\w+)/\\hyperlink{$1}{$1}/g;
+  s/\^(\d+)/\\textsuperscript{$1}/g;
+  s/\\dt\s+(\S+)/\\item\[$1]/ and do { s/([^_])_/$1 /g; s/ _/_{} /g };
+  s/\\it\s+(\S+)/\\emph{$1}/g;
+  s/\\tt\s+(\S+)/\\texttt{$1}/g;
+  s/([_#$%&])/\\$1/g;
+  s/\^/\\^{}/g;
 }
 
 # $Id$
