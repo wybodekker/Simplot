@@ -63,6 +63,27 @@ int leftdigits = 0;
 float dot=1;
 double *polcoef;
 
+void set_marker(int i) {
+   int j;
+   float xx = x[i];
+   strcpy(marker,mrk[i]);
+   // look if last char occurs in color table:
+   last=marker[strlen(marker)-1];
+   for (j=0; j<ncolor; j++)
+      if (last==mrkcol[j].c) {
+         plcolor(mrkcol[j].red,mrkcol[j].green,mrkcol[j].blue);
+         marker[strlen(marker)-1]='\0';  // remove the last char
+         break;
+      }
+   if (*marker) {
+      plu(xx,y[i]);
+      plformat(0,0,marker);
+   } else {
+      pldot(xx,y[i],dot);
+   }
+   plcolor(Black);
+}
+
 int setpoly(int i) {
    int j;
    if (i>=ipoln) {
@@ -130,7 +151,7 @@ void extrema(void) {
 void pldraw(void) {
    extern float xmin_cur,ymin_cur,xmax_cur,ymax_cur,*x,*y;
    extern int n,poldeg,conn;
-   int i,j,poldeg_now;
+   int i,poldeg_now;
    float s,ss,d,xx;
    void (*pl)(float x, float y);
    if (xmin_cur==xmax_cur||ymin_cur==ymax_cur) {
@@ -168,6 +189,7 @@ void pldraw(void) {
    if (stickmode) {
       for (i=ifirst,pl=plu;i<n;i+=idel) {
          xx=x[i];
+         if (mark) set_marker(i);
          if (xx<xmin_cur)
             continue;
          if (xx>xmax_cur)
@@ -200,29 +222,14 @@ void pldraw(void) {
             if (xx<xmin_cur)
                continue;
             if (mark) {
-               strcpy(marker,mrk[i]);
-               // look if last char occurs in color table:
-               last=marker[strlen(marker)-1];
-               for (j=0; j<ncolor; j++)
-                  if (last==mrkcol[j].c) {
-                     plcolor(mrkcol[j].red,mrkcol[j].green,mrkcol[j].blue);
-                     marker[strlen(marker)-1]='\0';  // remove the last char
-                     break;
-                  }
-               if (*marker) {
-                  plu(xx,y[i]);
-                  plformat(0,0,marker);
-               } else {
-                  pldot(xx,y[i],dot);
-               }
-               plcolor(Black);
+               set_marker(i);
             } else
                pldot(xx,y[i],dot);
             if (xx>xmax_cur)
                break;
          }
       }
-      if (*numstring) {
+      if (poldeg) {
          for (ipol1=ipoln=-1,i=ifirst;i<n;i++) {
             if (x[i]<xmin_cur)
                continue;
@@ -300,6 +307,7 @@ void plevent(float xpointer,float ypointer,int key) {
                      "g : toggle grid-plotting\n"
                      "I : differentiate\n"
                      "i : integrate\n"
+                     "l : toggle labeling\n"
                      "m : print current x and y to stdout\n"
                      "M : print all x and y to stdout\n"
                      "o : toggle plotting of odd points only\n"
@@ -347,11 +355,11 @@ void plevent(float xpointer,float ypointer,int key) {
          conn=!conn;
          pldraw();
          break;
-      case 'd': // calculate polynomial through the visible points
-         poldeg=ROUND(number);
-         ZDR
       case 'D':
          dot=number;
+         ZDR
+      case 'd': // calculate polynomial through the visible points
+         poldeg=ROUND(number);
          ZDR
       case 'e':
          even=!even;
@@ -395,6 +403,9 @@ void plevent(float xpointer,float ypointer,int key) {
          ZDR
       case 's':
          stickmode=!stickmode;
+         DR
+      case 'l':
+         mark = ! mark;
          DR
       case 'm':
          printf("%d\t%g\t%g\n",mark_count++,xpointer,ypointer);
@@ -533,6 +544,7 @@ void plevent(float xpointer,float ypointer,int key) {
          break;
    }
 }
+
 int main(int argc, char *argv[]) {
    int nmax,i,bin=FALSE,wordlen=4;
    long k,datapoint=0,datalen=0,offset=0;
