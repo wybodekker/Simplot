@@ -8,9 +8,11 @@ $screen_default_char_height	= 3		; # default symbol height for screen
 
 use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
 
-for (qw/gs pnmcrop ppmtogif pdflatex convert/) {
+for (qw/gs pnmcrop ppmtogif pdflatex convert makedepend /) {
    executable($_,1) or exit 1;
 }
+
+system("echo '#include <xview/xview.h>' |cpp -E - >& /dev/null") and die "xview development package is not installed\n";
 
 open(OUT,">include/simpltfn.h") or
    die "could not open include/simpltfn.h for writing: $!\n";
@@ -81,12 +83,15 @@ clean:
 
 tar:
 	v=`grep = include/version.h|tr -dc "[0-9.]"`; \
-	mkdir -p simplot-$$v; \
-	rm -rf simplot-$$v/*; \
-	find . | \
-	perl -ne 'chomp; print "$$_\n" unless $(REMOVE)' | \
-	xargs cp -a --parents --target-directory=simplot-$$v; \
-	tar czf simplot-$$v.tar.gz simplot-$$v; \
+	tmp=/tmp/simplot-$$v; \
+	wd=`pwd`; \
+	mkdir -p $$tmp; \
+	rm -rf $$tmp/*; \
+	cp -a * $$tmp; \
+	cd $$tmp; \
+	make clean; \
+	cd ..; \
+	tar czf $$wd/simplot-$$v.tar.gz simplot-$$v; \
 	rm -r simplot-$$v 
 
 EOF
