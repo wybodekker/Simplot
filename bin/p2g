@@ -7,31 +7,10 @@ gs -q -dNOPAUSE \
       -dSAFER \
       -sDEVICE=ppmraw \
       -r100 \
-      -sOutputFile=/tmp/$$.ppm \
-      -sPAPERSIZE=a4 $1 </dev/null >/dev/null
+      -sOutputFile="|pnmcrop|ppmtogif >images/$base.gif" \
+      $1 </dev/null
 
-pnmcrop /tmp/$$.ppm 2> /dev/null |
-  pnmpad -white -left=5 -right=5 -top=5 -bottom=5 |
-  ppmtogif 2>/dev/null > images/$base.gif
-
-# make the pdf:
-# this corrects two bounding box errors made by simplot (need to be
-# solved):
-if [ $base = plfunc -o $base = plhiss ]; then
-gs 	-q \
-	-sDEVICE=epswrite \
-	-dNOPAUSE \
-	-dBATCH \
-	-dSAFER \
-	-dDEVICEWIDTH=250000 \
-	-dDEVICEHEIGHT=250000 \
-	-sOutputFile=/tmp/$$.eps \
-	$base.eps 
-epstopdf --outfile=images/$base.pdf /tmp/$$.eps
-else
-epstopdf --outfile=images/$base.pdf $base.eps
-fi
-
-rm -f /tmp/$$.{ppm,eps}
+# make the pdf for the manual:
+../bin/epstopdf $1 && mv $base.pdf images
 
 # $Id$
