@@ -1,4 +1,6 @@
 #!/usr/bin/perl -w
+use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
+executable('pnmpad',1) or exit 1;
 $install_directory='/usr/local';
 
 mkdir('lib',0755);
@@ -70,9 +72,13 @@ clean:
 
 tar:
 	v=`grep = include/version.h|tr -dc "[0-9.]"`; \
+	mkdir -p simplot-$$v; \
+	rm -rf simplot-$$v/*; \
 	find . | \
 	perl -ne 'chomp; print "$$_\n" unless $(REMOVE)' | \
-	xargs tar czf simplot-$$v.tar.gz 
+	xargs cp -a --parents --target-directory=simplot-$$v; \
+	tar czf simplot-$$v.tar.gz simplot-$$v; \
+	rm -r simplot-$$v 
 
 EOF
 ;
@@ -199,4 +205,30 @@ $_,$_,$_,$_
 
 .
 
+sub executable {
+    # executable return the full path of a named executable if it exists
+    # if it does not, it returns undef, or it dies, depending on the second argument
+    # arguments:
+    # 1. name of an executable
+    # 2. if 1, warn if executable is missing, if 2, make it lethal
+    my ( $ex, $needed ) = @_;
+    $needed||=0;
+    $ex =~ s/\s+.*//;
+    my $root = rootdir;
+    for my $dir (path) {
+        opendir( DOT, $dir =~ /^$root/ ? $dir
+                                       : catfile($ENV{PWD},$dir)
+               ) || next;
+        while ( my $e = readdir(DOT) ) {
+            next unless $e eq $ex;
+            $e = catfile($dir,$e);
+            next unless -f $e;
+            next unless -x $e;
+            return $e;
+        }
+    }
+    $needed and warn "executable $ex needed but not found\n";
+    $needed > 1 and exit 1;
+    return undef;
+}
 # $Id$
