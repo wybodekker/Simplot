@@ -169,7 +169,7 @@ void plinit(int drvr,char *file,
 
          P_filter=!*file; // tells plend to copy the plotfile to stdout
          if (P_filter) {
-            strcpy(P_plotfilename,"XXXXXX");
+            strcpy(P_plotfilename,"/tmp/XXXXXX");
             mkstemp(P_plotfilename);
          } else {
             strcpy(P_plotfilename,file);
