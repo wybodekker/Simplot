@@ -47,6 +47,8 @@ d|\rout pld        |x,y \b
 |                 |plot a dot with diameter equal to current linewidth in user units
 |\rout pldotm     |x,y \b
 |                 |plot a dot with diameter equal to current linewidth in millimeter units
+|\rout pldraw     |(void)\b
+|                 |the user's drawing routine; (re)draws everything
 e|\rout plend      |(void) \b
 |                 |end plotting session
 |\rout plevent    |xpointer,yointer ,event_code \b
