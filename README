@@ -17,7 +17,7 @@ Install as follows:
 	  # then edit the second line of configure
 	perl configure
 	make
-	make install
+	make install  # as root
 
 You can clean the simplot directory tree with:
 	make clean
@@ -26,7 +26,7 @@ You can re-calculate all dependencies with:
 
 This package should be downloadable from:
 
-http://www/servalys.nl
+http://www/servalys.nl/simplot/simplot-n.m.tar.gz
 
 The plot routines
 =================
