@@ -87,14 +87,19 @@ TAB lp{127mm}
 \arg e                  | Toggle plotting of even points only.
 \arg f                  | Fourier transform the data or (if current number is non-zero) transform them back
 \arg g                  | Toggle grid-plotting.
-\arg s                  | Toggle stick mode. In stick mode, datapoints are shown as sticks at position x with height y. This mode is especially useful for the detection of clustering in large amounts of data. The option m may be useful to output the x-values separating the clusters to standard output.
+\arg I			| differentiate.
+\arg i			| integrate.
+\arg l			| toggle labeling.
 \arg m                  | Print the pointer's current x and y to stdout.
+\arg M                  | Print all x and y to stdout.
 \arg o                  | Toggle plotting of odd points only.
 \arg O                  | Output differences datafile. The y-differences of the datapoints are written to a file with the same name as the input file (or xyplot, if input was from standard input) with a .txt extension. This is of course only useful for equidistant data.
 \arg p                  | Plot to a PDF file.
 \arg P                  | Plot to the plotter (an appropriate PDF conversion filter is aasumed to be installed).
 \arg q                  | Quit
 \arg r                  | Toggle residual plotting. The differences between the y-values of the datapoints and the y-values for the current polynomial are shown instead of the datapoints themselves. Pressing r again returns to the datapoint display.
+\arg s                  | Toggle stick mode. In stick mode, datapoints are shown as sticks at position x with height y. This mode is especially useful for the detection of clustering in large amounts of data. The option m may be useful to output the x-values separating the clusters to standard output.
+\arg S			| smooth, using current number as smoothing range.
 \arg w                  | Write out 4-byte integer binary. The y-values of the datapoints are written to a file with the same name as the input file (or xyplot, if input was from standard input) with a .out extension. This is of course only useful for equidistant data.
 \arg z                  | Zoom out by 10%.
 \arg [0-9.-]            | Used for entering numbers.
