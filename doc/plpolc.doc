@@ -9,7 +9,7 @@ DESCRIPTION
 declared \it double.
 
 SEE ALSO
-\rout plpoly \rout plpolf 
+\rout plpoly \rout plpolf
 
 EXAMPLES
 The following Simplot-program does not call plinit, because there is nothing

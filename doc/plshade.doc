@@ -26,6 +26,6 @@ BUGS
 Concave polygons give unpredictable results when shading lines cross the
 border more than twice.
 SEEEX
-\rout program
+\rout simplot program
 
 $Id$

@@ -24,7 +24,7 @@ SEEEX
 \rout plhiss
 \rout plhist
 \rout plsmooth
-\rout program
+\rout simplot program
 \rout plaxfit
 \rout plpie
 \rout plot

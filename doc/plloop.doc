@@ -9,7 +9,7 @@ key or a mouse button was hit. If so, \rout plevent is called, with
 information about the key that was hit and the current position of the mouse
 pointer.
 
-The user is responsible for delivering the \rout plevent routine. See 
+The user is responsible for delivering the \rout plevent routine. See
 \rout plevent.
 
 If the plotter driver is PostScript (PS or PSL) then plloop is equivalent to

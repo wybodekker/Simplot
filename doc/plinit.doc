@@ -9,9 +9,9 @@ ARG initial_font     char*   ---    initial font name
 ARG alternate_font   char*   ---    alternate font name
 
 DESCRIPTION
-\this 
+\this
 (re)initializes plot package. It chooses a new plotter driver.
-Currently three drivers are available: 
+Currently three drivers are available:
 DL
 \dt PS portrait oriented PostScript
 \dt PSL landscape oriented PostScript
@@ -125,7 +125,7 @@ SEEEX
 \rout plhist
 \rout plsmooth
 \rout plloop
-\rout program
+\rout simplot program
 \rout plaxfit
 \rout plpolar
 \rout plpie

@@ -3,14 +3,14 @@ SHORT overview of available routines
 
 DESCRIPTION
 Simplot is a plot package, especially designed for C programmers. It also
-contains a \rout program for use by those having no
+contains a \rout simplot program for use by those having no
 programming experience at all.
 
 A very simple program, let's call it simple.c,  looks like this:
 
 VERB
 #include <simplot.h>
- 
+
 int main(void) {
    plinit(X,"",200,200,15,15,"","");
    plloop();
@@ -24,7 +24,7 @@ default \tt plevent routine, which recognises only a few interactions: the key s
 \tt q
 ends your program, and the left mouse button displays cross hairs and their \tt (x,y)
 position. The window also shows one button `Quit', which you can click with obvious
-results. 
+results.
 
 Assuming that you installed Simplot in the default location, \tt /simplot, you can
 compile this program with:
@@ -45,7 +45,7 @@ You can make your own \tt plevent routine to have more functionality. Here is an
 
 VERB
 #include <simplot.h>
-  
+
 void plevent(float x, float y, int key) {
    static float xx,yy;
    static int leftdown=FALSE;
@@ -89,7 +89,7 @@ int main(void) {
 ENDVERB
 
 This program shows the same cross hairs as the previous example, but in this case on
-pressing the middle mouse button. The left button now lets you draw free-hand curves. 
+pressing the middle mouse button. The left button now lets you draw free-hand curves.
 
 Here is an overview of all Simplot's routines; click on the routine names for full
 detail:

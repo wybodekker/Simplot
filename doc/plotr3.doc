@@ -1,4 +1,4 @@
-NAME plotr
+NAME plotr3
 SHORT move pen in 3-D user units, relative to current position
 TYPE void
 ARG x,y,z          float  uu   relative new pen position

@@ -5,7 +5,7 @@ ARG dx               float   mm   width of the rectangle
 ARG dy               float   mm   height of the rectangle
 
 DESCRIPTION
-\this draws a rectangle from the current position to 
+\this draws a rectangle from the current position to
 (current x+\arg dx,current y+\arg dy) in millimeter units
 and fills it with the current fill color.  Setting the fill color
 to NoColor inhibits filling.

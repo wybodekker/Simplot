@@ -53,7 +53,7 @@ SEEEX
 \rout plformat
 \rout plloop
 \rout plmvorg
-\rout program
+\rout simplot program
 \rout plfunc
 \rout plpolar
 \rout plrotate

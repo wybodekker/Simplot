@@ -1,5 +1,5 @@
 NAME plbox
-SHORT plot a rectangle with rounded corners 
+SHORT plot a rectangle with rounded corners
 TYPE void
 ARG x1,y1            float   uu   position of a corner of the box
 ARG x2,y2            float   uu   position of the opposite corner
@@ -13,6 +13,6 @@ EXAMPLES
 FILE plbox.sim
 GIF plbox
 SEEEX
-\rout program
+\rout simplot program
 
 $Id$

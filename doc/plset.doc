@@ -10,8 +10,8 @@ value and description of the global values:
 
 TAB lrp{109mm}
 global    |default  |description \b
-ANGLE     |0        |plotting direction in degrees relative to the x-axis for symbols and texts. Changing the direction of the x-axis thus also changes the direction for plotting symbols.  
-CAPSTYLE  |CapRound |set the linecapping style. Choices are CapNotLast (X only), CapButt, CapRound and CapProjecting. 
+ANGLE     |0        |plotting direction in degrees relative to the x-axis for symbols and texts. Changing the direction of the x-axis thus also changes the direction for plotting symbols.
+CAPSTYLE  |CapRound |set the linecapping style. Choices are CapNotLast (X only), CapButt, CapRound and CapProjecting.
 CROSS     |FALSE    |if TRUE, axes will cross in (XCROSS,YCROSS) (in user units, see below), otherwise axes will cross in (xmin,ymin) (see \rout plaxes).
 DASHUNIT  |1        |unit in line_style definitions. If set to 0.1, then plot(...,...,1111) plot 0.1 mm down, 0.1 mm up, 0.1 mm down, 0.1 mm up, etcetera.
 HEIGHT    |2        |set the symbol height in mm.
@@ -30,7 +30,7 @@ XCROSS    |0        |x-position in user units where y-axis crosses the x-axis.  
 YCROSS    |0        |y-position in user units where x-axis crosses the y-axis.  Effective only if CROSS!=0
 XIN       |FALSE    |if TRUE, scale marks and texts are plotted below the x-axis, if zero, they are plotted above the x-axis
 YIN       |FALSE    |if TRUE, scale marks and texts are plotted to the left of the y-axis, if zero, they are plotted to the right of the y-axis
-XGRID     |FALSE    |if TRUE, gridlines are plotted through number bearing scale marks of the x-axis  
+XGRID     |FALSE    |if TRUE, gridlines are plotted through number bearing scale marks of the x-axis
 YGRID     |FALSE    |similarly for the y-axis
 XLOG      |FALSE    |if TRUE, an x-axis with logarithmic divisions will be plotted and the coordinate system will be defined logarithmically in the x-direction.
 YLOG      |FALSE    |similarly for the y-axis
@@ -58,7 +58,7 @@ SEEEX
 \rout plpline
 \rout plsmooth
 \rout plloop
-\rout program
+\rout simplot program
 \rout plpie
 
 $Id$

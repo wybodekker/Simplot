@@ -12,6 +12,6 @@ EXAMPLES
 FILE plbox.sim
 GIF plbox
 SEEEX
-\rout program
+\rout simplot program
 
 $Id$

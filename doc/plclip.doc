@@ -10,7 +10,7 @@ DESCRIPTION
 EXAMPLES
 The following example draws a rectangle, sets clipping to this rectangle and
 then plots two long strings, one in the center of the rectangle and one
-centered on the bottom line.  
+centered on the bottom line.
 
 SEE ALSO
 \rout plclipm

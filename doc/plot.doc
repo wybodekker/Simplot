@@ -18,7 +18,7 @@ DL
   number of dash units<sup>1</sup> by which the pen is alternatingly
   going up and down. Alternatively, a leading 1 may be added to the 4-digit
   number, resulting in the dash unit to be set to 0.1 mm temporarily.
-  
+
   The lengths over which the pen went up and down is remembered between
   successive calls of \this or any other routine producing dashed lines, thus
   allowing building up a dashed line from many small sections.
@@ -62,7 +62,7 @@ SEEEX
 \rout plpline
 \rout plloop
 \rout plsmooth
-\rout program
+\rout simplot program
 \rout plpie
 \rout plpolar
 \rout plevent

@@ -19,7 +19,7 @@ SEEEX
 \rout pldot
 \rout plloop
 \rout plmvorg
-\rout program
+\rout simplot program
 \rout plfunc
 \rout pltrace
 

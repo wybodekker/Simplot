@@ -24,7 +24,7 @@ SEEEX
 \rout plfont
 \rout plreserv
 \rout plloop
-\rout program
+\rout simplot program
 \rout plpolar
 
 $Id$

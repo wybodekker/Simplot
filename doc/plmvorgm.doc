@@ -12,7 +12,7 @@ The following program draws axes, then moves the origin and plots the same
 axes again; as the axes cross in the origin (\it i.e. in the point (0,0)) in
 millimeters, the new axes are shifted with respect to the initial axes.
 Finally, a dot is plotted in the new coordinate system, before as well as
-after moving the origin with \rout plmvorgm.  
+after moving the origin with \rout plmvorgm.
 
 FILE plmvorg.sim
 GIF plmvorg

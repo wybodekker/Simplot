@@ -32,7 +32,7 @@ XU2P           |plit-scaling factor in the x-direction (size of the user unit in
 YU2P           |plit-scaling factor in the y-direction (size of the user unit in plits)
 XSIZE          |paper size in mm in the x-direction
 YSIZE          |paper size in mm in the y-direction
-EVENT_ASCII    |TRUE if the last X-event was caused by an ASCII key    
+EVENT_ASCII    |TRUE if the last X-event was caused by an ASCII key
 EVENT_BUTTON   |TRUE if the last X-event was caused by a mouse button
 EVENT_DOWN     |TRUE if the last X-event was caused by a key or button being pressed
 EVENT_FUNCTION |TRUE if the last X-event was caused by a function key

@@ -23,6 +23,6 @@ SEEEX
 \rout plpoly
 \rout plshade
 \rout plsmooth
-\rout program
+\rout simplot program
 
 $Id$

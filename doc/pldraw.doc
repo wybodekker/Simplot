@@ -1,11 +1,11 @@
-NAME plevent
+NAME pldraw
 SHORT is the user's drawing routine
 TYPE void
-ARG ---   void ---   ---  
+ARG ---   void ---   ---
 
 DESCRIPTION
 \this is the user's drawing routine.  The standard one, delivered with the
-\rout SIMPLOT-package does nothing at all.  The user should use a
+SIMPLOT-package does nothing at all.  The user should use a
 copy of \arg pldraw and change it to his needs.
 
 EXAMPLES

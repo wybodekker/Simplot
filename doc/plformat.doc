@@ -1,4 +1,4 @@
-NAME plformat 
+NAME plformat
 SHORT plot text by extended C-formatstring with various justifications
 TYPE void
 ARG leftright        float   text horizontal shift
@@ -31,7 +31,7 @@ EXAMPLES
 The following script shows how text can be justified relative to the current
 point:
 
-FILE plformat.sim 
+FILE plformat.sim
 GIF plformat
 
 The following example plots symbol tables showing the Ascii
@@ -62,7 +62,7 @@ SEEEX
 \rout plfont
 \rout plloop
 \rout plsmooth
-\rout program
+\rout simplot program
 \rout plpolar
 \rout plpolv
 \rout plot

@@ -28,7 +28,7 @@ SEEEX
 \rout plreserv
 \rout plhist
 \rout plloop
-\rout program
+\rout simplot program
 \rout plpolar
 
 $Id$
