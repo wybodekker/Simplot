@@ -5,17 +5,15 @@ use vars qw($d);
 open(OUT,">manual.tex") or die "could not open $file.html\n";
 print OUT <<'EOF';
 \documentclass[a4page,english,twoside]{article}
-\usepackage{multicol,fancyhdr,longtable,txfonts,ctable,colortbl,graphicx,hyperref}
+\usepackage{multicol,fancyhdr,longtable,txfonts,booktabs,colortbl,graphicx,hyperref}
 
-\usepackage[verbose,
-            dvips=false,pdftex=false,vtex=false,
-            a4paper,
-            text={160mm,62\baselineskip},
-            foot=2\baselineskip,
-            left=25mm,
-            twosideshift=7.5mm,
-            twoside
-           ]{geometry}
+\usepackage[
+   pdftex,
+   papersize={210mm,297mm},
+   body={160mm,252mm},
+   bottom=20mm,
+   twoside 
+]{geometry}
 
 \definecolor{pink}{rgb}{1,.8,.8}
 \definecolor{lightblue}{rgb}{.8,.8,1}
@@ -27,6 +25,11 @@ print OUT <<'EOF';
 \pagestyle{fancy}
 \fancyhead[RE,LO]{\textsl{SIMPLOT -- THE MANUAL}}
 \fancyhead[RO,LE]{\textsl{\leftmark}}
+
+\def\NN{\tabularnewline}
+\def\FL{\toprule}
+\def\ML{\NN\midrule}
+\def\LL{\NN\bottomrule}
 
 \parskip2ex
 \parindent0pt
