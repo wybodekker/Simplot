@@ -151,8 +151,6 @@ s|\rout plsave     |(void)\b
 |                 |hatch polygon
 |\rout plsize     |*s \b
 |                 |return the length of a string plotted in the current font
-|\rout plsmof     |(*func )(ipt ),irange \b
-|                 |smooth a function
 |\rout plsmooth   |*a ,n,k \b
 |                 |perform k-point smoothing on (x,y) array
 |\rout plsort     |*x,*y ,n \b
