@@ -1,4 +1,4 @@
-// this one gives the same bad results as the original fortran routine 
+// this one gives the same bad results as the original fortran routine
 // it acts as plpline)
 // see plcfit.f below
 // and acm 433, from which plcfit.f was derived
@@ -7,74 +7,105 @@
 #include <math.h>
 // __________ plcfit __________
 
-void plcfit(double *x,double *y,int l,int ic)
-{ int i,k5,ll,j,m;
-  double a3=0,a4=0,b2=0,b3=0,b4=0,dz=0,p0=0,p1,p2=0,p3=0,q0=0,q1,q2,q3,cos2=0,cos3=0,sin2=0,sin3=0,x3=0,x4=0,x5=0,y3=0,y4=0,y5=0,z;
+void plcfit(double *x,double *y,int l,int ic) {
+   int i,k5,ll,j,m;
+   double a3=0,a4=0,b2=0,b3=0,b4=0,dz=0,p0=0,p1,p2=0,p3=0,q0=0,q1,q2,q3,cos2=0,cos3=0,sin2=0,sin3=0,x3=0,x4=0,x5=0,y3=0,y4=0,y5=0,z;
 
-  // initialization 
+   // initialization
 
-  for (ll=l,i=1;i<l;i++) if (x[i]==x[i-1] && y[i]==y[i-1]) ll--;
-  if (ll<3) P_err(3); // <3 non-equiv. points 
+   for (ll=l,i=1;i<l;i++)
+      if (x[i]==x[i-1] && y[i]==y[i-1])
+         ll--;
+   if (ll<3)
+      P_err(3); // <3 non-equiv. points
 
-  k5 = 1;
-  for (i=1;i<=ll;i++)   // pick up necessary x and y values and estimate them if necessary 
-  { if (i==1)
-    { x3=x[0]; y3=y[0];
-      x4=x[1]; y4=y[1];
-      plot(x3,y3,UP);     // pen to first point 
-      a3 = x4-x3; b3 = y4-y3;
-    } else
-    { p0 = x3; q0 = y3; x3 = x4; y3 = y4; x4 = x5; y4 = y5;
-      p2 = dz; p3 = b2; dz = a3; b2 = b3; a3 = a4; b3 = b4;
-      if (i>=l-1)
-      { a4 = a3+a3-dz; cos2 = cos3;
-        b4 = b3+b3-b2; sin2 = sin3;
-        goto L70;
+   k5 = 1;
+   for (i=1;i<=ll;i++)   // pick up necessary x and y values and estimate them if necessary
+   { if (i==1) {
+         x3=x[0];
+         y3=y[0];
+         x4=x[1];
+         y4=y[1];
+         plot(x3,y3,UP);     // pen to first point
+         a3 = x4-x3;
+         b3 = y4-y3;
+      } else {
+         p0 = x3;
+         q0 = y3;
+         x3 = x4;
+         y3 = y4;
+         x4 = x5;
+         y4 = y5;
+         p2 = dz;
+         p3 = b2;
+         dz = a3;
+         b2 = b3;
+         a3 = a4;
+         b3 = b4;
+         if (i>=l-1) {
+            a4 = a3+a3-dz;
+            cos2 = cos3;
+            b4 = b3+b3-b2;
+            sin2 = sin3;
+            goto L70;
+         }
       }
-    }
 
-    do                                  // skip identical points 
-    { k5++;
-			x5=x[k5]; y5=y[k5];
-      a4 = x5-x4; b4 = y5-y4;
-    } while (a4==0 && b4==0);
+      do                                  // skip identical points
+      {
+         k5++;
+         x5=x[k5];
+         y5=y[k5];
+         a4 = x5-x4;
+         b4 = y5-y4;
+      } while (a4==0 && b4==0);
 
-    // numerical differentiation 
+      // numerical differentiation
 
-    if (i==1)
-    { // extrapolate 
-      dz = a3+a3-a4; p2 = dz+dz-a3;
-      b2 = b3+b3-b4; p3 = b2+b2-b3;
-    } else
-    { cos2 = cos3; sin2 = sin3;
-    }
+      if (i==1) { // extrapolate
+         dz = a3+a3-a4;
+         p2 = dz+dz-a3;
+         b2 = b3+b3-b4;
+         p3 = b2+b2-b3;
+      } else {
+         cos2 = cos3;
+         sin2 = sin3;
+      }
 L70:
-    q2 = fabs(a3*b4-a4*b3);
-    q3 = fabs(p2*b2-dz*p3);
-    if (q2+q3==0)
-    { q2 = hypot(a3,b3);
-      q3 = hypot(dz,b2);
-    }
-    cos3 = q2*dz+q3*a3;
-    sin3 = q2*b2+q3*b3;
-    z = hypot(sin3,cos3);
-    if (z) { cos3 /= z; sin3 /= z; }
-
-    if (i!=1)           // determination of the coefficients 
-    { z = hypot(dz,b2); // distance between start and end point in plits 
-      p1 = z*cos2; p2 = 3.0*dz-z*(cos2+cos2+cos3); p3 = dz-p1-p2;
-      q1 = z*sin2; q2 = 3.0*b2-z*(sin2+sin2+sin3); q3 = b2-q1-q2;
-
-      // plotting of the polynomials 
-
-      m = MAX(z/10,1.); dz = 1./m;      // curve is composed of straight lines of about 10 plits 
-      for (z=0,j=1;j<=m;j++)
-      { z += dz;
-        plot(p0+z*(p1+z*(p2+z*p3)),q0+z*(q1+z*(q2+z*q3)),ic);
+      q2 = fabs(a3*b4-a4*b3);
+      q3 = fabs(p2*b2-dz*p3);
+      if (q2+q3==0) {
+         q2 = hypot(a3,b3);
+         q3 = hypot(dz,b2);
       }
-      plot(x3,y3,ic);
-    }
-  }
+      cos3 = q2*dz+q3*a3;
+      sin3 = q2*b2+q3*b3;
+      z = hypot(sin3,cos3);
+      if (z) {
+         cos3 /= z;
+         sin3 /= z;
+      }
+
+      if (i!=1)           // determination of the coefficients
+      { z = hypot(dz,b2); // distance between start and end point in plits
+         p1 = z*cos2;
+         p2 = 3.0*dz-z*(cos2+cos2+cos3);
+         p3 = dz-p1-p2;
+         q1 = z*sin2;
+         q2 = 3.0*b2-z*(sin2+sin2+sin3);
+         q3 = b2-q1-q2;
+
+         // plotting of the polynomials
+
+         m = MAX(z/10,1.);
+         dz = 1./m;      // curve is composed of straight lines of about 10 plits
+         for (z=0,j=1;j<=m;j++) {
+            z += dz;
+            plot(p0+z*(p1+z*(p2+z*p3)),q0+z*(q1+z*(q2+z*q3)),ic);
+         }
+         plot(x3,y3,ic);
+      }
+   }
 }
 
 //       subroutine plcfit(x,y,l,dashl)
@@ -84,30 +115,30 @@ L70:
 // * this routine is a modified extract from acm 433
 // * all parts used only for single-valued functions
 // * have been rejected. output is directly to the plotter
-// 
+//
 // * this subroutine plots a smooth curve through the data points given
 // * in the arrays x and y of length l.
-// 
+//
 //       real x(l),y(l)
 //       equivalence (x2,p0),(y2,q0),(w2,q2),(w3,q3),(a1,p2),(b1,p3),
 //      *            (a2,dz),(r,z)
-// 
+//
 // * initialization
-// 
+//
 //       dfd = dfdash
 //       dfdash = dashl
-// 
+//
 //       ll = l
 //       do 10 i=2,l
 //          if (x(i).eq.x(i-1) .and. y(i).eq.y(i-1)) ll = ll-1
 //    10 continue
 //       if (ll.lt.3) call plexit(' .lt.3 non-equiv. points in plcfit')
-// 
+//
 //       k5 = 2
 //       do 200 i=1,ll
-// 
+//
 // * pick up necessary x and y values and estimate them if necessary
-// 
+//
 //          if (i.eq.1) then
 //             call p0odp(x,y,x3,y3)
 //             call p0odp(x(2),y(2),x4,y4)
@@ -142,9 +173,9 @@ L70:
 //          b4 = y5-y4
 //          if (a4.eq.0 .and. b4.eq.0) goto 50
 // *           (skip identical points)
-// 
+//
 // *    numerical differentiation
-// 
+//
 //          if (i.eq.1) then
 // *              (extrapolate)
 //             a2 = a3+a3-a4
@@ -170,9 +201,9 @@ L70:
 //             sin3 = sin3/r
 //          endif
 //          if (i.eq.1) goto 200
-// 
+//
 // *    determination of the coefficients
-// 
+//
 //          r = sqrt(a2*a2+b2*b2)
 // *           (distance between start and end point in plits)
 //          p1 = r*cos2
@@ -181,9 +212,9 @@ L70:
 //          q1 = r*sin2
 //          q2 = 3.0*b2-r*(sin2+sin2+sin3)
 //          q3 = b2-q1-q2
-// 
+//
 // *    plotting of the polynomials
-// 
+//
 //          m = max(r/10,1.)
 //          dz = 1./m
 // *           (curve is composed of straight lines of about 10 plits)

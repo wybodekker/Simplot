@@ -6,8 +6,8 @@ void plarcm(float xcentr,
             float radius,
             float angl,
             float arc,
-            int ic)
-{ P_arc(xcentr,ycentr,radius,angl,arc,plotm,ic);
+            int ic) {
+   P_arc(xcentr,ycentr,radius,angl,arc,plotm,ic);
 }
 
 // $Id$

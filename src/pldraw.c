@@ -1,5 +1,4 @@
 void pldraw(void)
-{ 
-}
+{}
 
 // $Id$

@@ -10,8 +10,8 @@ void plarrowm(float dx,
               int open,
               int filled,
               int perp,
-              char *text) { 
-  plarrow(dx/plget(XU2M),dy/plget(YU2M),dptr,angs,angl,dubbel,open,filled,perp,text);
+              char *text) {
+   plarrow(dx/plget(XU2M),dy/plget(YU2M),dptr,angs,angl,dubbel,open,filled,perp,text);
 }
 
-// $Id: 
+// $Id:
