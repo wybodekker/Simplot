@@ -1,5 +1,5 @@
 #!/usr/bin/perl -w
-$install_directory='/home/site';
+$install_directory='/usr/local';
 
 mkdir('lib',0755);
 %handles=(DOT=>'.',DOC=>'doc',SRC=>'src');
@@ -47,13 +47,13 @@ manpages:
 	cd ..;
 
 install:
-	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplotfonts,simplot/html/images}; \
+	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplot/fonts,simplot/html/images}; \
 	cp -af lib/libsimplot.a $(INSTALLDIR)/lib; \
 	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
 	cp -af bin/simpl{ot,ter,tps} bin/{simman,xyplot} $(INSTALLDIR)/bin; \
 	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot; \
 	cp -af doc/{images,*.html} $(INSTALLDIR)/simplot/html; \
-	cp -af fonts/* $(INSTALLDIR)/simplotfonts;
+	cp -af fonts/* $(INSTALLDIR)/simplot/fonts;
 
 clean:
 	find . -type f -exec $(remove) {} \; 
