@@ -5,7 +5,7 @@ use File::Find;
 sub wanted {
   return unless -f;
   return if /(navbar|index).html/;
-  return if /(back|back_nav|but|plbutton).gif/;
+  return if /(back|back_nav|but|plbutton|tex|texdark).gif/;
   return if /plbutton.png/;
   return unless (				# remove it if 
     /(.*).html$/ &&				# it is an html file, but
