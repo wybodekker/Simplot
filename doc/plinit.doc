@@ -58,31 +58,27 @@ string.
 
 Available Postscript fonts have names constructed from the capital letters of
 their standard Postscript names.  Their geometries are found in files with
-those names in the directory \tt /simplot/fonts.  Furthermore, three fonts:
-Artist, Artist-Bold and Triplex are available - these are the fonts Simplot
-came with in the old days (i.e. in the seventies).  Currently available fonts
+those names in the directory \tt /simplot/fonts.  Currently available fonts
 are:
 
 TAB llll
-A     |Artist                    |HNBO  |Helvetica-Narrow-BoldOblique
-AB    |Artist-Bold               |HNO   |Helvetica-Narrow-Oblique
-T     |Triplex                   |HO    |Helvetica-Oblique
-AGB   |AvantGarde-Book           |NCSB  |NewCenturySchlbk-Bold
-AGBO  |AvantGarde-BookOblique    |NCSBI |NewCenturySchlbk-BoldItalic
-AGD   |AvantGarde-Demi           |NCSI  |NewCenturySchlbk-Italic
-AGDO  |AvantGarde-DemiOblique    |NCSR  |NewCenturySchlbk-Roman
-BD    |Bookman-Demi              |PB    |Palatino-Bold
-BDI   |Bookman-DemiItalic        |PBI   |Palatino-BoldItalic
-BL    |Bookman-Light             |PI    |Palatino-Italic
-BLI   |Bookman-LightItalic       |PR    |Palatino-Roman
-C     |Courier                   |S     |Symbol
-CB    |Courier-Bold              |TB    |Times-Bold
-CBO   |Courier-BoldOblique       |TBI   |Times-BoldItalic
-CO    |Courier-Oblique           |TI    |Times-Italic
-H     |Helvetica                 |TR    |Times-Roman
-HB    |Helvetica-Bold            |ZCMI  |ZapfChancery-MediumItalic
-HN    |Helvetica-Narrow          |ZD    |ZapfDingbats
-HNB   |Helvetica-Narrow-Bold
+AGB   |AvantGarde-Book                 |HNO   |Helvetica-Narrow-Oblique
+AGBO  |AvantGarde-BookOblique          |HO    |Helvetica-Oblique
+AGD   |AvantGarde-Demi                 |NCSB  |NewCenturySchlbk-Bold
+AGDO  |AvantGarde-DemiOblique          |NCSBI |NewCenturySchlbk-BoldItalic
+BD    |Bookman-Demi                    |NCSI  |NewCenturySchlbk-Italic
+BDI   |Bookman-DemiItalic              |NCSR  |NewCenturySchlbk-Roman
+BL    |Bookman-Light                   |PB    |Palatino-Bold
+BLI   |Bookman-LightItalic             |PBI   |Palatino-BoldItalic
+C     |Courier                         |PI    |Palatino-Italic
+CB    |Courier-Bold                    |PR    |Palatino-Roman
+CBO   |Courier-BoldOblique             |S     |Symbol
+CO    |Courier-Oblique                 |TB    |Times-Bold
+H     |Helvetica                       |TBI   |Times-BoldItalic
+HB    |Helvetica-Bold                  |TI    |Times-Italic
+HN    |Helvetica-Narrow                |TR    |Times-Roman
+HNB   |Helvetica-Narrow-Bold           |ZCMI  |ZapfChancery-MediumItalic
+HNBO  |Helvetica-Narrow-BoldOblique    |ZD    |ZapfDingbats
 ENDTAB
 
 If an empty string is given, Helvetica ("H") is used for the

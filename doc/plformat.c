@@ -2,14 +2,11 @@
 #include <string.h>
 #include <simplot.h>
 int main()
-{ int i,j,k,nf=7,ifont;
+{ int i,j,k,nf=4,ifont;
   float x,y;
-  char *font[]={"H","S","A","AB","T","ZCMI","ZD"};
+  char *font[]={"H","S","ZCMI","ZD"};
   char *fontname[]={"Helvetica",
                     "Symbol",
-		    "Artist",
-		    "Artist-Bold",
-		    "Triplex",
                     "ZapfChancery-MediumItalic",
                     "ZapfDingbats"};
 
