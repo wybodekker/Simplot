@@ -29,9 +29,9 @@ mrkcol[MAXCOLORS];
 char text[511]="";
 char xtext[511]="";
 char ytext[511]="";
-char *in_file="XXXXXX";		// taken from command line or, by default, created with mkstemp
-char out_file[255]="xyplot.txt";	// in_file.txt or, if in_file was empty: xyplot.txt
-char bin_file[255]="xyplot.out";	// in_file.out or, if in_file was empty: xyplot.out
+char in_file[255]="XXXXXX";	// taken from command line or, by default, created with mkstemp
+char out_file[255]="xyplot.txt";// in_file.txt or, if in_file was empty: xyplot.txt
+char bin_file[255]="xyplot.out";// in_file.out or, if in_file was empty: xyplot.out
 char plot_file[255]="xyplot";	// in_file.eps or, if in_file was empty: xyplot (plinit will hang-on the .eps)
 char plot_command[255]="lpr ";
 char temp[511];
@@ -639,7 +639,7 @@ int main(int argc, char *argv[]) {
          }
          i+=2;
       } else
-         in_file=argv[i++];
+         strcpy(in_file,argv[i++]);
    }
 
    if (!strcmp(in_file,"XXXXXX")) {
@@ -653,8 +653,7 @@ int main(int argc, char *argv[]) {
             fwrite(&c,1,1,tmp);
       }
       fclose(tmp);
-      if (!*text)
-         strcpy(text,"standard input");
+      if (!*text) strcpy(text,"standard input");
    } else {
       strcpy(plot_file,in_file); // plinit will hang-on the .eps
       strcpy(out_file,in_file);
