@@ -12,7 +12,7 @@ void plinit(int drvr,char *file,
             float xorg, float yorg,
             char *fnt0, char *fnt1)
 { 
-  char *plotfilename,*temp;
+  char *temp;
   P_style=    
   P_last_style= UP;
   P_border=
@@ -27,6 +27,7 @@ void plinit(int drvr,char *file,
   P_fill=
   P_ended=
   P_eyeset=
+  P_pdf =
   P_point=
   P_print=
   P_xgrid=
@@ -118,98 +119,100 @@ void plinit(int drvr,char *file,
   if (!P_stackptr) P_err(15,""); // stack allocation failure
   P_stacktop = P_stackptr;
   P_stackbottom = P_stacktop+STACKSIZE-1;
-  switch(P_driver)
-  {
-  case PSL: P_driver=PS; P_landsc=TRUE;
-  case PS:
-    P_ppmm = DOTSPERINCH/25.4;
-    P_xsize = xsize*P_ppmm;
-    P_ysize = ysize*P_ppmm;
-    P_font0=strlen(fnt0)?fnt0:"H";
-    P_font1=strlen(fnt1)?fnt1:"S";
-    if (P_landsc) P_swap(&P_xsize,&P_ysize);
-
-    // first we create the simpltps command, which will also contain the 
-    // plotfile's name. simpltps is an external program which will create
-    // the plotfile and write the PostScript header to it
-
-    temp=(char *)malloc(512);
-    sprintf(temp,"simpltps %s %d %s %d %g %d ",
-            P_font0,P_font(P_font0,P_widths0,&P_Xsize0),
-            P_font1,P_font(P_font1,P_widths1,&P_Xsize1),
-            P_landsc?P_ysize:0,
-            P_landsc?90:0
-           );
-
-    // the simplts command is not yet complete: we will have to add the
-    // name of the plotfile.
-    // If an empty name was given it should effectively be
-    // stdout. However, we must then make an intermediate temporary file and 
-    // copy it to stdout when we arrive in plend, since plend will have to 
-    // write bounding box information in the start of the finished plotfile
-    
-    plotfilename=temp+strlen(temp);
-    P_filter=!*file; // tells plend to copy the plotfile to stdout
-    if (P_filter)
-    {
-      tmpnam(plotfilename);
-    }
-    else
-    { strcpy(plotfilename,file);
-      strcat(plotfilename,".eps");    // append standard extension
-    }
-
-    // now create the plotfile and write its header:
-    system(temp);
-
-    // and open it for append:
-    if (!(P_file = fopen(plotfilename,"r+"))) P_err(47,plotfilename);
-    fseek(P_file,0L,SEEK_END);
-    free(temp);
-
-    break;
+  if (P_driver == PDFL) {P_driver=PSL; P_pdf=TRUE; }
+  if (P_driver == PDF) {P_driver=PS; P_pdf=TRUE; }
+  switch(P_driver) {
+    case PSL: P_driver=PS; P_landsc=TRUE;
+    case PS:
+      P_ppmm = DOTSPERINCH/25.4;
+      P_xsize = xsize*P_ppmm;
+      P_ysize = ysize*P_ppmm;
+      P_font0=strlen(fnt0)?fnt0:"H";
+      P_font1=strlen(fnt1)?fnt1:"S";
+      if (P_landsc) P_swap(&P_xsize,&P_ysize);
+  
+      // first we create the simpltps command, which will also contain the 
+      // plotfile's name. simpltps is an external program which will create
+      // the plotfile and write the PostScript header to it
+  
+      temp=(char *)malloc(1024);
+      sprintf(temp,"simpltps %s %d %s %d %g %d ",
+              P_font0,P_font(P_font0,P_widths0,&P_Xsize0),
+              P_font1,P_font(P_font1,P_widths1,&P_Xsize1),
+              P_landsc?P_ysize:0,
+              P_landsc?90:0
+             );
+  
+      // the simplts command is not yet complete: we will have to add the
+      // name of the plotfile.
+      // If an empty name was given it should effectively be
+      // stdout. However, we must then make an intermediate temporary file and 
+      // copy it to stdout when we arrive in plend, since plend will have to 
+      // write bounding box information in the start of the finished plotfile
+      
+      P_filter=!*file; // tells plend to copy the plotfile to stdout
+      if (P_filter) {
+        tmpnam(P_plotfilename);
+      } else {
+        strcpy(P_plotfilename,file);
+        strcat(P_plotfilename,".eps");    // append standard extension
+      }
+      strcat(temp,P_plotfilename);
+  
+      // now create the plotfile and write its header:
+      system(temp);
+  
+      // and open it for append:
+      if (!(P_file = fopen(P_plotfilename,"r+"))) P_err(47,P_plotfilename);
+      fseek(P_file,0L,SEEK_END);
+      free(temp);
+  
+      break;
     case X:
-    P_ppmm = 4.063;
-    P_xsize = xsize*P_ppmm;
-    P_ysize = ysize*P_ppmm;
-    P_font0=strlen(fnt0)?fnt0:"-*-helvetica-medium-r-*-*-15-*-*-*-*-*-*-*";
-    P_font1=strlen(fnt1)?fnt1:"-*-symbol-medium-r-*-*-15-*-*-*-*-*-*-*";
-    xv_init(0);		// Connect to X server
-    P_frame = xv_create(0,FRAME,
-      FRAME_LABEL,	file,
-      XV_WIDTH,       (int)P_xsize,
-      XV_HEIGHT,      25,
-      NULL);
-    P_panel = xv_create(P_frame,PANEL,
-      PANEL_ITEM_X_GAP,		2,
-      PANEL_ITEM_Y_GAP,		2,
-      NULL);
-    xv_create(P_panel,PANEL_BUTTON,
-      PANEL_LABEL_STRING,	"Quit",
-      PANEL_NOTIFY_PROC,	plend,
-      NULL);
-    P_canvas = (Canvas)xv_create(P_frame, CANVAS,
-      XV_WIDTH,               (int)P_xsize,
-      XV_HEIGHT,              (int)P_ysize,
-      CANVAS_X_PAINT_WINDOW,  FALSE,
-      CANVAS_REPAINT_PROC,    pldraw,
-      NULL);
-    window_fit(P_frame);
-    P_display=(Display *)xv_get(P_frame,XV_DISPLAY);
-    P_colormap   = DefaultColormap(P_display, DefaultScreen(P_display));
-    xv_set(canvas_paint_window(P_canvas),
-        WIN_EVENT_PROC,         P_event, // see definition in P_event.h and simplot.h
-        WIN_CONSUME_EVENTS,
-           KBD_USE, KBD_DONE, LOC_WINENTER, LOC_DRAG, WIN_ASCII_EVENTS, WIN_MOUSE_BUTTONS, NULL,
+      P_ppmm = 4.063;
+      P_xsize = xsize*P_ppmm;
+      P_ysize = ysize*P_ppmm;
+      P_font0=strlen(fnt0)?fnt0:"-*-helvetica-medium-r-*-*-15-*-*-*-*-*-*-*";
+      P_font1=strlen(fnt1)?fnt1:"-*-symbol-medium-r-*-*-15-*-*-*-*-*-*-*";
+      xv_init(0);		// Connect to X server
+      P_frame = xv_create(0,FRAME,
+        FRAME_LABEL,	file,
+        XV_WIDTH,       (int)P_xsize,
+        XV_HEIGHT,      25,
         NULL);
-    P_menu=xv_create(0,MENU,
-      MENU_TITLE_ITEM, "Simplot",
-      MENU_ACTION_ITEM, "Quit", plend,
-      NULL);  
-    P_gc=DefaultGC(P_display,DefaultScreen(P_display));
-    P_win=xv_get(canvas_paint_window(P_canvas),XV_XID);
-    break;
-  default: P_err(12,P_nu2str(P_driver));
+      P_panel = xv_create(P_frame,PANEL,
+        PANEL_ITEM_X_GAP,		2,
+        PANEL_ITEM_Y_GAP,		2,
+        NULL);
+      xv_create(P_panel,PANEL_BUTTON,
+        PANEL_LABEL_STRING,	"Quit",
+        PANEL_NOTIFY_PROC,	plend,
+        NULL);
+      P_canvas = (Canvas)xv_create(P_frame, CANVAS,
+        XV_WIDTH,               (int)P_xsize,
+        XV_HEIGHT,              (int)P_ysize,
+        CANVAS_X_PAINT_WINDOW,  FALSE,
+        CANVAS_REPAINT_PROC,    pldraw,
+        NULL);
+      window_fit(P_frame);
+      P_display=(Display *)xv_get(P_frame,XV_DISPLAY);
+      P_colormap   = DefaultColormap(P_display, DefaultScreen(P_display));
+      xv_set(canvas_paint_window(P_canvas),
+          WIN_EVENT_PROC,         P_event, // see definition in P_event.h and simplot.h
+          WIN_CONSUME_EVENTS,
+             KBD_USE, KBD_DONE, 
+             LOC_WINENTER, LOC_DRAG,
+             WIN_ASCII_EVENTS, WIN_MOUSE_BUTTONS, NULL,
+          NULL);
+      P_menu=xv_create(0,MENU,
+        MENU_TITLE_ITEM, "Simplot",
+        MENU_ACTION_ITEM, "Quit", plend,
+        NULL);  
+      P_gc=DefaultGC(P_display,DefaultScreen(P_display));
+      P_win=xv_get(canvas_paint_window(P_canvas),XV_XID);
+  
+      break;
+    default: P_err(12,P_nu2str(P_driver));
   }
   P_xmessage=P_xsize/2;
   P_ymessage=P_ysize-3;

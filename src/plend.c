@@ -1,16 +1,18 @@
 #include <simplot.h>
+#include <stdio.h>
 #define MMTOPT (72./DOTSPERINCH) // factor to convert mm to point
 void plend()
 { extern int P_landsc,P_driver,P_ended;
   extern float P_xbboxlo,P_ybboxlo,P_xbboxhi,P_ybboxhi,*P_stackptr;
   extern float P_ysize;
   extern FILE *P_file;
-  extern int P_filter;
+  extern int P_filter,P_pdf;
+  extern char P_plotfilename[];
 #ifdef linux
   extern Frame P_frame;
 #endif
-  long bboxpos=40; // see simplotps
-  int bytes_read;
+  long  bboxpos=40; // see simplotps
+  int bytes_read,i;
   char *temp=(char *)malloc(512);
   if (P_ended) return;
 
@@ -27,29 +29,40 @@ void plend()
         // xmax'=(P_ysize-ymin)*MMTOPT
         // ymax'=xmax
         
-        if (P_ybboxlo!=MAXFLOAT)
-        if (P_landsc)
-        { fprintf(P_file,"%d %d %d %d ",
-          ((int)((P_ysize-P_ybboxhi)*MMTOPT)),
-                   (int)(P_xbboxlo *MMTOPT),
-          ((int)((P_ysize-P_ybboxlo)*MMTOPT)),
-                   (int)(P_xbboxhi *MMTOPT));
-        } else
-        { fprintf(P_file,"%d %d %d %d ",
-          (int)(P_xbboxlo*MMTOPT),
-          (int)(P_ybboxlo*MMTOPT),
-          (int)(P_xbboxhi*MMTOPT),
-          (int)(P_ybboxhi*MMTOPT));
+        if (P_ybboxlo!=MAXFLOAT) {
+          if (P_landsc) {
+            fprintf(P_file,"%d %d %d %d ",
+            ((int)((P_ysize-P_ybboxhi)*MMTOPT)),
+                     (int)(P_xbboxlo *MMTOPT),
+            ((int)((P_ysize-P_ybboxlo)*MMTOPT)+1),
+                     (int)(P_xbboxhi *MMTOPT)+1);
+          } else {
+            fprintf(P_file,"%d %d %d %d ",
+            (int)(P_xbboxlo*MMTOPT),
+            (int)(P_ybboxlo*MMTOPT),
+            (int)(P_xbboxhi*MMTOPT+1),
+            (int)(P_ybboxhi*MMTOPT)+1);
+          }
         }
-	if (P_filter)	// copy the plotfile to stdout
-	{ bytes_read=fseek(P_file,0,0);
+	if (P_filter) {	// copy the plotfile to stdout
+	  bytes_read=fseek(P_file,0,0);
 	  bytes_read=1;
-	  while(bytes_read>0)
-	  { bytes_read=fread(temp,1,512,P_file);
+	  while(bytes_read>0) {
+	    bytes_read=fread(temp,1,512,P_file);
 	    fwrite(temp,1,bytes_read,stdout);
 	  }
 	} 
 	fclose(P_file);
+        if (P_pdf) {
+           // temp ends in <space><P_plotfilename>.eps
+           strcpy(temp,"epstopdf ");	// epstopdf
+           strcat(temp,P_plotfilename);	// epstopdf plot.eps
+           i=strlen(temp)-9;		// length of plotfilename
+           strcat(temp,"; rm ");	// epstopdf plot.eps; rm 
+           strncat(temp,temp+9,i);	// epstopdf plot.eps; rm plot.eps
+           fprintf(stderr,"%s\n",temp);
+           system(temp);
+        }
 	free(temp);
         break;
     case X:
