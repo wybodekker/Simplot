@@ -41,8 +41,6 @@ int main(int argc, char *argv[]) {
          OUT("plhis[t]",	"illegal histogram type (not BARS, STICKS or ENVELOPE)%s",s)
       case 17:
          OUT("plset",		"unknown type%s",s)
-      case 18:
-         OUT("plinit",	"environment variable SIMPLOTFONTS undefined%s",s)
       case 19:
          OUT("interpreter",	"unknown paper size%s",s)
       case 20:

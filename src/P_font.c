@@ -1,30 +1,19 @@
 #include <simpltsy.h>
 #include <string.h>
+#include <simpltfn.h>
 // __________ P_font __________
 // choose new font
 
 int P_font(char *fontname, float *widths, float *Xsize) {
    FILE *fontw;
-   char *temp,*fontlib;
+   char *temp;
    extern float P_symhig;
    int i,j,iso;
 
    // open file containing character widths of 1 plit font
-   fontlib=getenv("SIMPLOTFONTS");
-   if (!fontlib) {
-      P_err(18,"");
-      exit(1);
-   }
-   temp=(char *)malloc(10+strlen(fontlib));
-   strcpy(temp,fontlib);
-#ifdef msdos
-
-   strcat(temp,"\\");
-#else
-
+   temp=(char *)malloc(10+strlen(SIMPLOTFONTDIR));
+   strcpy(temp,SIMPLOTFONTDIR);
    strcat(temp,"/");
-#endif
-
    strcat(temp,fontname);
    fontw=fopen(temp,"rt");
    if (!fontw)

@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <simpltfn.h>
 // simpltps - generate header for plotfile
 // parameters:
 // 1 fontname
@@ -188,7 +189,7 @@ int main(int argc, char *argv[]) {
 
    for (i=0;i<3;i++)
       if (file[i]) {
-         strcpy(pathname,getenv("SIMPLOTFONTS"));
+         strcpy(pathname,SIMPLOTFONTDIR);
          strcat(pathname,filename[i]);
          in=fopen(pathname,"r");
          do {
