@@ -265,6 +265,7 @@ y|\rout plybar     |v \b
 |                 |plot error bar in x-direction
 ENDTAB
 
+PAGE
 Predefined names are:
 TAB llll
   A0		    | A1	        | A2		    | A3

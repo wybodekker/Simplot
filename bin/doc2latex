@@ -13,7 +13,7 @@ print OUT <<'EOF';
             text={160mm,62\baselineskip},
             foot=2\baselineskip,
             left=25mm,
-            twosideshift=-7.5mm,
+            twosideshift=7.5mm,
             twoside
            ]{geometry}
 
@@ -35,7 +35,7 @@ print OUT <<'EOF';
 \newpage
 \mbox{}\thispagestyle{empty}
 \newpage
-\pagenumbering{arabic}\setcounter{page}{2}
+\pagenumbering{arabic}\setcounter{page}{3}
 \setcounter{secnumdepth}{1}
 \setcounter{tocdepth}{1}
 \columnsep=10mm
@@ -60,6 +60,9 @@ while(<>) {
   s|^DL$|\\begin{description}|;		# description list
   s|^ENDDL$|\\end{description}|;
 
+  /^PAGE/ and do {
+    print OUT "\\newpage\n";
+  },next;
   /^$/ and do {
     #print OUT "<p>\n";
   },next;
