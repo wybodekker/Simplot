@@ -36,7 +36,6 @@ int main()
       }
     }
     plframe(5,3);
-    plmvorgm(-25,-254);
     plend();
   }
   exit(0);
