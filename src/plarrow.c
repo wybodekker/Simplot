@@ -61,13 +61,13 @@ void plarrow(float dx,
    if (dubbel) {
       plpline(x,y,n,"",DOWN);
       if (filled)
-         plshade(x,y,4,0,P_pndia/P_ppmm*.95,DOWN);
+         plfill();
    }
    for (i=0;i<5;i++)
       x[i]=arrl-x[i];
    plpline(x,y,n,"",DOWN);
    if (filled)
-      plshade(x,y,4,0,P_pndia/P_ppmm*.95,DOWN);
+      plfill();
 
    gap=strlen(text) ? perp ? P_symhig*1.5
        : plsize(text)*P_ppmm+P_symhig/2
