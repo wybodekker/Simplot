@@ -4,10 +4,10 @@ Simplot - a plot package for C programmers
 Installation
 ============
 The package comes in a gzipped archive simplot-x.yy.tar.gz.
-The following packages need to be installed:
-	TeX
+The following packages and  need to be installed:
 	Perl
-	XView
+	Openlook XView + development package
+	netpbm
  
 Install as follows:
 
