@@ -132,7 +132,7 @@ sub verbatim {
   open(FILE,$file) or die "$file not found\n";
   print OUT "<p><pre>\n";
   while(<FILE>) {
-    s|^#!\.\.|#!/usr|;
+    s|^#!\.\.|#!/usr/local|;
 #   s|>|&gt;|g;
 #   s|<|&lt;|g;
 #   s|&|&amp;|g;

@@ -167,7 +167,7 @@ sub verbatim {
   print OUT "\\begin{verbatim}\n";
   while(<FILE>) {
     next if /\$Id/;
-    s|^#!\.\.|#!/usr|;
+    s|^#!\.\.|#!/usr/local|;
     print OUT;
   }
   print OUT "\\end{verbatim}\n";
