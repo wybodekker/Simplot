@@ -5,6 +5,7 @@ use vars qw($d);
 open(IN,"$file.doc") or die "could not find $file.doc\n";
 open(OUT,">$file.html") or die "could not open $file.html\n";
 print OUT <<EOF;
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
 <html>
 <head>
    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
