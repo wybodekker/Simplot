@@ -61,7 +61,7 @@ install:
 	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplot/{fonts,doc},simplot/html/images}; \
 	cp -af lib/libsimplot.a $(INSTALLDIR)/lib; \
 	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
-	cp -af bin/simpl{ot,ter,tps} bin/{simman,xyplot} $(INSTALLDIR)/bin; \
+	cp -af bin/simpl{ot,ter,tps} bin/xyplot $(INSTALLDIR)/bin; \
 	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps,tfn} $(INSTALLDIR)/bin/xyplot; \
 	cp -af doc/{images,*.html} $(INSTALLDIR)/simplot/html; \
 	cp -af doc/manual.pdf $(INSTALLDIR)/simplot/doc; \
