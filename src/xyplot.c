@@ -774,6 +774,13 @@ next:
          }
       }
    }
+   for (i=1;i<n;i++) {
+      if (x[i]<x[i-1]) {
+         fprintf(stderr,"unsorted data - you may loose data on expansion!\n");
+         break;
+      }
+   }
+
    plinit(X,"",xl+20,yl+20,15,15,"","");
    plset(HEIGHT,3);
 
