@@ -134,7 +134,7 @@ void pldraw(void) {
    plaxes(xmin_cur,ymin_cur,xmax_cur,ymax_cur,xl,yl,xtext,ytext,text);
    plclipm(0,0,xl,yl);
    ifirst=odd?1:0;
-   idel=even||odd?2:1;
+   idel=(even||odd)?2:1;
    if (stickmode) {
       for (i=ifirst,pl=plu;i<n;i+=idel) {
          xx=x[i];
