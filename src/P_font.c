@@ -5,14 +5,19 @@
 // choose new font
 
 int P_font(char *fontname, float *widths, float *Xsize) {
-   FILE *fontw;
-   char *temp;
+   FILE *fontw=0;
+   char *temp,*p;
    extern float P_symhig;
    int i,j,iso;
 
    // open file containing character widths of 1 plit font
-   temp=(char *)malloc(10+strlen(SIMPLOTFONTDIR));
-   strcpy(temp,SIMPLOTFONTDIR);
+   // if the env var SIMPLOTFONTDIR is defined (during compilation) use it:
+   p = getenv("SIMPLOTFONTDIR");
+   // if not, use the installed fonts:
+   if (!p) p = SIMPLOTFONTDIR;
+
+   temp=(char *)malloc(10+strlen(p));
+   strcpy(temp,p);
    strcat(temp,"/");
    strcat(temp,fontname);
    fontw=fopen(temp,"rt");
