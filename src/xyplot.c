@@ -15,13 +15,17 @@
 #define DR                   pldraw(); return;
 
 // this assumes sorted data!! Maybe we should make it empty
-typedef char str8[8]; 
+typedef char str8[8];
 str8 *mrk;
 int ncolor=0;
 int ipol1,ipoln; // first point, nr of points for polynomial
-char last; 
+char last;
 str8 marker;
-struct { char c; float red,green,blue; } mrkcol[MAXCOLORS];
+struct {
+   char c;
+   float red,green,blue;
+}
+mrkcol[MAXCOLORS];
 char text[511]="";
 char xtext[511]="";
 char ytext[511]="";
@@ -34,10 +38,11 @@ char temp[511];
 int mark=FALSE;
 
 typedef struct {
-  char id[16];		// short identifier for the window
-  float low,high;	// xrange of the window
-  char ident[50];	// name of the window
-} xwindow;
+   char id[16];		// short identifier for the window
+   float low,high;	// xrange of the window
+   char ident[50];	// name of the window
+}
+xwindow;
 
 xwindow win[WINMAX];
 float *x,*y,xl=120,yl=120;
@@ -51,564 +56,736 @@ int print_coef=FALSE;
 float dot=1;
 double *polcoef;
 
-void setpoly(int i)
-{ if (i>=ipoln) 
-    plmess("Not enough points for %d degree polynomial!",i);
-  else
-  { poldeg=i;
-    polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
-  }
+void setpoly(int i) {
+   if (i>=ipoln)
+      plmess("Not enough points for %d degree polynomial!",i);
+   else {
+      poldeg=i;
+      polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
+   }
 }
 
 void print_help(void) {
-  printf(
-    "-1          datafile contains y-values only, x set to i++\n"
-    "-m          datafile contains extra column with markers\n"
-    "-s          set stickmode\n"
-    "-g          set grid on\n"
-    "-h          print this help\n"
-    "-x <string> text for the x-axis\n"
-    "-y <string> text for the y-axis\n"
-    "-t <string> caption for the picture\n"
-    "-p <string> plot in_file\n"
-    "-X <n>      length of the x-axis in mm (default: 120)\n"
-    "-Y <n>      length of the y-axis in mm (default: 120)\n"
-    "-d <n>      fit polynomial of degree n through the points\n"
-    "-e <n> <m>  initial expansion in the x direction\n"
-    "-D <n>      set dot-diameter to n mm (default: 1)\n"
-    "-o <n>      offset in bytes\n"
-    "-n <n>      maximum number of datapoints to read\n"
-    "-w <n>      wordlength\n"
-    "\nsuffixes for counters:\n"
-    "k 1024        K 1024*wordlength\n"
-    "m 1024*1024   M 1024*1024*wordlength\n"
-    "w wordlength\n"
-  );
+   printf(
+      "-1          datafile contains y-values only, x set to i++\n"
+      "-m          datafile contains extra column with markers\n"
+      "-s          set stickmode\n"
+      "-g          set grid on\n"
+      "-h          print this help\n"
+      "-x <string> text for the x-axis\n"
+      "-y <string> text for the y-axis\n"
+      "-t <string> caption for the picture\n"
+      "-p <string> plot in_file\n"
+      "-X <n>      length of the x-axis in mm (default: 120)\n"
+      "-Y <n>      length of the y-axis in mm (default: 120)\n"
+      "-d <n>      fit polynomial of degree n through the points\n"
+      "-e <n> <m>  initial expansion in the x direction\n"
+      "-D <n>      set dot-diameter to n mm (default: 1)\n"
+      "-o <n>      offset in bytes\n"
+      "-n <n>      maximum number of datapoints to read\n"
+      "-w <n>      wordlength\n"
+      "\nsuffixes for counters:\n"
+      "k 1024        K 1024*wordlength\n"
+      "m 1024*1024   M 1024*1024*wordlength\n"
+      "w wordlength\n"
+   );
 }
 
-void extrema(void)
-{ int i;
-  for (xmin=xmax=*x,ymin=ymax=*y,i=1;i<n;i++)
-  { if (x[i]<xmin) xmin=x[i]; else if (x[i]>xmax) xmax=x[i];
-    if (y[i]<ymin) ymin=y[i]; else if (y[i]>ymax) ymax=y[i];
-  }
-  xmin_cur=xmin; xmax_cur=xmax;
-  ymin_cur=ymin; ymax_cur=ymax;
+void extrema(void) {
+   int i;
+   for (xmin=xmax=*x,ymin=ymax=*y,i=1;i<n;i++) {
+      if (x[i]<xmin)
+         xmin=x[i];
+      else if (x[i]>xmax)
+         xmax=x[i];
+      if (y[i]<ymin)
+         ymin=y[i];
+      else if (y[i]>ymax)
+         ymax=y[i];
+   }
+   xmin_cur=xmin;
+   xmax_cur=xmax;
+   ymin_cur=ymin;
+   ymax_cur=ymax;
 }
 
 void pldraw(void) {
-  extern float xmin_cur,ymin_cur,xmax_cur,ymax_cur,*x,*y;
-  extern int n,poldeg,conn;
-  int i,j;
-  float s,ss,d,xx;
-  void (*pl)(float x, float y);
-  if (xmin_cur==xmax_cur||ymin_cur==ymax_cur)
-  { xmin_cur=xmin; xmax_cur=xmax;
-    ymin_cur=ymin; ymax_cur=ymax;
-  }
+   extern float xmin_cur,ymin_cur,xmax_cur,ymax_cur,*x,*y;
+   extern int n,poldeg,conn;
+   int i,j;
+   float s,ss,d,xx;
+   void (*pl)(float x, float y);
+   if (xmin_cur==xmax_cur||ymin_cur==ymax_cur) {
+      xmin_cur=xmin;
+      xmax_cur=xmax;
+      ymin_cur=ymin;
+      ymax_cur=ymax;
+   }
 
-  if (plget(PLOTTER)==X)
-  { plpage();
-    plfcolor(LightYellow);
-    plset(RECTFILL,TRUE);
-  }
-  plrectm(0,0,xl,yl);
-  plset(RECTFILL,FALSE);
-  plset(XGRID,grid); plset(YGRID,grid);
-  plaxes(xmin_cur,ymin_cur,xmax_cur,ymax_cur,xl,yl,xtext,ytext,text);
-  plclipm(0,0,xl,yl);
-  ifirst=odd?1:0;
-  idel=even||odd?2:1;
-  if (stickmode)
-  { for (i=ifirst,pl=plu;i<n;i+=idel)
-    { xx=x[i];
-      if (xx<xmin_cur) continue;
-      if (xx>xmax_cur) break;
-      plrect(xx,y[i],xx,0);
-    }
-    if (nwin)	// plot windows if any were defined
-    { for (i=0;i<nwin;i++) if (win[i].high>xmin_cur && win[i].low<xmax_cur)
-      { d=(ymax_cur-ymin_cur)/40;
-        plrect(win[i].low,ymin_cur,win[i].high,ymin_cur+d);
-        plu((win[i].high+win[i].low)/2,ymin_cur+d/2);
-        plformat(0,0,"%s",win[i].id);
-      }
-    }
-  } else
-  { if (conn) for (i=ifirst,pl=plu;i<n;i+=idel)
-    { xx=x[i];
-      if (xx<xmin_cur) continue;
-      pl(xx,y[i]);
-      if (xx>xmax_cur) break;
-      pl=pld;
-    }
-    if (dot>0)
-    { for (i=ifirst;i<n;i+=idel)
-      { xx=x[i];
-        if (xx<xmin_cur) continue;
-        if (mark) 
-        { strcpy(marker,mrk[i]);
-	  // look if last char occurs in color table:
-          last=marker[strlen(marker)-1];
-          for (j=0; j<ncolor; j++) if (last==mrkcol[j].c)
-          { plcolor(mrkcol[j].red,mrkcol[j].green,mrkcol[j].blue);
-	    marker[strlen(marker)-1]='\0';  // remove the last char
+   if (plget(PLOTTER)==X) {
+      plpage();
+      plfcolor(LightYellow);
+      plset(RECTFILL,TRUE);
+   }
+   plrectm(0,0,xl,yl);
+   plset(RECTFILL,FALSE);
+   plset(XGRID,grid);
+   plset(YGRID,grid);
+   plaxes(xmin_cur,ymin_cur,xmax_cur,ymax_cur,xl,yl,xtext,ytext,text);
+   plclipm(0,0,xl,yl);
+   ifirst=odd?1:0;
+   idel=even||odd?2:1;
+   if (stickmode) {
+      for (i=ifirst,pl=plu;i<n;i+=idel) {
+         xx=x[i];
+         if (xx<xmin_cur)
+            continue;
+         if (xx>xmax_cur)
             break;
-          }
-	  if (*marker) {
-            plu(xx,y[i]);
-            plformat(0,0,marker);
-	  } else {
-	    pldot(xx,y[i],dot);
-	  }
-          plcolor(Black);
-        } else pldot(xx,y[i],dot);
-	if (xx>xmax_cur) break;
+         plrect(xx,y[i],xx,0);
       }
-    }
-    if (poldeg)
-    { for (ipol1=ipoln=-1,i=ifirst;i<n;i++) {
-	if (x[i]<xmin_cur) continue;
-	if (x[i]>xmax_cur) break;
-	if (ipol1<0) { ipol1=i; ipoln=0; }
-	ipoln++;
+      if (nwin)	// plot windows if any were defined
+         { for (i=0;i<nwin;i++)
+            if (win[i].high>xmin_cur && win[i].low<xmax_cur) {
+               d=(ymax_cur-ymin_cur)/40;
+               plrect(win[i].low,ymin_cur,win[i].high,ymin_cur+d);
+               plu((win[i].high+win[i].low)/2,ymin_cur+d/2);
+               plformat(0,0,"%s",win[i].id);
+            }
       }
-      print_coef=TRUE;
-      setpoly(poldeg);
-      plpoly(x+ipol1,y+ipol1,ipoln,poldeg,xmin_cur,xmax_cur,DOWN);
-      for (s=ss=xx=i=0;i<n;i++) 
-      { d=plpolv(x[i])-y[i];
-        s+=d;
-	ss+=d*d;
-	if (fabs(d)>xx) xx=fabs(d);
+   } else {
+      if (conn)
+         for (i=ifirst,pl=plu;i<n;i+=idel) {
+            xx=x[i];
+            if (xx<xmin_cur)
+               continue;
+            pl(xx,y[i]);
+            if (xx>xmax_cur)
+               break;
+            pl=pld;
+         }
+      if (dot>0) {
+         for (i=ifirst;i<n;i+=idel) {
+            xx=x[i];
+            if (xx<xmin_cur)
+               continue;
+            if (mark) {
+               strcpy(marker,mrk[i]);
+               // look if last char occurs in color table:
+               last=marker[strlen(marker)-1];
+               for (j=0; j<ncolor; j++)
+                  if (last==mrkcol[j].c) {
+                     plcolor(mrkcol[j].red,mrkcol[j].green,mrkcol[j].blue);
+                     marker[strlen(marker)-1]='\0';  // remove the last char
+                     break;
+                  }
+               if (*marker) {
+                  plu(xx,y[i]);
+                  plformat(0,0,marker);
+               } else {
+                  pldot(xx,y[i],dot);
+               }
+               plcolor(Black);
+            } else
+               pldot(xx,y[i],dot);
+            if (xx>xmax_cur)
+               break;
+         }
       }
-      plpolc(polcoef);
-      plum(5,yl-15);
-      d=sqrt(ss-s*s/n)/(n-1);
-      plformat(.5,3.5,"Delta_max_=%g sd=%g (%.3g%% of the range)",xx,d,d*100/(ymax-ymin));
-      if (print_coef) for (i=0;i<=poldeg;i++)
-      { plformat(.5,.5-i-i,"%2d %+#8e",i,*(polcoef+i));
-        printf("%2d %+#8e\n",i,*(polcoef+i));
+      if (poldeg) {
+         for (ipol1=ipoln=-1,i=ifirst;i<n;i++) {
+            if (x[i]<xmin_cur)
+               continue;
+            if (x[i]>xmax_cur)
+               break;
+            if (ipol1<0) {
+               ipol1=i;
+               ipoln=0;
+            }
+            ipoln++;
+         }
+         print_coef=TRUE;
+         setpoly(poldeg);
+         plpoly(x+ipol1,y+ipol1,ipoln,poldeg,xmin_cur,xmax_cur,DOWN);
+         for (s=ss=xx=i=0;i<n;i++) {
+            d=plpolv(x[i])-y[i];
+            s+=d;
+            ss+=d*d;
+            if (fabs(d)>xx)
+               xx=fabs(d);
+         }
+         plpolc(polcoef);
+         plum(5,yl-15);
+         d=sqrt(ss-s*s/n)/(n-1);
+         plformat(.5,3.5,"Delta_max_=%g sd=%g (%.3g%% of the range)",xx,d,d*100/(ymax-ymin));
+         if (print_coef)
+            for (i=0;i<=poldeg;i++) {
+               plformat(.5,.5-i-i,"%2d %+#8e",i,*(polcoef+i));
+               printf("%2d %+#8e\n",i,*(polcoef+i));
+            }
+         print_coef=FALSE;
       }
-      print_coef=FALSE;
-    }
-  }
+   }
 }
 
 void shrink(float f) {
    float d;
-   d=(xmax_cur-xmin_cur)*f/2; xmin_cur-=d; xmax_cur+=d;
-   d=(ymax_cur-ymin_cur)*f/2; ymin_cur-=d; ymax_cur+=d;
+   d=(xmax_cur-xmin_cur)*f/2;
+   xmin_cur-=d;
+   xmax_cur+=d;
+   d=(ymax_cur-ymin_cur)*f/2;
+   ymin_cur-=d;
+   ymax_cur+=d;
 }
 
 // __________ plevent __________
 void plevent(float xpointer,float ypointer,int key) {
-  static int numpos=0,help=0,expanding=FALSE;
-  static char numstring[100]="";
-  static int hair=0,mark_count=0,residuals=FALSE;
-  static float area,xstart;
-  int i,j,to_plotter=FALSE;
-  int ifirst,idel;
-  float d;
-  long lng;
-  FILE *out;
+   static int numpos=0,help=0,expanding=FALSE;
+   static char numstring[100]="";
+   static int hair=0,mark_count=0,residuals=FALSE;
+   static float area,xstart;
+   int i,j,to_plotter=FALSE;
+   int ifirst,idel;
+   float d;
+   long lng;
+   FILE *out;
 
-  if (!plget(EVENT_BUTTON)) if (key<0) return;
-  switch(key)
-  { case F1:				// help
-      if (help) pldraw(); else {
-      plpage();
-      plset(LINESKIP,1.2);
-      plum(5,5);
-      plformat(.5,.5,
-        "F1:\thelp (press again to continue)\n"
-        "c : toggle connection lines between points\n"
-        "d : set polynomial degree to current number\n"
-        "D : set dot size\n"
-        "e : toggle plotting of even points only\n"
-	"f : fourier transform the data (back if number not 0)\n"
-        "g : toggle grid-plotting\n"
-	"I : differentiate\n"
-	"i : integrate\n"
-        "m : print current x and y to stdout\n"
-        "M : print all x and y to stdout\n"
-        "o : toggle plotting of odd points only\n"
-        "O : output differences datafile\n"
-        "p : plot to file\n"
-        "P : plot to plotter\n"
-        "q : quit\n"
-        "r : toggle residual plotting\n"
-        "s : toggle stick mode\n"
-	"S : smooth\n"
-        "w : write out 4-byte integer binary\n"
-        "z : zoom out 10%\n"
-        "[0-9.-]     : used for entering a number\n"
-        "Escape      : clear current number\n"
-        "Left        : move left\n"
-        "Right       : move right\n"
-        "MS-Leftdrag : expand\n"
-        "MS-Left     : unexpand\n"
-        "MS-Middle   : track position\n"
-      );
-      }
-      help=!help;
-      break;
-    case '0':					// build number
-    case '1':
-    case '2':
-    case '3':
-    case '4':
-    case '5':
-    case '6':
-    case '7':
-    case '8':
-    case '9':
-    case '-':
-    case '.':
-      numstring[numpos++]=key;
-      numstring[numpos]=0;
-      sscanf(numstring,"%g",&number);
-      plmess("current number: %g",number);
-      return;
-    case 'c':	conn=!conn; pldraw(); break;
-    case 'd': // calculate polynomial through the visible points
-      poldeg=ROUND(number);
-      ZDR
-    case 'D':		dot=number; ZDR
-    case 'e':		even=!even; ZDR
-    case 'f': 
-      // test for power of 2:
-      i=n;
-      while (i>1) {
-        int m=i/2;
-	if (m+m!=i) {
-	  plmess("Cannot fft: nr of points not a power of 2");
-	  ZR
-	}
-	i=m;
-      }
-      plfft(y,n,number?0:1);
-      //for (i=0;i<n/2;i++) { d=y[i]; y[i]=y[n-i]; y[n-i]=d; }
-      //for (i=0;i<n/2;i++) { d=y[i]; y[i]=y[i+n/2]; y[i+n/2]=d; }
-      extrema();
-      ZDR
-    case 'g':		grid=!grid; ZDR
-    case 'I': for (i=n-1;i>0;i--) y[i]-=y[i-1];
-	      y[0]=0;
-	      extrema();
-	      DR
-    case 'i': for (d=i=0;i<n;i++)
-              { d+=y[i];
-	        y[i]=d;
-	      }
-	      extrema();
-	      DR
-    case 'S':
-      j=(int)number;
-      plsmooth(y,n,j);
-      extrema();
-      ZDR
-    case 's':		stickmode=!stickmode; DR
-    case 'm':
-      printf("%d\t%g\t%g\n",mark_count++,xpointer,ypointer);
-      fflush(stdout);
-      break;
-    case 'M':
-      for (i=0; i<n; i++) printf("%g\t%g\n",x[i],y[i]);
-      fflush(stdout);
-      break;
-    case 'o':		odd=!odd; DR
-    case 'O':
-      if ((out=fopen(out_file,"wt"))==NULL)
-      { plmess("Could not open %s",out_file);
-        break;
-      }
-      j=odd||even?2:1;
-      for (lng=0,i=odd?1:0;i<n;i+=j)
-      { fprintf(out,"%ld\n",(long)y[i]-lng);
-        lng=(int)y[i];
-      }
-      fclose(out);
-      plmess("Wrote %s",out_file);
-      break;
-    case 'P':		to_plotter=TRUE;
-    case 'p':	
-      plend();
-      plinit(xl>yl ? PDFL : PDF,
-             plot_file,
-	     A4,
-	     15,15,
-	     "H","ZD"
-	    );
-      plset(HEIGHT,2);
-      pldraw();
-      plend();
-      if (to_plotter) system(plot_command);
-      plinit(X,"",xl+20,yl+20,15,15,"","");
-      plset(HEIGHT,3);
-      plloop();
-      break;
-    case 'q':		plend(); free(x); free(y); exit(0);
-    case 'r':		// calculate residuals
-      if (!residuals)
-      { if (!poldeg) 
-        { plmess("No polynomial defined");
-          break;
-        }
-        poldeg=0;
-        for (i=0;i<n;i++) y[i]-=plpolv(x[i]);
-        residuals=TRUE;
-      } else 
-      { for (i=0;i<n;i++) y[i]+=plpolv(x[i]);
-        residuals=FALSE;
-      }
-      extrema();
-      ZDR
-    case 'w':
-      if ((out=fopen(bin_file,"wb"))==NULL)
-      { plmess("Could not open %s",bin_file);
-        break;
-      }
-      ifirst=odd?1:0;
-      idel=even||odd?2:1;
-      for (i=ifirst;i<n;i+=idel)
-      { j=(int)((MAXINT-100)/ymax*y[i]);
-        fwrite(&j,4,1,out);
-      }
-      fclose(out);
-      plmess("Wrote %s",bin_file);
-      break;
-    case 'z':	// zoom out 10%
-      shrink(.1);
-      DR
-    case Escape:	plmess(""); ZR
-    case ArrowLeft:	d=(xmax_cur-xmin_cur); xmin_cur+=d; xmax_cur+=d; DR
-    case ArrowRight:	d=(xmax_cur-xmin_cur); xmin_cur-=d; xmax_cur-=d; DR
-    case MouseLeftDown:	// initialize rectangle
-      plset(PLOTMODE,GXxor);
-      expanding=TRUE;
-      xmin_cur=xmax_cur=xpointer<xmin_cur?xmin_cur:xpointer;
-      ymin_cur=ymax_cur=ypointer>ymax_cur?ymax_cur:ypointer;
-      plrect(xmin_cur,ymin_cur,xmax_cur,ymax_cur);
-      break;
-    case MouseLeftUp:      // expand part in rect
-      plset(PLOTMODE,GXcopy);
-      pldraw();
-      expanding=FALSE;
-      break;
-    case MouseDrag:		// change rectangle
-      if (hair)
-      { plhairs(xpointer,ypointer,TRUE,TRUE);
-        for (area=0,i=ifirst;i<n;i+=idel)
-        { if (x[i]<xstart) continue;
-          if (x[i]>xpointer) break;
-          area+=y[i];
-        }
-        plmess("x=%.9g y=%.9g area=%.4g y(x)=%.4g",
-	        xpointer,ypointer,area,plpolv(xpointer));
-      } else if (expanding)
-      { plrect(xmin_cur,ymin_cur,xmax_cur,ymax_cur);  // replot previous rect, erasing it
-        xmax_cur=xpointer;
-        ymax_cur=ypointer;
-        plrect(xmin_cur,ymin_cur,xmax_cur,ymax_cur);  // plot new rect
-      }
-      break;
-    case MouseMiddleUp:
-      hair=FALSE;
-      plhairs(0,0,FALSE,FALSE);
-      break;
-    case MouseMiddleDown:
-      hair=TRUE;
-      xstart=xpointer;
-      plhairs(xpointer,ypointer,TRUE,TRUE);
-      break;
-  }
+   if (!plget(EVENT_BUTTON))
+      if (key<0)
+         return;
+   switch(key) {
+      case F1:				// help
+         if (help)
+            pldraw();
+         else {
+            plpage();
+            plset(LINESKIP,1.2);
+            plum(5,5);
+            plformat(.5,.5,
+                     "F1:\thelp (press again to continue)\n"
+                     "c : toggle connection lines between points\n"
+                     "d : set polynomial degree to current number\n"
+                     "D : set dot size\n"
+                     "e : toggle plotting of even points only\n"
+                     "f : fourier transform the data (back if number not 0)\n"
+                     "g : toggle grid-plotting\n"
+                     "I : differentiate\n"
+                     "i : integrate\n"
+                     "m : print current x and y to stdout\n"
+                     "M : print all x and y to stdout\n"
+                     "o : toggle plotting of odd points only\n"
+                     "O : output differences datafile\n"
+                     "p : plot to file\n"
+                     "P : plot to plotter\n"
+                     "q : quit\n"
+                     "r : toggle residual plotting\n"
+                     "s : toggle stick mode\n"
+                     "S : smooth\n"
+                     "w : write out 4-byte integer binary\n"
+                     "z : zoom out 10%\n"
+                     "[0-9.-]     : used for entering a number\n"
+                     "Escape      : clear current number\n"
+                     "Left        : move left\n"
+                     "Right       : move right\n"
+                     "MS-Leftdrag : expand\n"
+                     "MS-Left     : unexpand\n"
+                     "MS-Middle   : track position\n"
+                    );
+         }
+         help=!help;
+         break;
+      case '0':					// build number
+      case '1':
+      case '2':
+      case '3':
+      case '4':
+      case '5':
+      case '6':
+      case '7':
+      case '8':
+      case '9':
+      case '-':
+      case '.':
+         numstring[numpos++]=key;
+         numstring[numpos]=0;
+         sscanf(numstring,"%g",&number);
+         plmess("current number: %g",number);
+         return;
+      case 'c':
+         conn=!conn;
+         pldraw();
+         break;
+      case 'd': // calculate polynomial through the visible points
+         poldeg=ROUND(number);
+         ZDR
+      case 'D':
+         dot=number;
+         ZDR
+      case 'e':
+         even=!even;
+         ZDR
+      case 'f':
+         // test for power of 2:
+         i=n;
+         while (i>1) {
+            int m=i/2;
+            if (m+m!=i) {
+               plmess("Cannot fft: nr of points not a power of 2");
+               ZR
+            }
+            i=m;
+         }
+         plfft(y,n,number?0:1);
+         //for (i=0;i<n/2;i++) { d=y[i]; y[i]=y[n-i]; y[n-i]=d; }
+         //for (i=0;i<n/2;i++) { d=y[i]; y[i]=y[i+n/2]; y[i+n/2]=d; }
+         extrema();
+         ZDR
+      case 'g':
+         grid=!grid;
+         ZDR
+      case 'I':
+         for (i=n-1;i>0;i--)
+            y[i]-=y[i-1];
+         y[0]=0;
+         extrema();
+         DR
+      case 'i':
+         for (d=i=0;i<n;i++) {
+            d+=y[i];
+            y[i]=d;
+         }
+         extrema();
+         DR
+      case 'S':
+         j=(int)number;
+         plsmooth(y,n,j);
+         extrema();
+         ZDR
+      case 's':
+         stickmode=!stickmode;
+         DR
+      case 'm':
+         printf("%d\t%g\t%g\n",mark_count++,xpointer,ypointer);
+         fflush(stdout);
+         break;
+      case 'M':
+         for (i=0; i<n; i++)
+            printf("%g\t%g\n",x[i],y[i]);
+         fflush(stdout);
+         break;
+      case 'o':
+         odd=!odd;
+         DR
+      case 'O':
+         if ((out=fopen(out_file,"wt"))==NULL) {
+            plmess("Could not open %s",out_file);
+            break;
+         }
+         j=odd||even?2:1;
+         for (lng=0,i=odd?1:0;i<n;i+=j) {
+            fprintf(out,"%ld\n",(long)y[i]-lng);
+            lng=(int)y[i];
+         }
+         fclose(out);
+         plmess("Wrote %s",out_file);
+         break;
+      case 'P':
+         to_plotter=TRUE;
+      case 'p':
+         plend();
+         plinit(xl>yl&&xl>150 ? PDFL : PDF,
+                plot_file,
+                A4,
+                15,15,
+                "H","ZD"
+               );
+         plset(HEIGHT,2);
+         pldraw();
+         plend();
+         if (to_plotter)
+            system(plot_command);
+         plinit(X,"",xl+20,yl+20,15,15,"","");
+         plset(HEIGHT,3);
+         plloop();
+         break;
+      case 'q':
+         plend();
+         free(x);
+         free(y);
+         exit(0);
+      case 'r':		// calculate residuals
+         if (!residuals) {
+            if (!poldeg) {
+               plmess("No polynomial defined");
+               break;
+            }
+            poldeg=0;
+            for (i=0;i<n;i++)
+               y[i]-=plpolv(x[i]);
+            residuals=TRUE;
+         } else {
+            for (i=0;i<n;i++)
+               y[i]+=plpolv(x[i]);
+            residuals=FALSE;
+         }
+         extrema();
+         ZDR
+      case 'w':
+         if ((out=fopen(bin_file,"wb"))==NULL) {
+            plmess("Could not open %s",bin_file);
+            break;
+         }
+         ifirst=odd?1:0;
+         idel=even||odd?2:1;
+         for (i=ifirst;i<n;i+=idel) {
+            j=(int)((MAXINT-100)/ymax*y[i]);
+            fwrite(&j,4,1,out);
+         }
+         fclose(out);
+         plmess("Wrote %s",bin_file);
+         break;
+      case 'z':	// zoom out 10%
+         shrink(.1);
+         DR
+      case Escape:
+         plmess("");
+         ZR
+      case ArrowLeft:
+         d=(xmax_cur-xmin_cur);
+         xmin_cur+=d;
+         xmax_cur+=d;
+         DR
+      case ArrowRight:
+         d=(xmax_cur-xmin_cur);
+         xmin_cur-=d;
+         xmax_cur-=d;
+         DR
+      case MouseLeftDown:	// initialize rectangle
+         plset(PLOTMODE,GXxor);
+         expanding=TRUE;
+         xmin_cur=xmax_cur=xpointer<xmin_cur?xmin_cur:xpointer;
+         ymin_cur=ymax_cur=ypointer>ymax_cur?ymax_cur:ypointer;
+         plrect(xmin_cur,ymin_cur,xmax_cur,ymax_cur);
+         break;
+      case MouseLeftUp:      // expand part in rect
+         plset(PLOTMODE,GXcopy);
+         pldraw();
+         expanding=FALSE;
+         break;
+      case MouseDrag:		// change rectangle
+         if (hair) {
+            plhairs(xpointer,ypointer,TRUE,TRUE);
+            for (area=0,i=ifirst;i<n;i+=idel) {
+               if (x[i]<xstart)
+                  continue;
+               if (x[i]>xpointer)
+                  break;
+               area+=y[i];
+            }
+            plmess("x=%.9g y=%.9g area=%.4g y(x)=%.4g",
+                   xpointer,ypointer,area,plpolv(xpointer));
+         } else if (expanding) {
+            plrect(xmin_cur,ymin_cur,xmax_cur,ymax_cur);  // replot previous rect, erasing it
+            xmax_cur=xpointer;
+            ymax_cur=ypointer;
+            plrect(xmin_cur,ymin_cur,xmax_cur,ymax_cur);  // plot new rect
+         }
+         break;
+      case MouseMiddleUp:
+         hair=FALSE;
+         plhairs(0,0,FALSE,FALSE);
+         break;
+      case MouseMiddleDown:
+         hair=TRUE;
+         xstart=xpointer;
+         plhairs(xpointer,ypointer,TRUE,TRUE);
+         break;
+   }
 }
 int main(int argc, char *argv[]) {
-  int nmax,i,bin=FALSE,wordlen=4;
-  long k,datapoint=0,datalen=0,offset=0;
-  FILE *tmp,*in;
-  float xx,yy;
-  str8 mm;
-  char c,*p,*last;
-  int y_only=FALSE;
+   int nmax,i,bin=FALSE,wordlen=4;
+   long k,datapoint=0,datalen=0,offset=0;
+   FILE *tmp,*in;
+   float xx,yy;
+   str8 mm;
+   char c,*p,*last;
+   int y_only=FALSE;
 
-  i=1; while (i<argc)
-  { if (argv[i][0]=='-')
-    { switch(argv[i][1])
-      { case '1': y_only=TRUE;		 	i++; continue;
-        case 'm': mark=TRUE;   			i++; continue;
-        case 's': stickmode=TRUE;   		i++; continue;
-        case 'g': grid=TRUE;   			i++; continue;
-        case 'x': strcpy(xtext,argv[i+1]); 	i+=2; continue;
-        case 'y': strcpy(ytext,argv[i+1]); 	i+=2; continue;
-        case 't': strcpy(text,argv[i+1]); 	i+=2; continue;
-        case 'p': strcpy(plot_file,argv[i+1]);  i+=2; continue;
-        case 'X': xl=yl=atoi(argv[i+1]); 	i+=2; continue;
-        case 'Y': yl=atoi(argv[i+1]); 		i+=2; continue;
-        case 'd': poldeg=atoi(argv[i+1]);
-                  polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
-                  				i+=2; continue;
-        case 'D': dot=atof(argv[i+1]); 		i+=2;
-                                                if (dot<.01) conn=TRUE;
-                                                continue;
-        case 'e': x1=atof(argv[i+1]);
- 		  x2=atof(argv[i+2]); 	i+=3; continue;
-	case 'h': print_help(); exit(0);
+   i=1;
+   while (i<argc) {
+      if (argv[i][0]=='-') {
+         switch(argv[i][1]) {
+            case '1':
+               y_only=TRUE;
+               i++;
+               continue;
+            case 'm':
+               mark=TRUE;
+               i++;
+               continue;
+            case 's':
+               stickmode=TRUE;
+               i++;
+               continue;
+            case 'g':
+               grid=TRUE;
+               i++;
+               continue;
+            case 'x':
+               strcpy(xtext,argv[i+1]);
+               i+=2;
+               continue;
+            case 'y':
+               strcpy(ytext,argv[i+1]);
+               i+=2;
+               continue;
+            case 't':
+               strcpy(text,argv[i+1]);
+               i+=2;
+               continue;
+            case 'p':
+               strcpy(plot_file,argv[i+1]);
+               i+=2;
+               continue;
+            case 'X':
+               xl=yl=atoi(argv[i+1]);
+               i+=2;
+               continue;
+            case 'Y':
+               yl=atoi(argv[i+1]);
+               i+=2;
+               continue;
+            case 'd':
+               poldeg=atoi(argv[i+1]);
+               polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
+               i+=2;
+               continue;
+            case 'D':
+               dot=atof(argv[i+1]);
+               i+=2;
+               if (dot<.01)
+                  conn=TRUE;
+               continue;
+            case 'e':
+               x1=atof(argv[i+1]);
+               x2=atof(argv[i+2]);
+               i+=3;
+               continue;
+            case 'h':
+               print_help();
+               exit(0);
+         }
+
+         p=argv[i+1];
+         last=p+strlen(p)-1;
+         switch(*last) {
+            case 'k':
+               k=1024;
+               *last='\0';
+               break;
+            case 'K':
+               k=1024*wordlen;
+               *last='\0';
+               break;
+            case 'm':
+               k=1024*1024;
+               *last='\0';
+               break;
+            case 'M':
+               k=1024*1024*wordlen;
+               *last='\0';
+               break;
+            case 'D':
+               k=datalen*wordlen;
+               *last='\0';
+               break;
+            case 'w':
+               k=wordlen;
+               *last='\0';
+               break;
+            case '0':
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+            case '8':
+            case '9':
+               k=1;
+               break;
+            default:
+               fprintf(stderr,"Unknown count suffix %c\n",*last);
+               exit(1);
+         }
+         xx=k*atoi(argv[i+1]);
+
+         switch(argv[i][1]) {
+            case 'o':
+               offset=(int)xx;
+               bin=TRUE;
+               break;
+            case 'n':
+               datalen=(int)xx;
+               bin=TRUE;
+               break;
+            case 'w':
+               wordlen=(int)xx;
+               bin=TRUE;
+               break;
+            default:
+               fprintf(stderr,"Unknown option -%c\n",argv[i][1]);
+         }
+         i+=2;
+      } else
+         in_file=argv[i++];
+   }
+
+   if (!in_file) {
+      in_file=(char *)tmpnam((char *)NULL);
+      tmp=fopen(in_file,"wb");
+      while (!feof(stdin)) {
+         if (fread(&c,1,1,stdin))
+            fwrite(&c,1,1,tmp);
       }
-                    
-      p=argv[i+1];
-      last=p+strlen(p)-1;
-      switch(*last)
-      { case 'k': k=1024; 	  	*last='\0'; break;
-        case 'K': k=1024*wordlen; 	*last='\0'; break;
-        case 'm': k=1024*1024; 	   	*last='\0'; break;
-        case 'M': k=1024*1024*wordlen; 	*last='\0'; break;
-        case 'D': k=datalen*wordlen;    *last='\0'; break;
-        case 'w': k=wordlen;		*last='\0'; break;
-        case '0': case '1': case '2': case '3': case '4': 
-        case '5': case '6': case '7': case '8': case '9': k=1; break;
-        default: fprintf(stderr,"Unknown count suffix %c\n",*last); exit(1);
+      fclose(tmp);
+      if (!*text)
+         strcpy(text,"standard input");
+   } else {
+      strcpy(plot_file,in_file); // plinit will hang-on the .eps
+      strcpy(out_file,in_file);
+      strcat(out_file,".txt");
+      strcpy(bin_file,in_file);
+      strcat(bin_file,".out");
+      if (!*text)
+         strcpy(text,in_file);
+
+   }
+   strcat(plot_command,plot_file);
+   strcat(plot_command,".pdf");
+   if ((in = fopen(in_file,bin?"rb":"rt")) == NULL) {
+      fprintf(stderr,"Input file %s not found\n",in_file);
+      exit(1);
+   }
+   if (bin) {
+      if (!datalen) {
+         fseek(in,0,SEEK_END);
+         datalen=ftell(in)/wordlen;
+         fprintf(stderr,"%ld words (%ld remain after offset)\n",datalen,datalen-offset/wordlen);
+         datalen-=offset/wordlen;
       }
-      xx=k*atoi(argv[i+1]);
-      
-      switch(argv[i][1])
-      { case 'o': offset=(int)xx;  bin=TRUE; break;
-        case 'n': datalen=(int)xx; bin=TRUE; break;
-        case 'w': wordlen=(int)xx; bin=TRUE; break;
-        default:  fprintf(stderr,"Unknown option -%c\n",argv[i][1]);
-      }
-      i+=2;
-    } else in_file=argv[i++];
-  }
+      fseek(in,offset,SEEK_SET);
+   }
 
-  if (!in_file) {
-    in_file=(char *)tmpnam((char *)NULL);
-    tmp=fopen(in_file,"wb");
-    while (!feof(stdin)) {
-      if (fread(&c,1,1,stdin)) fwrite(&c,1,1,tmp);
-    }
-    fclose(tmp);
-    if (!*text) strcpy(text,"standard input");
-  } else {
-    strcpy(plot_file,in_file); // plinit will hang-on the .eps
-    strcpy(out_file,in_file);
-    strcat(out_file,".txt");
-    strcpy(bin_file,in_file);
-    strcat(bin_file,".out");
-    if (!*text) strcpy(text,in_file);
-
-  }
-  strcat(plot_command,plot_file);
-  strcat(plot_command,".pdf");
-  if ((in = fopen(in_file,bin?"rb":"rt")) == NULL)
-  { fprintf(stderr,"Input file %s not found\n",in_file);
-    exit(1);
-  }
-  if (bin)
-  { if (!datalen)
-    { fseek(in,0,SEEK_END);
-      datalen=ftell(in)/wordlen;
-      fprintf(stderr,"%ld words (%ld remain after offset)\n",datalen,datalen-offset/wordlen);
-      datalen-=offset/wordlen;
-    }
-    fseek(in,offset,SEEK_SET);
-  }
-
-  n=nmax=0;
+   n=nmax=0;
 
 next:
-  if (!bin)
-  { i=fgetc(in); 
-    if (i=='#') { // skip comment lines
-      while(fgetc(in)!='\n');
-      goto next;
-    } else if (i=='\n') { // skip empty lines
-      goto next;
-    } else if (i!=EOF) {
-      ungetc(i,in);
-      if (y_only)
-      { xx=n;
-        i=fscanf(in,"%g",&yy);
-      } else
-      { i=fscanf(in,"%g%g",&xx,&yy);
-        if (i!=2)
-        { fprintf(stderr,"Illegal data in input file (n=%d)\n",n);
-          exit(1);
-        }
+   if (!bin) {
+      i=fgetc(in);
+      if (i=='#') { // skip comment lines
+         while(fgetc(in)!='\n')
+            ;
+         goto next;
+      } else if (i=='\n') { // skip empty lines
+         goto next;
+      } else if (i!=EOF) {
+         ungetc(i,in);
+         if (y_only) {
+            xx=n;
+            i=fscanf(in,"%g",&yy);
+         } else {
+            i=fscanf(in,"%g%g",&xx,&yy);
+            if (i!=2) {
+               fprintf(stderr,"Illegal data in input file (n=%d)\n",n);
+               exit(1);
+            }
+         }
+         if (mark)
+            fscanf(in,"%7s",mm);
+         do
+            i=fgetc(in);
+         while (i!='\n');
       }
-      if (mark) fscanf(in,"%7s",mm);
-      do i=fgetc(in); while (i!='\n');
-    }
-  } else i=fread(&datapoint,wordlen,1,in);
+   } else
+      i=fread(&datapoint,wordlen,1,in);
 
-  if (i!=EOF)
-  { n++;
-    if (n>nmax)
-    { nmax+=1000;
-      x=(float *)realloc(x,nmax*sizeof(float));
-      y=(float *)realloc(y,nmax*sizeof(float));
-      if (!bin) mrk=(str8 *)realloc(mrk,nmax*sizeof(str8));
-      if (!y)
-      { fprintf(stderr,"Allocation error\n"); 
-        exit(1);
+   if (i!=EOF) {
+      n++;
+      if (n>nmax) {
+         nmax+=1000;
+         x=(float *)realloc(x,nmax*sizeof(float));
+         y=(float *)realloc(y,nmax*sizeof(float));
+         if (!bin)
+            mrk=(str8 *)realloc(mrk,nmax*sizeof(str8));
+         if (!y) {
+            fprintf(stderr,"Allocation error\n");
+            exit(1);
+         }
+         for (i=nmax-1000;i<n;i++)
+            x[i]=y[i]=0;
       }
-      for (i=nmax-1000;i<n;i++) x[i]=y[i]=0;
-    }
-    if (bin) {
-      x[n-1]=n;
-      // datapoint=((datapoint & 0xFFFF0000)>>16) | ((datapoint & 0xFFFF)<<16);
-      y[n-1]=datapoint;
-      // printf("%lx %lu\n",datapoint,datapoint);
-    } else {
-       x[n-1]=xx;
-       y[n-1]=yy;
-       if (mark) strcpy(mrk[n-1],mm);
-    }
-    if (!bin) goto next;
-    if (n<datalen) goto next;
-  }
-    
-  fclose(in);
-  if (datalen) n=datalen;
-
-  // check if these is a file with marker colors
-  if ((in = fopen(".xycolors","rt")) != NULL)
-  { while  (fscanf(in,"%c%g%g%g\n",
-                       &mrkcol[ncolor].c,
-                       &mrkcol[ncolor].red,
-                       &mrkcol[ncolor].green,
-                       &mrkcol[ncolor].blue)!=EOF
-                  ) {
-      if (++ncolor>MAXCOLORS) break;
-    }
-  }
-
-  // check if these is a file with windows
-  if ((in = fopen(".xywindows","rt"))!=NULL) 
-  { while  (fscanf(in,"%15s%g%g%[^\n]%*c",
-                       win[nwin].id,
-                       &win[nwin].low,
-                       &win[nwin].high,
-                       win[nwin].ident)!=EOF
-                  )
-    { nwin++;
-      if (nwin>=WINMAX)
-      { fprintf(stderr,"Too many windows\n");
-        exit(1);
+      if (bin) {
+         x[n-1]=n;
+         // datapoint=((datapoint & 0xFFFF0000)>>16) | ((datapoint & 0xFFFF)<<16);
+         y[n-1]=datapoint;
+         // printf("%lx %lu\n",datapoint,datapoint);
+      } else {
+         x[n-1]=xx;
+         y[n-1]=yy;
+         if (mark)
+            strcpy(mrk[n-1],mm);
       }
-    }
-  }
-  plinit(X,"",xl+20,yl+20,15,15,"","");
-  plset(HEIGHT,3);
+      if (!bin)
+         goto next;
+      if (n<datalen)
+         goto next;
+   }
 
-  extrema();
-  shrink(.1);
-  if (x1!=HUGE) xmin_cur=x1;
-  if (x2!=HUGE) xmax_cur=x2;
-  
-  plloop();
-  exit(0);
+   fclose(in);
+   if (datalen)
+      n=datalen;
+
+   // check if these is a file with marker colors
+   if ((in = fopen(".xycolors","rt")) != NULL) {
+      while  (fscanf(in,"%c%g%g%g\n",
+                     &mrkcol[ncolor].c,
+                     &mrkcol[ncolor].red,
+                     &mrkcol[ncolor].green,
+                     &mrkcol[ncolor].blue)!=EOF
+             ) {
+         if (++ncolor>MAXCOLORS)
+            break;
+      }
+   }
+
+   // check if these is a file with windows
+   if ((in = fopen(".xywindows","rt"))!=NULL)  {
+      while  (fscanf(in,"%15s%g%g%[^\n]%*c",
+                     win[nwin].id,
+                     &win[nwin].low,
+                     &win[nwin].high,
+                     win[nwin].ident)!=EOF
+             ) {
+         nwin++;
+         if (nwin>=WINMAX) {
+            fprintf(stderr,"Too many windows\n");
+            exit(1);
+         }
+      }
+   }
+   plinit(X,"",xl+20,yl+20,15,15,"","");
+   plset(HEIGHT,3);
+
+   extrema();
+   shrink(.1);
+   if (x1!=HUGE)
+      xmin_cur=x1;
+   if (x2!=HUGE)
+      xmax_cur=x2;
+
+   plloop();
+   exit(0);
 }
 
 // $Id$
