@@ -452,7 +452,9 @@ int main(int argc, char *argv[])
         case 'd': poldeg=atoi(argv[i+1]);
                   polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
                   				i+=2; continue;
-        case 'D': dot=atof(argv[i+1]); 		i+=2; continue;
+        case 'D': dot=atof(argv[i+1]); 		i+=2;
+                                                if (dot<.01) conn=TRUE;
+                                                continue;
         case 'e': x1=atof(argv[i+1]);
  		  x2=atof(argv[i+2]); 	i+=3; continue;
 	case 'h': print_help(); exit(0);
