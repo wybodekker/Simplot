@@ -14,7 +14,7 @@ print <<'EOF';
 
 # files that can be removed:
 REMOVE= \
-  (/(.*).html$$/ && -f "$$1.doc") \
+  (/(.*).html$$/ && ! /(navbar|index).html/ && -f "$$1.doc") \
 ||/.(bak|aux|auk|dep|log|bak|eps)$$/ \
 || (-B && ! /\/(b.*|plbutton).gif/) \
 || /^core$$/ \
