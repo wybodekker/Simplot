@@ -35,6 +35,7 @@ char bin_file[255]="xyplot.out";// in_file.out or, if in_file was empty: xyplot.
 char plot_file[255]="xyplot";	// in_file.eps or, if in_file was empty: xyplot (plinit will hang-on the .eps)
 char plot_command[255]="lpr ";
 char temp[511];
+char numstring[100]="";
 int mark=FALSE;
 
 typedef struct {
@@ -69,7 +70,8 @@ void print_help(void) {
    printf(
       "-1          datafile contains y-values only, x set to i++\n"
       "-m          datafile contains extra column with markers\n"
-      "-s          set stickmode\n"
+      "-s          set stick mode\n"
+      "-c          set connect mode\n"
       "-g          set grid on\n"
       "-h          print this help\n"
       "-x <string> text for the x-axis\n"
@@ -192,7 +194,7 @@ void pldraw(void) {
                break;
          }
       }
-      if (poldeg) {
+      if (*numstring) {
          for (ipol1=ipoln=-1,i=ifirst;i<n;i++) {
             if (x[i]<xmin_cur)
                continue;
@@ -241,7 +243,6 @@ void shrink(float f) {
 // __________ plevent __________
 void plevent(float xpointer,float ypointer,int key) {
    static int numpos=0,help=0,expanding=FALSE;
-   static char numstring[100]="";
    static int hair=0,mark_count=0,residuals=FALSE;
    static float area,xstart;
    int i,j,to_plotter=FALSE;
@@ -310,6 +311,9 @@ void plevent(float xpointer,float ypointer,int key) {
          numstring[numpos]=0;
          sscanf(numstring,"%g",&number);
          plmess("current number: %g",number);
+         return;
+      case ' ': // degree 0 polynomial can be cleared with a space:
+         *numstring = '\0';
          return;
       case 'c':
          conn=!conn;
@@ -523,6 +527,10 @@ int main(int argc, char *argv[]) {
                mark=TRUE;
                i++;
                continue;
+            case 'c':
+               conn=TRUE;
+               i++;
+               continue;
             case 's':
                stickmode=TRUE;
                i++;
@@ -557,6 +565,7 @@ int main(int argc, char *argv[]) {
                continue;
             case 'd':
                poldeg=atoi(argv[i+1]);
+               sprintf(numstring,"%d",poldeg);
                polcoef=(double *)realloc(polcoef,(1+poldeg)*sizeof(double));
                i+=2;
                continue;
