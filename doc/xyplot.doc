@@ -81,12 +81,12 @@ TAB ll
 <b>s</b>              | Toggle stick mode. In stick mode, datapoints are shown as sticks at position x with height y. This mode is especially useful for the detection of clustering in large amounts of data. The option m may be useful to output the x-values separating the clusters to standard output.  
 <b>m</b>              | Print the pointer's current x and y to stdout.  
 <b>o</b>              | Toggle plotting of odd points only.  
-<b>O</b>              | Output differences datafile. The y-differences of the datapoints are written to a file with the same name as the input file with a .txt extension. This is of course only useful for equidistant data.  
-<b>p</b>              | Plot to a PostScript file.  
-<b>P</b>              | Plot to the PostScript plotter 
+<b>O</b>              | Output differences datafile. The y-differences of the datapoints are written to a file with the same name as the input file (or xyplot, if input was from standard input) with a .txt extension. This is of course only useful for equidistant data.  
+<b>p</b>              | Plot to a PDF file.  
+<b>P</b>              | Plot to the plotter (an appropriate PDF conversion filter is aasumed to be installed).
 <b>q</b>              | Quit 
 <b>r</b>              | Toggle residual plotting. The differences between the y-values of the datapoints and the y-values for the current polynomial are shown instead of the datapoints themselves. Pressing r again returns to the datapoint display.  
-<b>w</b>              | Write out 4-byte integer binary. The y-values of the datapoints are written to a file with the same name as the input file with a .out extension. This is of course only useful for equidistant data.  
+<b>w</b>              | Write out 4-byte integer binary. The y-values of the datapoints are written to a file with the same name as the input file (or xyplot, if input was from standard input) with a .out extension. This is of course only useful for equidistant data.  
 <b>z</b>              | Zoom out by 10%.  
 <b>[0-9.-]</b>        | Used for entering numbers.  
 <b>Escape</b>         | Clear current number.  
