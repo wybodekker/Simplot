@@ -144,7 +144,7 @@ nextline:
                   }
                }
             } else {
-               if (offset)
+               if (offset && *s != 32) // offset space recently changed into euro symbol-((
                   fprintf(P_file,"\\%o",(int)(*(s++))+offset);
                else {
                   if (*s=='(' || *s==')' || *s=='\\')
