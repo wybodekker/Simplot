@@ -1,7 +1,13 @@
 #!/usr/bin/perl -w
+
+$install_directory='/usr/local'; # change this eventually
+
 use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
-executable('pnmpad',1) or exit 1;
-$install_directory='/usr/local';
+
+for (qw/gs pnmcrop ppmtogif pdflatex convert/) {
+   executable($_,1) or exit 1;
+}
+
 open(OUT,">include/simpltfn.h") or
    die "could not open include/simpltfn.h for writing: $!\n";
 print OUT "#define SIMPLOTFONTDIR \"$install_directory/simplot/fonts\"\n";
@@ -15,22 +21,13 @@ for (keys %handles) {
 }
 open(MAKE,">Makefile") or die "Could not open Makefile\n";
 select MAKE;
-print "INSTALLDIR=$install_directory\nPATH=/bin:/usr/bin\n";
+print <<EOF
+INSTALLDIR=$install_directory
+PATH=/bin:/usr/bin
+EOF
+;
+
 print <<'EOF';
-
-# files that can be removed:
-REMOVE= \
-  (/(.*).html$$/ && ! /(navbar|index).html/ && -f "$$1.doc") \
-||/.(bak|aux|auk|dep|log|bak|eps|pdf)$$/ \
-|| (-B && ! /\/(b.*|plbutton).gif/) \
-|| /^core$$/ \
-|| /~$$/ \
-|| /Makefile/ \
-|| /manual/ \
-|| /simpltfn.h/
-
-# use perl to remove:
-remove=perl -e '$$_=shift; unlink if $(REMOVE)'
 
 all:  lib simplter simpltps simplot xyplot simple manpages
 
@@ -65,10 +62,12 @@ install:
 	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot; \
 	cp -af doc/{images,*.html} $(INSTALLDIR)/simplot/html; \
 	cp -af doc/manual.pdf $(INSTALLDIR)/simplot/doc; \
-	cp -af fonts/* $(INSTALLDIR)/simplot/fonts;
+        mkdir -p $(INSTALLDIR)/simplot/fonts; \
+	cp `find fonts -type f -print` $(INSTALLDIR)/simplot/fonts; \
+        echo '#define SIMPLOTFONTDIR "$(INSTALLDIR)/simplot/fonts"' >$(INSTALLDIR)/include/simpltfn.h
 
 clean:
-	find . -type f -exec $(remove) {} \; 
+	bin/cleanup
 
 tar:
 	v=`grep = include/version.h|tr -dc "[0-9.]"`; \
@@ -85,9 +84,9 @@ EOF
 
 open(MAKE,">doc/Makefile") or die "Could not open doc/Makefile\n";
 chdir('doc');
-print "PATH=.;../bin:$ENV{PATH}\n";
+print "PATH=.:../bin:$ENV{PATH}\n";
 print MAKE <<'EOF';
-export SIMPLOTFONTS=../fonts
+export SIMPLOTFONTDIR=../fonts
 export TEXINPUTS=.::
 LIBDIR  = -L../lib -L/usr/openwin/lib -L/usr/X11R6/lib
 LIBS    = -lsimplot -lxview -lolgx -lX11 -lm
@@ -108,11 +107,8 @@ LDFLAGS	= $(LIBDIR) $(LIBS)
 .doc.html:
 	../bin/doc2html $<
 
-manual:	manpages images/plbutton.png
+manual:	manpages
 	../bin/doc2latex
-
-images/plbutton.png: images/plbutton.gif
-	convert -density 300x300 images/plbutton.{gif,png} 
 
 EOF
 
@@ -159,12 +155,9 @@ for (qw(H S ZCMI ZD A AB T)) {
   print "images/$_.gif: plformat; plformat; ../bin/p2g $_.eps\n";
 }
 print "images/xy.gif:\n";
-print "\t# =====================================================================\n";
-print "\t# ======= PLEASE TYPE p WHILE IN THE IMAGE, THEN HIT Quit button ======\n";
-print "\t# =====================================================================\n";
-print "\t../bin/xyplot -x 'East Longitude' -y Latitude -t 'Dutch cities' ../xy\n";
-print "\tmv ../xy.pdf images\n";
-print "\tconvert -crop 0x0 images/xy.pdf images/xy.gif\n";
+print "\t../bin/xyplot -b -x 'East Longitude' -y Latitude -t 'Dutch cities' ../xy\n";
+print "\tconvert -crop 0x0 ../xy.pdf images/xy.gif\n";
+print "\tmv ../xy.pdf images/xy.pdf\n";
 
 chdir("..");
 
