@@ -148,7 +148,7 @@ sub replace {
   s|\\rout\s+(\w+)|<a href=$1.html>$1</a>|g;
   s|\\\\|<br>\n|;
   s|\^(\d+)|<sup>$1</sup>|g;
-  s|\\dt\s+(\S+)|<dt>$1<dd>| and s|([^\\])_|$1 |g;
+  s|\\dt\s+(\S+)|<dt>$1<dd>| and do { s|([^_])_|$1 |; s/ _/_ / };
   s|\\_|_|g;
   s|\\it\s+(\S+)|<i>$1</i>|g;
   s|\\tt\s+(\S+)|<tt>$1</tt>|g;
