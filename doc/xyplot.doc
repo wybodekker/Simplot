@@ -53,7 +53,8 @@ count in units of a word, or a trailing D, setting the offset count in
 units of displayed datalength.
 
 TAB lp{130mm}
-\arg -s                         | sets stickmode (see keystrokes)
+\arg -s                         | sets stick mode (see keystrokes)
+\arg -c                         | sets connect mode (see keystrokes)
 \arg -g                         | sets grid on
 \arg -w     \it wordlength      | sets the length of the word to be read in bytes; default: 4 bytes
 \arg -o     \it offset          | sets the number of bytes to be skipped at the start of the file
@@ -66,7 +67,7 @@ TAB lp{130mm}
 \arg -X     \it size            | sets the axes lengths (both x an y) in mm; default: 120
 \arg -Y     \it size            | sets the y-axis length (only y) in mm; default: same as x-axis length.
 \arg -D     \it size            | sets the dot size in mm; default: 1
-\arg -d     \it degree          | sets the polynomial degree; default: 0 (no polynomial)
+\arg -d     \it degree          | sets the polynomial degree; default: no polynomial
 ENDTAB
 
 KEYSTROKES
@@ -77,7 +78,7 @@ before hitting the key:
 TAB lp{127mm}
 \arg F1                 | Help. Shows the available keystrokes. Pressing F1 again returns the xy display.
 \arg c                  | Toggle connection lines between points. Initially, points are shown without interconnecting lines.
-\arg d                  | Set polynomial degree to current number. Initially, no polynomial is shown. Typing a number, followed by d, shows the best fit polynomial of degree number through the points. The r-key may be used to show the residuals of the polynomial fit. This may be useful when looking for a good polynomial representation fo r a set of datapoints.
+\arg d                  | Set polynomial degree to current number.  Initially, no polynomial is shown. Typing a number (including 0), followed by d, shows the best fit polynomial of degree number through the points. A space, instead of a number, can be used to clear drawing a polynomial. The r-key may be used to show the residuals of the polynomial fit. This may be useful when looking for a good polynomial representation for a set of datapoints.
 \arg D                  | Set dot size. Initially points are shown as 1 mm dots. This may be changed with the D key, preceded by a number. A zero number or no number at all removes the dots.
 \arg e                  | Toggle plotting of even points only.
 \arg f                  | Fourier transform the data or (if current number is non-zero) transform them back
