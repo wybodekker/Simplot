@@ -1,0 +1,25 @@
+#!/usr/bin/perl -w
+use strict;
+use File::Find;
+
+sub wanted {
+  return unless -f;
+  return if /(navbar|index).html/;
+  return if /(back|back_nav|but|plbutton).gif/;
+  return if /plbutton.png/;
+  return unless (				# remove it if 
+    /(.*).html$/ &&				# it is an html file, but
+    -f "$1.doc"					# and there is a corresponding .doc file
+  ) ||						# or also remove it if
+  /\.(bak|aux|auk|dep|log|bak|eps|pdf)$/ ||	# it has one of these extensions or
+  -B ||						# it is a binary file
+  /^core$/ ||					# it is named core or
+  /~$/ ||					# it is a ~-suffixed file
+  /Makefile/ ||					# it is named Makefile or
+  /manual/ ||					# it is named *manual* or
+  /simpltfn.h/;					# it is named simpltfn.h
+
+  unlink $_;
+}
+find(\&wanted,'.');
+
