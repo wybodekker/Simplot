@@ -8,7 +8,7 @@
 void P_p(float x, float y, int style)  	       // move to (x,y) in plits
 { extern int P_driver,P_point;
    extern float P_xpen,P_ypen,P_ysize;
-   extern float P_pndia,P_dashplits,P_ybboxhi;
+   extern float P_pndia,P_dashplits;
    extern FILE *P_file;
    int dx,dy;
    extern int P_style,P_dxup,P_dyup,P_xbas0,P_ybas0; // must be extern for (re)initialization by plinit

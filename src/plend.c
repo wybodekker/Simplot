@@ -8,12 +8,9 @@ void plend() {
    extern FILE *P_file;
    extern int P_filter,P_pdf;
    extern char P_plotfilename[];
-#ifdef linux
-
    extern Frame P_frame;
-#endif
 
-   long  bboxpos=40; // see simplotps
+   int bboxpos=40; // see simplotps
    int bytes_read;
    char *temp=(char *)malloc(512);
    if (P_ended)
@@ -67,11 +64,8 @@ void plend() {
          free(temp);
          break;
       case X:
-#ifdef linux
-
          xv_destroy_safe(P_frame);
          break;
-#endif
 
    }
    P_ended = TRUE; // signals that plend has been called; see P_end in plinit

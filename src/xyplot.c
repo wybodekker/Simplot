@@ -29,7 +29,7 @@ mrkcol[MAXCOLORS];
 char text[511]="";
 char xtext[511]="";
 char ytext[511]="";
-char *in_file=NULL;		// taken from command line or, by default, created with tmpnam
+char *in_file="XXXXXX";		// taken from command line or, by default, created with mkstemp
 char out_file[255]="xyplot.txt";	// in_file.txt or, if in_file was empty: xyplot.txt
 char bin_file[255]="xyplot.out";	// in_file.out or, if in_file was empty: xyplot.out
 char plot_file[255]="xyplot";	// in_file.eps or, if in_file was empty: xyplot (plinit will hang-on the .eps)
@@ -642,8 +642,11 @@ int main(int argc, char *argv[]) {
          in_file=argv[i++];
    }
 
-   if (!in_file) {
-      in_file=(char *)tmpnam((char *)NULL);
+   if (!strcmp(in_file,"XXXXXX")) {
+      if (mkstemp(in_file) < 0) {
+         fprintf(stderr,"Could not create temporary file\n");
+         exit(1);
+      }
       tmp=fopen(in_file,"wb");
       while (!feof(stdin)) {
          if (fread(&c,1,1,stdin))

@@ -6,19 +6,15 @@
 #include <string.h>
 float plformat(float rl,float ud,char *format,...) {
    extern float P_angle,P_symsin,P_symcos,P_symhig,P_ppmm,P_xpen,P_ypen;
-   extern float P_ppmm,P_lineskip,P_ybboxhi;
+   extern float P_ppmm,P_lineskip;
    extern FILE *P_file;
    extern float P_Xsize0; // data for font0
    extern float P_Xsize1; // data for font1
    extern int P_text_transparant,P_driver,P_curfont;
    extern float P_ysize;
-#ifdef linux
-
    extern XID     P_win;
    extern Display *P_display;
    extern GC      P_gc;
-   void (*xdrawstr)(Display *display, Drawable drawable,GC gc,int x,int y,char *s,int l);
-#endif
 
    float h,corr,wc,ws,hc,hs,dx,dy,dxrot,dyrot;
    char *p,*q,*s,temp[1024];
@@ -161,12 +157,10 @@ nextline:
          show=NORMAL;	// next call must restart with normal
          break;
       case X:
-#ifdef linux
-
-         xdrawstr = P_text_transparant ? XDrawString : XDrawImageString;
-         xdrawstr(P_display,P_win,P_gc,(int)P_xpen,(int)(P_ysize-P_ypen),s,strlen(s));
-#endif
-
+         if (P_text_transparant) 
+            XDrawString(P_display,P_win,P_gc,(int)P_xpen,(int)(P_ysize-P_ypen),s,strlen(s));
+         else
+            XDrawImageString(P_display,P_win,P_gc,(int)P_xpen,(int)(P_ysize-P_ypen),s,strlen(s));
          break;
    }
    P_plotr(-dxrot-corr,-dyrot,UP); // return to starting point

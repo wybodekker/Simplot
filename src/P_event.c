@@ -2,7 +2,7 @@
 #include <simplot.h>
 
 // serves just to make Xview syntax invisible for the user
-
+void win_set_kbd_focus(int,int); // removes a warning, don't know why
 void P_event(Xv_Window window, Event *event) {
    extern Event *P_Event;
    extern float P_ysize;

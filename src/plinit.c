@@ -169,7 +169,8 @@ void plinit(int drvr,char *file,
 
          P_filter=!*file; // tells plend to copy the plotfile to stdout
          if (P_filter) {
-            tmpnam(P_plotfilename);
+            strcpy(P_plotfilename,"XXXXXX");
+            mkstemp(P_plotfilename);
          } else {
             strcpy(P_plotfilename,file);
             strcat(P_plotfilename,".eps");    // append standard extension
