@@ -47,8 +47,8 @@ void P_ax(float zmi,
       zmin=zmi;
       zmax=zma;
       rverse=1;
-      if (zmin>=zmax)               // positive direction reversed
-      { zmin=-zmin;
+      if (zmin>=zmax) {             // positive direction reversed
+        zmin=-zmin;
          zmax=-zmax;
          rverse=-rverse;
          P_xorig=-P_xorig;
@@ -72,9 +72,9 @@ void P_ax(float zmi,
 
       m=(int)log10(MAX(fabs(zmin),fabs(zmax)));
       // maximum number of digits before decimal point
-      if (abs(m)>=P_precision) // power of 10 required after last number
-      { fl=m;                  // power of 10
-         p=pow(10,m);           // factor to bring values within limits
+      if (abs(m)>=P_precision) { // power of 10 required after last number
+        fl=m;                    // power of 10
+         p=pow(10,m);            // factor to bring values within limits
          m=0;
          zmin/=p;
          zmax/=p;
@@ -139,22 +139,23 @@ L30:
 
 L48: // plotting of axis segment
       plu(zmin,0);                // goto Left side of axis
-      strpos=ROUND(zmin/d-.5001);	// starting ordinate must lie just to the left of zmin
+      strpos=ROUND(zmin/d-.5001); // starting ordinate must lie just to the left of zmin
       sk=fmod(strpos,skip);
       if (sk<0)
-         sk+=skip;		// scale mark count (from 1 to skip) start
-      strpos*=d; 			// start for numbers below axis; just left of axis
+         sk+=skip;		  // scale mark count (from 1 to skip) start
+      strpos*=d; 		  // start for numbers below axis; just left of axis
 
-      for (;;)                    // start of loop which plots axis segments
-      { strpos +=d;
+      for (;;) {                  // start of loop which plots axis segments
+        strpos +=d;
          if (strpos>zmax+d/10000)
-            break; // +d/10000 to avoid falling just outside axis
-         pld(strpos,0);      	// plot of axis segment
-         sk++;                     // scale mark count updated
+            break; 		  // +d/10000 to avoid falling just outside axis
+         pld(strpos,0);      	  // plot of axis segment
+         sk++;                    // scale mark count updated
          r=(fmod(sk,skd)==0 || zlog>0) ? long_tick : short_tick;
-         pld(strpos,r);      	// plot of scale mark
-         if (sk==skip && skip!=10001)        // plotting of numbers near axis
-         { sk=0;                   // reset scale mark count
+         pld(strpos,r);      	  // plot of scale mark
+         plu(strpos,r*1.3);       // a little white in between
+         if (sk==skip && skip!=10001) {      // plotting of numbers near axis
+           sk=0;                  // reset scale mark count
             z=strpos*rverse;
             if (fabs(z)<zero)
                z=0;
@@ -168,8 +169,7 @@ L48: // plotting of axis segment
                   plformat(zin/2.,-1,"%.*g",P_precision,fl);
                }
             }
-            if (gr && strpos!=P_xorig)                 // plotting of grid line
-            {
+            if (gr && strpos!=P_xorig) {               // plotting of grid line
                P_yangle=aang;
                P_push(P_dashplits);
                P_dashplits=P_ppmm*.1;
@@ -184,8 +184,8 @@ L48: // plotting of axis segment
          }
          plu(strpos,0);     // go back to axis
 
-         if (zlog && d==1)       // logarithmic division of axis-segments
-         { for (q=2;q<10;q++) {
+         if (zlog && d==1) {     // logarithmic division of axis-segments
+           for (q=2;q<10;q++) {
                p=strpos+log10(q);
                if (p>zmax)
                   break;
