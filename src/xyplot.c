@@ -172,7 +172,7 @@ void pldraw(void) {
    plrectm(0,0,xl,yl);
    plset(RECTFILL,FALSE);
    // force room for leftdigits left of y-axis
-   plcolor(White); 
+   plcolor(White);
    plum(0,0);
    pldm(-(leftdigits+1)*plsize("0"),0);
    plcolor(Black);
@@ -189,7 +189,8 @@ void pldraw(void) {
    if (stickmode) {
       for (i=ifirst,pl=plu;i<n;i+=idel) {
          xx=x[i];
-         if (mark) set_marker(i);
+         if (mark)
+            set_marker(i);
          if (xx<xmin_cur)
             continue;
          if (xx>xmax_cur)
@@ -608,8 +609,10 @@ int main(int argc, char *argv[]) {
                continue;
             case 'H':
                hsym=atof(argv[i+1]);
-               if (hsym<.8) hsym=.8;
-               if (hsym>8) hsym=8;
+               if (hsym<.8)
+                  hsym=.8;
+               if (hsym>8)
+                  hsym=8;
                i+=2;
                continue;
             case 'X':
@@ -719,10 +722,11 @@ int main(int argc, char *argv[]) {
             fwrite(&c,1,1,tmp);
       }
       fclose(tmp);
-      if (!*text) strcpy(text,"standard input");
+      if (!*text)
+         strcpy(text,"standard input");
    } else {
       if (*plot_file == 0)
-          strcpy(plot_file,*in_file ? in_file : "xyplot"); // plinit will attach the .eps or .pdf
+         strcpy(plot_file,*in_file ? in_file : "xyplot"); // plinit will attach the .eps or .pdf
       strcpy(out_file,in_file);
       strcat(out_file,".txt");
       strcpy(bin_file,in_file);
@@ -851,8 +855,10 @@ next:
    }
    extrema();
    shrink(.1);
-   if (x1!=HUGE) xmin_cur=x1;
-   if (x2!=HUGE) xmax_cur=x2;
+   if (x1!=HUGE)
+      xmin_cur=x1;
+   if (x2!=HUGE)
+      xmax_cur=x2;
    dx = hsym*4+5;
    dy = hsym*3.6667+5;
    // allow for \n in text:
@@ -861,7 +867,7 @@ next:
       dy += hsym*2;
       p+=2;
    }
-   
+
    if (batch) {
       plinit(xl>yl&&xl>150 ? PDFL : PDF,
              plot_file,
@@ -872,7 +878,8 @@ next:
       plset(HEIGHT,hsym);
       pldraw();
       plend();
-      if ( batch == 2 ) system(plot_command);
+      if ( batch == 2 )
+         system(plot_command);
    } else {
       plinit(X,"",xl+dx+5,yl+dy+hsym*2,dx,dy,"","");
       plset(HEIGHT,hsym);

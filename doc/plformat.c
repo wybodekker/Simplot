@@ -1,42 +1,41 @@
 #include <stdio.h>
 #include <string.h>
 #include <simplot.h>
-int main()
-{ int i,j,k,nf=4,ifont;
-  float x,y;
-  char *font[]={"H","S","ZCMI","ZD"};
-  char *fontname[]={"Helvetica",
-                    "Symbol",
-                    "ZapfChancery-MediumItalic",
-                    "ZapfDingbats"};
+int main() {
+   int i,j,k,nf=4,ifont;
+   float x,y;
+   char *font[]={"H","S","ZCMI","ZD"};
+   char *fontname[]={"Helvetica",
+                     "Symbol",
+                     "ZapfChancery-MediumItalic",
+                     "ZapfDingbats"};
 
-  for (ifont=0;ifont<nf;ifont++)
-  { plinit(PS,font[ifont],A4,25,269,"C",font[ifont]);
-    plset(HEIGHT,5);
+   for (ifont=0;ifont<nf;ifont++) {
+      plinit(PS,font[ifont],A4,25,269,"C",font[ifont]);
+      plset(HEIGHT,5);
 
-    plfont();   // switch to alt font
-    plformat(.5,.5,"%s - %s",font[ifont],fontname[ifont]);
-    plfont();   // back to normal font
-    plmvorgm(0,-15);
-  
-    plset(HEIGHT,3);
-    for (i=32;i<128;i+=32)
-    { x=(i-32)*1.7;
-      for (j=0;j<32;j++)
-      { y=-j*6;
-        k=i+j;
-        plu(x,y);
-        if (strchr("@^_#",k))   // these chars must be doubled 
-             plformat(.5,.5,"%3d (%c%c)@   %c%c  # %c%c",k,k,k,k,k,k,k);
-        else plformat(.5,.5,"%3d (%c)@   %c  # %c",k,k,k,k);
-                // # must be followed by space, else we get # instead of shifted # 
+      plfont();   // switch to alt font
+      plformat(.5,.5,"%s - %s",font[ifont],fontname[ifont]);
+      plfont();   // back to normal font
+      plmvorgm(0,-15);
+
+      plset(HEIGHT,3);
+      for (i=32;i<128;i+=32) {
+         x=(i-32)*1.7;
+         for (j=0;j<32;j++) {
+            y=-j*6;
+            k=i+j;
+            plu(x,y);
+            if (strchr("@^_#",k))   // these chars must be doubled
+               plformat(.5,.5,"%3d (%c%c)@   %c%c  # %c%c",k,k,k,k,k,k,k);
+            else
+               plformat(.5,.5,"%3d (%c)@   %c # %c",k,k,k,k);
+            // # must be followed by space, else we get # instead of shifted #
+         }
       }
-    }
-    plframe(5,3);
-    plend();
-  }
-  exit(0);
+      plframe(5,3);
+      plend();
+   }
+   exit(0);
 }
-
-
 // $Id$

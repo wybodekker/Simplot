@@ -157,7 +157,7 @@ nextline:
          show=NORMAL;	// next call must restart with normal
          break;
       case X:
-         if (P_text_transparant) 
+         if (P_text_transparant)
             XDrawString(P_display,P_win,P_gc,(int)P_xpen,(int)(P_ysize-P_ypen),s,strlen(s));
          else
             XDrawImageString(P_display,P_win,P_gc,(int)P_xpen,(int)(P_ysize-P_ypen),s,strlen(s));

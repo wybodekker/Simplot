@@ -32,12 +32,12 @@ L20:
    dd = fabs(d2-d1);
    if (dd>=dg) {   // steps are too big: halve dx and try again
       if (dx>1) { // unless dx is already 1 plit or less; then plot anyway
-        dx /= 2;
+         dx /= 2;
          d1 /= 2;
          goto L20;
       }
    } else if (dd<=dk) {  // steps were too small. float dx and continue
-     dx *= 2;
+      dx *= 2;
       d1 *= 2;
    }
    P_p(x2,y2,ic);

@@ -1,3 +1,6 @@
+// pltrace1 - traces contours of the function:
+// f(x,y)=x^2+y^2-cos(18x)-cos(18y)
+
 #include <stdlib.h>
 #include <math.h>
 #include <simplot.h>
@@ -7,9 +10,6 @@
 #define LAST 2
 #define STEP .5
 float z;
-
-// pltrace1 - traces contours of the function:
-// f(x,y)=x^2+y^2-cos(18x)-cos(18y)
 
 float func(float x,float y) {
    float r = x*x+y*y-cos(18*x)-cos(18*y)-z;
@@ -36,5 +36,4 @@ int main() {
    plframe(5,3);
    exit(0);
 }
-
 // $Id$

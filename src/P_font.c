@@ -13,7 +13,8 @@ int P_font(char *fontname, float *widths, float *Xsize) {
    // if the env var SIMPLOTFONTDIR is defined (during compilation) use it:
    p = getenv("SIMPLOTFONTDIR");
    // if not, use the installed fonts:
-   if (!p) p = SIMPLOTFONTDIR;
+   if (!p)
+      p = SIMPLOTFONTDIR;
 
    temp=(char *)malloc(10+strlen(p));
    strcpy(temp,p);

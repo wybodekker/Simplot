@@ -20,10 +20,10 @@ void plevent(float x, float y, int key) {
       case MouseDrag:
          plmess("%g %g",x,y);
          if (leftdown) {
-    	   plu(xx,yy);
-	   pld(xx=x,yy=y);
+            plu(xx,yy);
+            pld(xx=x,yy=y);
          } else {
-           plhairs(x,y,TRUE,TRUE);
+            plhairs(x,y,TRUE,TRUE);
          }
          break;
       case MouseLeftUp:

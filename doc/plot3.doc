@@ -15,7 +15,7 @@ DL
   units UP
 \dt any other value is used as a format to create a dashed line; this
   number is interpreted as a 4-digit number, each digit representing the
-  number of dash units<sup>1</sup> by which the pen is alternatingly
+  number of dash units^1 by which the pen is alternatingly
   going up and down. Alternatively, a leading 1 may be added to the 4-digit
   number, resulting in the dash unit to be set to 0.1 mm temporarily.
 
@@ -24,7 +24,7 @@ DL
   allowing building up a dashed line from many small sections.
 ENDDL
 PAR
-<sup>1</sup> by default, a dash unit is 1 millimeter, but
+^1 by default, a dash unit is 1 millimeter, but
     this may changed with \rout plset
 
 SEE ALSO

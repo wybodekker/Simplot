@@ -44,22 +44,23 @@ void plend() {
             }
          }
          if (P_pdf) {
-           fclose(P_file);
-           strcpy(temp,"epstopdf ");	// epstopdf
-           if (P_filter) strcat(temp,"--filter <");
-           strcat(temp,P_plotfilename);
-           strcat(temp,";rm ");
-           strcat(temp,P_plotfilename);
-           system(temp);
+            fclose(P_file);
+            strcpy(temp,"epstopdf ");	// epstopdf
+            if (P_filter)
+               strcat(temp,"--filter <");
+            strcat(temp,P_plotfilename);
+            strcat(temp,";rm ");
+            strcat(temp,P_plotfilename);
+            system(temp);
          } else {
-           if (P_filter) {	// copy the plotfile to stdout
-              bytes_read=fseek(P_file,0,0);
-              bytes_read=1;
-              while(bytes_read>0) {
-                 bytes_read=fread(temp,1,512,P_file);
-                 fwrite(temp,1,bytes_read,stdout);
-              }
-           }
+            if (P_filter) {	// copy the plotfile to stdout
+               bytes_read=fseek(P_file,0,0);
+               bytes_read=1;
+               while(bytes_read>0) {
+                  bytes_read=fread(temp,1,512,P_file);
+                  fwrite(temp,1,bytes_read,stdout);
+               }
+            }
          }
          free(temp);
          break;

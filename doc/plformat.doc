@@ -23,7 +23,7 @@ significance:
 DL
 \dt @_(at_sign) toggles between initial and alternate font (see \rout plinit)
 \dt ^_(uparrow) toggles between normal/subscript and superscript
-\dt \__(underscore) toggles between normal/superscript and subscript
+\dt __(underscore) toggles between normal/superscript and subscript
 \dt #_(hash_mark) toggles between lower and upper ASCII table
 ENDDL
 
