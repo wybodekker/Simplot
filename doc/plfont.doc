@@ -1,7 +1,7 @@
 NAME plfont
 SHORT toggle between primary and alternative font
 TYPE void
-ARG - void - -
+ARG --- void --- ---
 
 DESCRIPTION
 \this toggles between primary and alternative font. Toggling between fonts

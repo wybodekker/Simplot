@@ -1,9 +1,9 @@
 NAME plfft
 SHORT fourier transform an array
 TYPE void
-ARG x   float*  -    positions of points to be transformed
-ARG n   int     -    number of points
-ARG dir int     -    direction of the transform (0=forward)
+ARG x   float*  ---    positions of points to be transformed
+ARG n   int     ---    number of points
+ARG dir int     ---    direction of the transform (0=forward)
 
 DESCRIPTION
 \this fourier transforms the data in \arg x.

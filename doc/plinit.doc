@@ -1,12 +1,12 @@
 NAME plinit
 SHORT initialize the system
 TYPE void
-ARG driver           int     -    plotter driver, currently PS, PSL, PDF, PDFL or X
-ARG file             char*   -    plotfile name, stdout if empty, not used when driver is X
+ARG driver           int     ---    plotter driver, currently PS, PSL, PDF, PDFL or X
+ARG file             char*   ---    plotfile name, stdout if empty, not used when driver is X
 ARG xsize,ysize      float   mm   paper size
 ARG xorg,yorg        float   mm   position of the origin relative to lower left of the paper
-ARG initial_font     char*   -    initial font name
-ARG alternate_font   char*   -    alternate font name
+ARG initial_font     char*   ---    initial font name
+ARG alternate_font   char*   ---    alternate font name
 
 DESCRIPTION
 \this 
@@ -90,13 +90,13 @@ If an empty string is given, Helvetica ("H") is used for the
 
 For plotting under X-windows, any available X-font definition string
 may be given. Default values are
-
+PAR
 \tt "-*-helvetica-medium-r-*-*-10-*-*-*-*-*-*-*"
-
+PAR
  for the \arg initial_font and
-
+PAR
 \tt "-*-symbol-medium-r-*-*-10-*-*-*-*-*-*-*"
-
+PAR
 for the \arg alternate_font
 EXAMPLES
 SEEEX

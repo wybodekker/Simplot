@@ -3,7 +3,7 @@ SHORT plot text by extended C-formatstring with various justifications
 TYPE void
 ARG leftright        float   text horizontal shift
 ARG updown           float   text vertical shift
-ARG format           char*   -    any standard C-format
+ARG format           char*   ---    any standard C-format
 
 DESCRIPTION
 \this  plots formatted data centered at the current position, shifted by
@@ -41,19 +41,12 @@ Helvetica, Symbol, ZapfChancery-MediumItalic and ZapfDingbats.
 
 FILE plformat.c
 GIF H
-<p>
 GIF S
-<p>
 GIF ZCMI
-<p>
 GIF ZD
-<p>
 GIF A
-<p>
 GIF AB
-<p>
 GIF T
-<p>
 SEEEX
 \rout plfill
 \rout plclip

@@ -2,7 +2,7 @@ NAME plotrm
 SHORT move pen in millimeters, relative to current position
 TYPE void
 ARG x,y            float  mm   relative new pen position
-ARG linetype       int     -   see \rout plot
+ARG linetype       int     ---   see \rout plot
 
 DESCRIPTION
 \this moves the pen by (\arg x,y) millimeters, relative to the current position.

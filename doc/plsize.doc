@@ -1,7 +1,7 @@
 NAME plsize
 SHORT find length of a string plotted in the current font
 TYPE float
-ARG s                char*   -    characterstring
+ARG s                char*   ---    characterstring
 ARG plsize           float   mm   length of \arg s
 
 DESCRIPTION

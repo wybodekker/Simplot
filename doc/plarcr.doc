@@ -3,7 +3,7 @@ SHORT plot arc from current position, relative center in user units
 TYPE void
 ARG dx,dy            float   uu   center of the arc, relative to the current position
 ARG arc              float   degr length of the arc
-ARG linetype         int     -    see \rout plot
+ARG linetype         int     ---  see \rout plot
 
 DESCRIPTION
 \this plots an arc starting at the current position.

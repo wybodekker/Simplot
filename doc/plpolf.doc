@@ -1,9 +1,9 @@
 NAME plpolf
 SHORT calculate a polynomial through a set of points
 TYPE void
-ARG x,y              float*  -    datapoints
-ARG n                int     -    number of datapoints
-ARG k                int     -    degree of the polynomial
+ARG x,y              float*  ---    datapoints
+ARG n                int     ---    number of datapoints
+ARG k                int     ---    degree of the polynomial
 
 DESCRIPTION
 \this fits a polynomial of degree \arg k through \arg n points stored in

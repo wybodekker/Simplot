@@ -2,7 +2,7 @@ NAME plotr
 SHORT move pen in 3-D user units, relative to current position
 TYPE void
 ARG x,y,z          float  uu   relative new pen position
-ARG linetype       int     -   see \rout plot
+ARG linetype       int     ---   see \rout plot
 
 DESCRIPTION
 \this moves the pen by (\arg x,y,z) user units, relative to the current position.

@@ -1,5 +1,5 @@
 NAME plmvorgm
-SHORT move origin in millimeter units
+SHORT move origin in mm
 TYPE void
 ARG x,y              float   mm   position to which the origin is moved
 

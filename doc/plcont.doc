@@ -1,16 +1,16 @@
 NAME plcont
 SHORT plot contours in 2D array
 TYPE void
-ARG *xy              float*  -
-ARG *x               float*  -
-ARG *y               float*  -
-ARG nx               int     -
-ARG ny               int     -
-ARG nxa              int     -
-ARG height           float   -
-ARG **ident          char**  -
-ARG linetype         int     -
-ARG **flag           char**  -
+ARG *xy              float*  ---
+ARG *x               float*  ---
+ARG *y               float*  ---
+ARG nx               int     ---
+ARG ny               int     ---
+ARG nxa              int     ---
+ARG height           float   ---
+ARG **ident          char**  ---
+ARG linetype         int     ---
+ARG **flag           char**  ---
 
 DESCRIPTION
 \this draws contour line through matrix xy[nxa,ny] at height height

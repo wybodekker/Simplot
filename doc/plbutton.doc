@@ -1,8 +1,8 @@
 NAME plbutton
 SHORT create button in X window
 TYPE void
-ARG *label     char* - label displayed by the button
-ARG func(void) void* - function associated with the button
+ARG *label     char* --- label displayed by the button
+ARG func(void) void* --- function associated with the button
 
 DESCRIPTION
 \this, if the plotter driver is X, creates a button on the panel, labeled

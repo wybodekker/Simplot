@@ -3,7 +3,7 @@ SHORT overview of available routines
 
 DESCRIPTION
 Simplot is a plot package, especially designed for C programmers. It also
-contains a program \rout program for use by those having no
+contains a \rout program for use by those having no
 programming experience at all.
 
 A very simple program, let's call it simple.c,  looks like this:
@@ -94,7 +94,7 @@ pressing the middle mouse button. The left button now lets you draw free-hand cu
 Here is an overview of all Simplot's routines; click on the routine names for full
 detail:
 
-TAB lll
+TAB llp{130mm}
 a|\rout plarc      |xcenter,ycenter,radius,start_angle,arc ,line_style \b
 |                 |plot an arc using user units
 |\rout plarcm     |xcenter,ycenter,radius,start_angle,arc ,line_style \b
@@ -267,29 +267,29 @@ ENDTAB
 
 Predefined names are:
 TAB llll
-| A0		    | A1	        | A2		    | A3
-| A4		    | A5	        | A6		    | A7
-| ANGLE		    | ArrowDown	        | ArrowLeft	    | ArrowRight
-| ArrowUp	    | CROSS	        | DASH		    | DASHUNIT
-| DOWN		    | Delete	        | EVENT_ASCII	    | EVENT_BUTTON
-| EVENT_DOWN	    | EVENT_FUNCTION    | EVENT_UP	    | End
-| Escape	    | F1	        | F10		    | F11
-| F12		    | F2	        | F3		    | F4
-| F5		    | F6	        | F7		    | F8
-| F9		    | GXcopy	        | GXxor		    | HEIGHT
-| Home		    | Insert	        | LEVENTS	    | MouseDrag
-| MouseLeftDown	    | MouseLeftUp       | MouseMiddleDown   | MouseMiddleUp
-| MouseRightDown    | MouseRightUp      | OPAQUETEXT	    | PDF
-| PDFL		    | PENDIA            | PLOTMODE	    | PLOTTER
-| PRECISION	    | PS                | PSL
-| PageDown	    | PageUp	        | RECTFILL	    | RECTSTROKE
-| RESOLUTION	    | UP	        | X		    | XANGLE
-| XCROSS	    | XGRID	        | XIN		    | XLOG
-| XMARK		    | XPEN	        | XSIZE		    | XSKIP
-| XSQUAR	    | XU2M	        | XU2P		    | YANGLE
-| YCROSS	    | YGRID	        | YIN		    | YLOG
-| YMARK		    | YPEN	        | YSIZE		    | YSKIP
-| YSQUAR	    | YU2M	        | YU2P
+  A0		    | A1	        | A2		    | A3
+  A4		    | A5	        | A6		    | A7
+  ANGLE		    | ArrowDown	        | ArrowLeft	    | ArrowRight
+  ArrowUp	    | CROSS	        | DASH		    | DASHUNIT
+  DOWN		    | Delete	        | EVENT_ASCII	    | EVENT_BUTTON
+  EVENT_DOWN	    | EVENT_FUNCTION    | EVENT_UP	    | End
+  Escape	    | F1	        | F10		    | F11
+  F12		    | F2	        | F3		    | F4
+  F5		    | F6	        | F7		    | F8
+  F9		    | GXcopy	        | GXxor		    | HEIGHT
+  Home		    | Insert	        | LEVENTS	    | MouseDrag
+  MouseLeftDown	    | MouseLeftUp       | MouseMiddleDown   | MouseMiddleUp
+  MouseRightDown    | MouseRightUp      | OPAQUETEXT	    | PDF
+  PDFL		    | PENDIA            | PLOTMODE	    | PLOTTER
+  PRECISION	    | PS                | PSL
+  PageDown	    | PageUp	        | RECTFILL	    | RECTSTROKE
+  RESOLUTION	    | UP	        | X		    | XANGLE
+  XCROSS	    | XGRID	        | XIN		    | XLOG
+  XMARK		    | XPEN	        | XSIZE		    | XSKIP
+  XSQUAR	    | XU2M	        | XU2P		    | YANGLE
+  YCROSS	    | YGRID	        | YIN		    | YLOG
+  YMARK		    | YPEN	        | YSIZE		    | YSKIP
+  YSQUAR	    | YU2M	        | YU2P
 ENDTAB
 
 $Id$

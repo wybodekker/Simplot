@@ -4,8 +4,8 @@ TYPE void
 ARG xleft,ybot       float   uu   value at the left/low end of the axes
 ARG xright,ytop      float   uu   value at the right/high end of the axes
 ARG xlen,ylen        float   mm   lengths of the axes
-ARG xtext,ytext      char*   -    strings plotted at the right/upper end of the axes
-ARG text             char*   -    string plotted at the left end of the x-axis
+ARG xtext,ytext      char*   ---  strings plotted at the right/upper end of the axes
+ARG text             char*   ---  string plotted at the left end of the x-axis
 
 DESCRIPTION
 \this plots x- and y-axes and sets scale factors and user origin
@@ -13,8 +13,8 @@ DESCRIPTION
 The placement of axes and numbers along the axes is governed by global
 variables set by \arg plset (T=TRUE, F=FALSE):
 
-TAB lccl
-global  |default|value |description
+TAB lccp{100mm}
+global  |default|value |description \b
 X/YIN   |F/F	|T	|number at the right/above of the x/y axis
         |	|F	|at the left/under
 X/YSQUAR|T/F	|T	|number square to the x/y-axis

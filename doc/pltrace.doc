@@ -5,7 +5,7 @@ ARG func(float,float)     float* uu   function of x and y to be traced
 ARG xmin,ymin,xmax,ymax   float  uu   in this window
 ARG resol                 float  mm   resolution (=stepsize)
 ARG grid                  float  mm   search grid's linedistance
-ARG ident                 char*  -    marker to be plotted with the curve
+ARG ident                 char*  ---    marker to be plotted with the curve
 
 DESCRIPTION
 \this traces a function in the rectangle xmin,ymin,xmax,ymax.  For example: 

@@ -1,7 +1,7 @@
 NAME plfill
 SHORT fill and/or stroke current path
 TYPE void
-ARG - void - -
+ARG --- void --- ---
 
 DESCRIPTION
 \this fills the current path using the current fill color and then strokes it using

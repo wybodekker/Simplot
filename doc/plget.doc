@@ -1,7 +1,7 @@
 NAME plget
 SHORT return the value of a global variable
 TYPE float
-ARG name int - alias for an internal variable to be retrieved
+ARG name int --- alias for an internal variable to be retrieved
 
 DESCRIPTION
 \this delivers current internal values to the user.  For \arg name the

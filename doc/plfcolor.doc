@@ -1,7 +1,7 @@
 NAME plfcolor
 SHORT change the filling color
 TYPE void
-ARG red,green,blue   float - rgb components (0..1)
+ARG red,green,blue   float --- rgb components (0..1)
 
 DESCRIPTION
 \this changes the color for subsequent filling operations. The parameters

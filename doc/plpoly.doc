@@ -2,10 +2,10 @@ NAME plpoly
 SHORT calculate and plot a polynomial through a set of points
 TYPE void
 ARG x,y           float*  uu   datapoints
-ARG n             int     -    number of datapoints
-ARG k             int     -    degree of the polynomial
+ARG n             int     ---    number of datapoints
+ARG k             int     ---    degree of the polynomial
 ARG xmin,xmax     float   uu   plotrange
-ARG linetype      int     -    format of the line drawn
+ARG linetype      int     ---    format of the line drawn
 
 DESCRIPTION
 \this fits a polynomial of degree \arg k through \arg n points stored in

@@ -1,7 +1,7 @@
 NAME plloop
 SHORT  start event loop
 TYPE void
-ARG - void - -
+ARG --- void --- -
 
 DESCRIPTION
 \this, if the plotter driver is X, starts an event loop, testing whether a

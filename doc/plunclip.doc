@@ -1,7 +1,7 @@
 NAME plunclip
 SHORT remove current clipping rectangle
 TYPE void
-ARG - void - -
+ARG --- void --- ---
 
 DESCRIPTION
 \this removes the current  clipping rectangle and replaces it with the 

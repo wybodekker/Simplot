@@ -1,7 +1,7 @@
 NAME pltext0
 SHORT plot text like pltext, but return to position
 TYPE void
-ARG string           char*   -	string to be drawn
+ARG string           char*   ---	string to be drawn
 
 DESCRIPTION
 \this plots \arg string like pltext, but returns to the starting  position

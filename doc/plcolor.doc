@@ -1,7 +1,7 @@
 NAME plcolor
 SHORT change color
 TYPE void
-ARG red,green,blue   float - rgb components (0..1)
+ARG red,green,blue   float --- rgb components (0..1)
 
 DESCRIPTION
 \this changes the color for subsequent plotting operations. The parameters
@@ -16,7 +16,7 @@ indicates that 1, 2, 3 or 4 may be appended, where 1 is equivalent to nothing
 appended, and 2, 3 and 4 represent darker colors (100, 93, 80 and 55%
 respectively).
 
-TAB lll
+TAB llll
 AliceBlue             |\b AntiqueWhite        |\b Aquamarine            |\b Azure
 Beige                 |\b Bisque              |Black                    |BlanchedAlmond
 \b Blue               |BlueViolet             |\b Brown                 |\b Burlywood

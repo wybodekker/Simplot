@@ -1,5 +1,5 @@
 NAME plrectm
-SHORT plot a (filled) rectangle in millimeter units
+SHORT plot a (filled) rectangle in mm
 TYPE void
 ARG x1,y1            float   mm   one vertex of the rectangle
 ARG x2,y2            float   mm   diagonally opposite vertex

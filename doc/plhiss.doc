@@ -2,14 +2,14 @@ NAME plhiss
 SHORT plot shaded histogram
 TYPE void
 ARG x,y              float*  uu   arrays defining the histogram
-ARG n                int     -    number of elements in the arrays
-ARG type             int     -    histogram type: BARS, ENVELOPE or STICKS
-ARG baseline         int     -    if TRUE, a baseline is drawn
+ARG n                int     ---    number of elements in the arrays
+ARG type             int     ---    histogram type: BARS, ENVELOPE or STICKS
+ARG baseline         int     ---    if TRUE, a baseline is drawn
 ARG ybase            float   uu   y-position of the baseline, if any
-ARG style_contour    int     -    line style for the histogram contours
+ARG style_contour    int     ---    line style for the histogram contours
 ARG angle            float   degr angle for hatching
 ARG distance         float   mm   distance between hatching lines
-ARG style_shade      int     -    line style for hatching lines
+ARG style_shade      int     ---    line style for hatching lines
 
 DESCRIPTION
 \this plots a histogram using values in arrays \arg x (position) and \arg y

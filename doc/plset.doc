@@ -1,14 +1,14 @@
 NAME plset
 SHORT set new global values
 TYPE void
-ARG name             int     -    global variable to bet set
+ARG name             int     ---    global variable to bet set
 ARG value            float   any  new value for the variable
 
 DESCRIPTION
 \this changes global values. The following table lists the names, default
 value and description of the global values:
 
-TAB lrl
+TAB lrp{109mm}
 global    |default  |description \b
 ANGLE     |0        |plotting direction in degrees relative to the x-axis for symbols and texts. Changing the direction of the x-axis thus also changes the direction for plotting symbols.  
 CAPSTYLE  |CapRound |set the linecapping style. Choices are CapNotLast (X only), CapButt, CapRound and CapProjecting. 

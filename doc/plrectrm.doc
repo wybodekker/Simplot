@@ -1,5 +1,5 @@
 NAME plrectrm
-SHORT plot relative rectangle in millimeter units
+SHORT plot relative rectangle in mm
 TYPE void
 ARG dx               float   mm   width of the rectangle
 ARG dy               float   mm   height of the rectangle

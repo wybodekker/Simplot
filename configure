@@ -17,11 +17,12 @@ print <<'EOF';
 # files that can be removed:
 REMOVE= \
   (/(.*).html$$/ && ! /(navbar|index).html/ && -f "$$1.doc") \
-||/.(bak|aux|auk|dep|log|bak|eps)$$/ \
+||/.(bak|aux|auk|dep|log|bak|eps|pdf)$$/ \
 || (-B && ! /\/(b.*|plbutton).gif/) \
 || /^core$$/ \
 || /~$$/ \
-|| /Makefile/ 
+|| /Makefile/ \
+|| /manual/
 
 # use perl to remove:
 remove=perl -e '$$_=shift; unlink if $(REMOVE)'
@@ -108,6 +109,12 @@ LDFLAGS	= $(LIBDIR) $(LIBS)
 .doc.html:
 	../bin/doc2html $<
 
+manual:	manpages images/plbutton.png
+	../bin/doc2latex
+
+images/plbutton.png: images/plbutton.gif
+	convert -density 300x300 images/plbutton.{gif,png} 
+
 EOF
 
 print "manpages: \\\n";
@@ -152,6 +159,14 @@ for $f (glob "*.c *.sim") {
 for (qw(H S ZCMI ZD A AB T)) {
   print "images/$_.gif: plformat; plformat; ../bin/p2g $_.eps\n";
 }
+print "images/xy.gif:\n";
+print "\t# ================================================================\n";
+print "\t# ======= PLEASE TYPE p WHILE IN THE IMAGE, THEN HIT Quit ========\n";
+print "\t# ================================================================\n";
+print "\t../bin/xyplot -x 'East Longitude' -y Latitude -t 'Dutch cities' ../xy\n";
+print "\tmv ../xy.pdf images\n";
+print "\tconvert -crop 0x0 images/xy.pdf images/xy.gif\n";
+
 chdir("..");
 
 open(MAKE,">src/Makefile") or die "Could not open src/Makefile\n";

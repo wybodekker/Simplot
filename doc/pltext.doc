@@ -1,7 +1,7 @@
 NAME pltext
 SHORT plot text, leaving the pen at the end
 TYPE void
-ARG string   char* - string to be drawn
+ARG string   char* --- string to be drawn
 
 DESCRIPTION
 \this is equivalent to \rout plformat(.5,.5,\arg string) except that

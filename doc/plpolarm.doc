@@ -1,9 +1,9 @@
 NAME plpolarm
-SHORT plot a vector in polar coordinates in millimeter units
+SHORT plot a vector in polar coordinates in mm
 TYPE void
 ARG size             float   mm   size (length) of the vector
 ARG angle            float   degr direction of the vector with respect to the x-axis
-ARG linetype       int     -   see \rout plot
+ARG linetype       int     ---   see \rout plot
 
 DESCRIPTION
 \this draws a line of length \arg size millimeter units

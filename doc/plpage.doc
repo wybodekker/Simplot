@@ -1,7 +1,7 @@
 NAME plpage
 SHORT eject a page or clear the window 
 TYPE void
-ARG - void - -
+ARG --- void --- ---
 
 DESCRIPTION
 \this ejects a page (Postscript) or clears the plotting window (X-windows)

@@ -1,7 +1,7 @@
 NAME plpolc
 SHORT find the coefficients of the polynomial calculated by plpolf/plpoly
 TYPE void
-ARG coeff double* - array receiving polynomial coefficients
+ARG coeff double* --- array receiving polynomial coefficients
 
 DESCRIPTION
 \this returns, in \arg coeff the normal coefficients of a polynomial calculated by

@@ -1,7 +1,7 @@
 NAME plend
 SHORT end plotting session
 TYPE void
-ARG - void - -
+ARG --- void --- ---
 
 DESCRIPTION
 \this ends a plotting session, flushing buffers and closing the plotfile.

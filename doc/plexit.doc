@@ -1,7 +1,7 @@
 NAME plexit
 SHORT print a message to stderr and exit
 TYPE void
-ARG *message         char*   -    message to be printed
+ARG *message         char*   ---    message to be printed
 
 DESCRIPTION
 \this prints the message to standard error and exits the progam

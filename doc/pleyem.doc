@@ -1,5 +1,5 @@
 NAME pleyem
-SHORT define location and focus of the eye in 3D plot in millimeter units
+SHORT define location and focus of the eye in 3D plot in mm
 TYPE void
 ARG xeye,yeye,zeye   float   mm   position of the eye
 ARG xfoc,yfoc,zfoc   float   mm   position of the eye's focus

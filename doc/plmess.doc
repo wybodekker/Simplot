@@ -1,7 +1,7 @@
 NAME plmess
 SHORT display a message
 TYPE void
-ARG format           char*   -    format creating the message from the optional parameters
+ARG format           char*   ---    format creating the message from the optional parameters
 
 DESCRIPTION
 \this creates a message formatted using the format-string and the optional parameters. If PostScript

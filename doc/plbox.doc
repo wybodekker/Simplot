@@ -6,7 +6,7 @@ ARG x2,y2            float   uu   position of the opposite corner
 ARG r                float   mm   radius of the rounded corner
 
 DESCRIPTION
-\this plots a rectangle with rounded corners, radius r. x,y in user units,
+\this plots a rectangle with rounded corners, radius \arg r. \arg x,y in user units,
 radius in millimeters
 
 EXAMPLES

@@ -2,14 +2,14 @@ NAME plevent
 SHORT is the user's interrupt routine
 TYPE void
 ARG xpointer,ypointer float   uu   position of the mouse cursor at the moment of the interrupt
-ARG event_code        int     -    value of the code that caused the interrupt
+ARG event_code        int     ---    value of the code that caused the interrupt
 
 DESCRIPTION
 \this is the user's interrupt routine.  The standard one, delivered with the
 \rout SIMPLOT-package only shows the position of the mouse cursor, until the
 q-key is hit which then causes the application to exit.  The user should use a
 copy of \arg plevent and change it to his needs.
-<p>
+PAR
 Possible values for \arg event_code are the ASCII-values of keys and
 values predefined in simplot.h with self-explaining names:
 

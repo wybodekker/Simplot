@@ -1,5 +1,5 @@
 NAME plum
-SHORT move to a position without plotting
+SHORT move to a position in mm without plotting
 TYPE void
 ARG x,y float mm position to which the pen is moved
 

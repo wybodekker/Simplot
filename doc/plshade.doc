@@ -2,7 +2,7 @@ NAME plshade
 SHORT hatch polygon
 TYPE void
 ARG *xvert,*yvert    float*  uu   vertices of the polygon
-ARG nvert            int     -    number of vertices
+ARG nvert            int     ---    number of vertices
 ARG dir              float   degr direction of shading lines
 ARG wmesh            float    mm  distance between shading lines
 ARG linetype         int     dash see \rout plot

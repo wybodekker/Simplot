@@ -5,7 +5,7 @@ ARG xcentr,ycentr    float   uu   position of the center of the arc
 ARG radius           float   uu   radius of the arc
 ARG angl             float   degr angle of radius to the start relative to x-axis
 ARG arc              float   degr size of the arc
-ARG linestyle        int     -    see \rout plot
+ARG linestyle        int     ---  see \rout plot
 
 DESCRIPTION
 \this

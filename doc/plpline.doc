@@ -2,9 +2,9 @@ NAME plpline
 SHORT plot polyline
 TYPE void
 ARG x,y              float*   uu   positions of points to be plotted
-ARG n                int     -     number of points
-ARG label            char*   -     string to be centered around each point
-ARG linetype         int     -     see \rout plot
+ARG n                int     ---     number of points
+ARG label            char*   ---     string to be centered around each point
+ARG linetype         int     ---     see \rout plot
 
 DESCRIPTION
 \this plots the datapoints in x and y, by marking them with the centered

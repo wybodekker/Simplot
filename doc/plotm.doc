@@ -2,7 +2,7 @@ NAME plotm
 SHORT move pen to new position in millimeters
 TYPE void
 ARG x,y            float  mm   new pen position
-ARG linetype       int     -   see \rout plot
+ARG linetype       int     ---   see \rout plot
 
 DESCRIPTION
 \this moves the pen to (\arg x,y) in millimeters.
