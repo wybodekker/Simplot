@@ -22,12 +22,14 @@ int ipol1,ipoln; // first point, nr of points for polynomial
 char last; 
 str8 marker;
 struct { char c; float red,green,blue; } mrkcol[MAXCOLORS];
-char *filename;
 char text[511]="";
 char xtext[511]="";
 char ytext[511]="";
-char plot_command[50];
-char *plotfile=NULL;
+char *in_file=NULL;		// taken from command line or, by default, created with tmpnam
+char out_file[255]="xyplot.txt";	// in_file.txt or, if in_file was empty: xyplot.txt
+char bin_file[255]="xyplot.out";	// in_file.out or, if in_file was empty: xyplot.out
+char plot_file[255]="xyplot";	// in_file.eps or, if in_file was empty: xyplot (plinit will hang-on the .eps)
+char plot_command[255]="lpr ";
 char temp[511];
 int mark=FALSE;
 
@@ -68,7 +70,7 @@ void print_help(void) {
     "-x <string> text for the x-axis\n"
     "-y <string> text for the y-axis\n"
     "-t <string> caption for the picture\n"
-    "-p <string> plot filename\n"
+    "-p <string> plot in_file\n"
     "-X <n>      length of the x-axis in mm (default: 120)\n"
     "-Y <n>      length of the y-axis in mm (default: 120)\n"
     "-d <n>      fit polynomial of degree n through the points\n"
@@ -94,8 +96,8 @@ void extrema(void)
   ymin_cur=ymin; ymax_cur=ymax;
 }
 
-void pldraw(void)
-{ extern float xmin_cur,ymin_cur,xmax_cur,ymax_cur,*x,*y;
+void pldraw(void) {
+  extern float xmin_cur,ymin_cur,xmax_cur,ymax_cur,*x,*y;
   extern int n,poldeg,conn;
   int i,j;
   float s,ss,d,xx;
@@ -193,15 +195,15 @@ void pldraw(void)
   }
 }
 
-void shrink(float f)
-{ float d;
+void shrink(float f) {
+   float d;
    d=(xmax_cur-xmin_cur)*f/2; xmin_cur-=d; xmax_cur+=d;
    d=(ymax_cur-ymin_cur)*f/2; ymin_cur-=d; ymax_cur+=d;
 }
 
 // __________ plevent __________
-void plevent(float xpointer,float ypointer,int key) 
-{ static int numpos=0,help=0,expanding=FALSE;
+void plevent(float xpointer,float ypointer,int key) {
+  static int numpos=0,help=0,expanding=FALSE;
   static char numstring[100]="";
   static int hair=0,mark_count=0,residuals=FALSE;
   static float area,xstart;
@@ -210,7 +212,6 @@ void plevent(float xpointer,float ypointer,int key)
   float d;
   long lng;
   FILE *out;
-  char outname[255];
 
   if (!plget(EVENT_BUTTON)) if (key<0) return;
   switch(key)
@@ -318,10 +319,8 @@ void plevent(float xpointer,float ypointer,int key)
       break;
     case 'o':		odd=!odd; DR
     case 'O':
-      strcpy(outname,filename);
-      strcat(outname,".txt");
-      if ((out=fopen(outname,"wt"))==NULL)
-      { plmess("Could not open %s",outname);
+      if ((out=fopen(out_file,"wt"))==NULL)
+      { plmess("Could not open %s",out_file);
         break;
       }
       j=odd||even?2:1;
@@ -330,13 +329,13 @@ void plevent(float xpointer,float ypointer,int key)
         lng=(int)y[i];
       }
       fclose(out);
-      plmess("Wrote %s",outname);
+      plmess("Wrote %s",out_file);
       break;
     case 'P':		to_plotter=TRUE;
     case 'p':	
       plend();
       plinit(PS,
-             plotfile ? plotfile : "xyplot",
+             plot_file,
 	     xl+20,yl+20,
 	     15,15,
 	     "H","ZD"
@@ -366,10 +365,8 @@ void plevent(float xpointer,float ypointer,int key)
       extrema();
       ZDR
     case 'w':
-      strcpy(outname,filename);
-      strcat(outname,".out");
-      if ((out=fopen(outname,"wb"))==NULL)
-      { plmess("Could not open %s",outname);
+      if ((out=fopen(bin_file,"wb"))==NULL)
+      { plmess("Could not open %s",bin_file);
         break;
       }
       ifirst=odd?1:0;
@@ -379,7 +376,7 @@ void plevent(float xpointer,float ypointer,int key)
         fwrite(&j,4,1,out);
       }
       fclose(out);
-      plmess("Wrote %s",outname);
+      plmess("Wrote %s",bin_file);
       break;
     case 'z':	// zoom out 10%
       shrink(.1);
@@ -427,10 +424,10 @@ void plevent(float xpointer,float ypointer,int key)
       break;
   }
 }
-int main(int argc, char *argv[])
-{ int nmax,i,bin=FALSE,wordlen=4;
+int main(int argc, char *argv[]) {
+  int nmax,i,bin=FALSE,wordlen=4;
   long k,datapoint=0,datalen=0,offset=0;
-  FILE *out,*in;
+  FILE *tmp,*in;
   float xx,yy;
   str8 mm;
   char c,*p,*last;
@@ -446,7 +443,7 @@ int main(int argc, char *argv[])
         case 'x': strcpy(xtext,argv[i+1]); 	i+=2; continue;
         case 'y': strcpy(ytext,argv[i+1]); 	i+=2; continue;
         case 't': strcpy(text,argv[i+1]); 	i+=2; continue;
-        case 'p': plotfile=argv[i+1];    	i+=2; continue;
+        case 'p': strcpy(plot_file,argv[i+1]);  i+=2; continue;
         case 'X': xl=yl=atoi(argv[i+1]); 	i+=2; continue;
         case 'Y': yl=atoi(argv[i+1]); 		i+=2; continue;
         case 'd': poldeg=atoi(argv[i+1]);
@@ -482,21 +479,29 @@ int main(int argc, char *argv[])
         default:  fprintf(stderr,"Unknown option -%c\n",argv[i][1]);
       }
       i+=2;
-    } else filename=argv[i++];
+    } else in_file=argv[i++];
   }
 
-  if (!filename)
-  { filename=(char *)tmpnam((char *)NULL);
-    out=fopen(filename,"wb");
-    while (!feof(stdin))
-    { if (fread(&c,1,1,stdin)) fwrite(&c,1,1,out);
+  if (!in_file) {
+    in_file=(char *)tmpnam((char *)NULL);
+    tmp=fopen(in_file,"wb");
+    while (!feof(stdin)) {
+      if (fread(&c,1,1,stdin)) fwrite(&c,1,1,tmp);
     }
-    fclose(out);
+    fclose(tmp);
+    if (!*text) strcpy(text,"standard input");
+  } else {
+    strcpy(plot_file,in_file); // plinit will hang-on the .eps
+    strcpy(out_file,in_file);
+    strcat(out_file,".txt");
+    strcpy(bin_file,in_file);
+    strcat(bin_file,".out");
+    if (!*text) strcpy(text,in_file);
+
   }
-  if (!*text) strcpy(text,filename);
-  sprintf(plot_command,"lpr %s.eps&",filename);
-  if ((in = fopen(filename,bin?"rb":"rt")) == NULL)
-  { fprintf(stderr,"Input file %s not found\n",filename);
+  strcat(plot_command,plot_file);
+  if ((in = fopen(in_file,bin?"rb":"rt")) == NULL)
+  { fprintf(stderr,"Input file %s not found\n",in_file);
     exit(1);
   }
   if (bin)
