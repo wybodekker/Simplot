@@ -27,6 +27,7 @@ plarcm.o \
 plarcr.o \
 plarcrm.o \
 plarrow.o \
+plarrowm.o \
 plaxes.o \
 plaxfit.o \
 plblock.o \

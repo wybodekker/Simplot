@@ -19,7 +19,8 @@
 #define PLarcr   	1+PLarcm   
 #define PLarcrm  	1+PLarcr   
 #define PLarrow  	1+PLarcrm  
-#define PLaxes   	1+PLarrow  
+#define PLarrowm  	1+PLarrow
+#define PLaxes   	1+PLarrowm  
 #define PLaxfit  	1+PLaxes   
 #define PLblock  	1+PLaxfit  
 #define PLblockm 	1+PLblock  
@@ -116,6 +117,7 @@ struct stringint routine[]={
 {"plarcr",   PLarcr},
 {"plarcrm",  PLarcrm},
 {"plarrow",  PLarrow},
+{"plarrowm", PLarrowm},
 {"plaxes",   PLaxes},
 {"plaxfit",  PLaxfit},
 {"plblock",  PLblock},
@@ -290,7 +292,7 @@ int iswhite(char c);
 float findvar(char *s);
 int psplot=FALSE; 	// if true, a plinit(X,..) will be converted to plinit(PS,..)
 int pslandscape=FALSE; 	// an X -> PS plot will be made landscape
-char plotcommand[L_tmpnam+10]="lpr ";
+char plotcommand[15]="lpr XXXXXX";
 
 void plot_portrait(void)
 { psplot=TRUE;
@@ -429,6 +431,19 @@ Nextroutine:                   // read name of routine to be executed:
     rv(&p);
     rs(s3);
     plarrow(a,b,c,d,e,(int)f!=0,(int)g!=0,(int)h!=0,(int)p!=0,s3);
+    break;
+  case PLarrowm:
+    rv(&a);
+    rv(&b);
+    rv(&c);
+    rv(&d);
+    rv(&e);
+    rv(&f);
+    rv(&g);
+    rv(&h);
+    rv(&p);
+    rs(s3);
+    plarrowm(a,b,c,d,e,(int)f!=0,(int)g!=0,(int)h!=0,(int)p!=0,s3);
     break;
   case PLaxes:
     rv(&a);
@@ -656,7 +671,7 @@ Nextroutine:                   // read name of routine to be executed:
     rs(s3);
     if (psplot)
     { plend();
-      tmpnam(plotcommand+4);
+      mkstemp(plotcommand+4);
       plinit(pslandscape?PSL:PS,plotcommand+4,A4,d,e,"","");
       break;
     }
