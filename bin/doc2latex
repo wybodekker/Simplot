@@ -25,7 +25,8 @@ print OUT <<'EOF';
 \title{{\Huge simplot} -- a plot package for C\\including an interpreter}
 \hypersetup{a4paper,colorlinks=true}
 \pagestyle{fancy}
-\fancyhead[RO,LE]{\textsl{SIMPLOT -- THE MANUAL}}
+\fancyhead[RE,LO]{\textsl{SIMPLOT -- THE MANUAL}}
+\fancyhead[RO,LE]{\textsl{\leftmark}}
 
 \parskip2ex
 \parindent0pt
@@ -36,7 +37,7 @@ print OUT <<'EOF';
 \mbox{}\thispagestyle{empty}
 \newpage
 \pagenumbering{arabic}\setcounter{page}{3}
-\setcounter{secnumdepth}{1}
+\setcounter{secnumdepth}{0}
 \setcounter{tocdepth}{1}
 \columnsep=10mm
 \begin{multicols}{3}
