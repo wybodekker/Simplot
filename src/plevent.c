@@ -3,6 +3,7 @@ void plevent(float x, float y, int key) {
    switch(key) {
       case 'q':
          plend();
+         exit(0);
          break;
       case MouseLeftDown:
          plhairs(x,y,TRUE,TRUE);
