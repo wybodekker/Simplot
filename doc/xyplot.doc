@@ -1,5 +1,5 @@
 NAME xyplot
-SHORT produce xyplot for binary or ASCII data
+SHORT produce x-y plot for binary or ASCII data
 USAGE \this [options] [file]
 
 \this is a program which is practically useful and at the same time a good example
