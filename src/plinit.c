@@ -10,6 +10,11 @@ void P_end(void) {
       plend();
 }
 
+void P_quit(void) {
+   plend();
+   exit(0);
+}
+
 void plinit(int drvr,char *file,
             float xsize,float ysize,
             float xorg, float yorg,
@@ -185,7 +190,7 @@ void plinit(int drvr,char *file,
          P_ppmm = 4.063;
          P_xsize = xsize*P_ppmm;
          P_ysize = ysize*P_ppmm;
-         P_font0=strlen(fnt0)?fnt0:"-*-helvetica-medium-r-*-*-14-*-*-*-*-*-*-*";
+         P_font0=strlen(fnt0)?fnt0:"-*-fixed-*-*-*-*-14-*-*-*-*-*-*-*";
          P_font1=strlen(fnt1)?fnt1:"-*-symbol-medium-r-*-*-14-*-*-*-*-*-*-*";
          xv_init(0);		// Connect to X server
          P_frame = xv_create(0,FRAME,
@@ -199,7 +204,7 @@ void plinit(int drvr,char *file,
                              NULL);
          xv_create(P_panel,PANEL_BUTTON,
                    PANEL_LABEL_STRING,	"Quit",
-                   PANEL_NOTIFY_PROC,	plend,
+                   PANEL_NOTIFY_PROC,	P_quit,
                    NULL);
          P_canvas = (Canvas)xv_create(P_frame, CANVAS,
                                       XV_WIDTH,               (int)P_xsize,
@@ -219,7 +224,7 @@ void plinit(int drvr,char *file,
                 NULL);
          P_menu=xv_create(0,MENU,
                           MENU_TITLE_ITEM, "Simplot",
-                          MENU_ACTION_ITEM, "Quit", plend,
+                          MENU_ACTION_ITEM, "Quit", P_quit,
                           NULL);
          P_gc=DefaultGC(P_display,DefaultScreen(P_display));
          P_win=xv_get(canvas_paint_window(P_canvas),XV_XID);
