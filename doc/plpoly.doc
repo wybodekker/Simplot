@@ -1,0 +1,42 @@
+NAME plpoly
+SHORT calculate and plot a polynomial through a set of points
+TYPE void
+ARG x,y           float*  uu   datapoints
+ARG n             int     -    number of datapoints
+ARG k             int     -    degree of the polynomial
+ARG xmin,xmax     float   uu   plotrange
+ARG linetype      int     -    format of the line drawn
+
+DESCRIPTION
+\this fits a polynomial of degree \arg k through \arg n points stored in
+the arrays \arg x and \arg y, and then plots it between \arg xmin and
+\arg xmax.  If the NULL pointer is given instead of \arg x or \arg y, the
+values 0..n-1 are used instead.  After executing it, the function
+\rout plpolv may be used to get the value of the polynomial in any
+x-position, or the function \rout plpolc may be used to find the
+coefficients.
+
+SEE ALSO
+\rout plpolf, \rout plpolc, \rout plpolv
+PAR
+G.E.Forsythe, "Generation and use of orthogonal polynomials for data-fitting
+with a digital computer" SIAM Journal on Numerical Analysis vol 5, page 74
+
+EXAMPLES
+FILE plpoly.sim
+GIF plpoly
+PAR
+Because of the plpolc statement this program  prints:
+TAB ll
+exp|coeff
+  0|9801916765.45
+  1|-9844674.11426
+  2|2471.90463773
+ENDTAB
+which tells that the equation of the polynomial is:
+PAR
+y = 9801916765.45 - 9844674.11426 x + 2471.90463773 x^2
+
+EXAMPLES
+SEEEX
+\rout plpolv

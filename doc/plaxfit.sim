@@ -1,0 +1,6 @@
+#!../bin/simplot
+plinit PS plaxfit A4 50 50 "" ""
+plrdxy 5 0 0 2 8 3 100 4 1 5 0
+plaxfit 5 20 50 50 xtext ytext text
+plpline 5 "" DOWN
+plframe 5 3

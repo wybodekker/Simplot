@@ -1,0 +1,17 @@
+NAME plotm
+SHORT move pen to new position in millimeters
+TYPE void
+ARG x,y            float  mm   new pen position
+ARG linetype       int     -   see \rout plot
+
+DESCRIPTION
+\this moves the pen to (\arg x,y) in millimeters.
+The format of the line produced (if any) is determined by the
+\arg linetype parameter - see \rout plot.
+
+SEE ALSO
+\rout plot, \rout plotr, \rout plotrm, \rout plu, \rout plum
+EXAMPLES
+SEEEX
+\rout plaxes
+\rout plsmooth

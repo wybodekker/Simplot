@@ -1,0 +1,204 @@
+NAME simplot library
+SHORT overview of available routines
+
+DESCRIPTION
+Simplot is a plot package, especially designed for C programmers. It also
+contains a program \rout program for use by those having no
+programming experience at all.  The type of parameters is shown as follows:
+
+TAB lll
+a|\rout plarc      |xcenter,ycenter,radius,start_angle,arc ,line_style \b
+|                 |plot an arc using user units
+|\rout plarcm     |xcenter,ycenter,radius,start_angle,arc ,line_style \b
+|                 |plot an arc using user units
+|\rout plarcr     |dxcenter,dycenter,arc ,line_style \b
+|                 |plot an arc relative to the current position, in user uits
+|\rout plarcrm    |dxcenter,dycenter,arc ,line_style \b
+|                 |plot an arc relative to the current position, in millimeter uits
+|\rout plarrow    |dx,dy,len_pointer,ang_small,ang_large ,both_ends ,open,filled,perpendicular ,*text \b
+|                 |plot an annotated arrow
+|\rout plaxes     |xleft,ybot,xright,ytop,xlen,ylen ,*xtext,*ytext,*text \b
+|                 |plot x-- and y--axes, more or less automatically
+|\rout plaxfit    |*x,*y ,n ,dpercent,xlen,ylen ,*xtext,*ytext,*text \b
+|                 |plot axes, fitted to an (x,y) array
+b|\rout plblock    |x1,y1,z1,x2,y2,z2 \b
+|                 |plot a 3D-block in user units
+|\rout plblockm   |x1,y1,z1,x2,y2,z2 \b
+|                 |plot a 3D-block in millimeter units
+|\rout plbox      |x1,y1,x2,y2,radius \b
+|                 |plot a box with rounded corners in user units
+|\rout plboxm     |x1,y1,x2,y2,radius \b
+|                 |plot a box with rounded corners in millimeter units
+|\rout plbutton   |*label ,(*func )()\b
+|                 |create a button in an X-display
+c|\rout plclip     |x1,y1,x2,y2 \b
+|                 |set clipping rectangle in user units
+|\rout plclipm    |x1,y1,x2,y2 \b
+|                 |set clipping rectangle in millimeter units
+|\rout plcontor   |*xy,*x,*y ,nx,ny,nxa ,height ,*ident ,line_style ,*flag \b
+|                 |plot contours in an (x,y) array
+|\rout plcolor    |red,green,blue \b
+|                 |set the current color
+d|\rout pld        |x,y \b
+|                 |draw a straight line to a position in user units
+|\rout pldm       |x,y \b
+|                 |draw a straight line to a position in millimeter units
+|\rout pldot      |x,y \b
+|                 |plot a dot with diameter equal to current linewidth in user units
+|\rout pldotm     |x,y \b
+|                 |plot a dot with diameter equal to current linewidth in millimeter units
+e|\rout plend      |(void) \b
+|                 |end plotting session
+|\rout plevent    |xpointer,yointer ,event_code \b
+|                 |handle X-events
+|\rout plexit     |*message \b
+|                 |print a message to standard error and exit
+|\rout pleye      |xeye,yeye,zeye,xfocus,yfocus,zfocus \b
+|                 |define location and focus of the eye in a 3D plot in user units
+|\rout pleyem     |xeye,yeye,zeye,xfocus,yfocus,zfocus \b
+|                 |define location and focus of the eye in a 3D plot in millimeter units
+f|\rout plfill     |fill_red,fill_green,fill_blue,stroke_red,stroke_green,stroke_blue \b
+|                 |fill and/or stroke the current path
+|\rout plfcolor   |fill_red,fill_green,fill_blue \b
+|                 |set fill_color for filled objects
+|\rout plfont     |(void)\b
+|                 |toggle between primary and alternate font
+|\rout plformat   |left_right,up_down ,*format... \b
+|                 |plot text according to extended C-format string with justification
+|\rout plframe    |distance ,radius \b
+|                 |draw a (rounded) box around current plot
+|\rout plfunc     |(*func)(xf),xmin,ymin,xmax,ymax ,line_style \b
+|                 |plot a 2D function
+g|\rout plget      |name \b
+|                 |return the value of a global variable
+h|\rout plhairs    |x,y ,horizontal,vertical \b
+|                 |(re)display or clear horizontal and/or vertical hairs in an X-application
+|\rout plhiss     |*x,*y ,n,type,baseline ,ybase ,line_style ,ang,dis ,icshad \b
+|                 |plot shaded histogram
+|\rout plhist     |*x,*y ,n,type,baseline ,ybase \b
+|                 |plot histogram or stick plot
+i|\rout plinit     |drvr ,*file ,xsize,ysize ,*main_font,*alternate_font \b
+|                 |initialize the plot-system
+l|\rout plloop     |(void)\b
+|                 |start event loop
+m|\rout plmess     |*format... \b
+|                 |display a formatted message
+|\rout plmvorg    |x,y \b
+|                 |move the origin in user units
+|\rout plmvorgm   |x,y \b
+|                 |move the origin in millimeter units
+o|\rout plot       |x,y ,line_style \b
+|                 |move the pen to a new 2D position in user units
+|\rout plotm      |x,y ,line_style \b
+|                 |move the pen to a new 2D position in millimeter units
+|\rout plot3      |x,y,z ,line_style \b
+|                 |move the pen to a new 3D position in user units
+|\rout plotm3     |x,y,z ,line_style \b
+|                 |move the pen to a new 3D position in millimeter units
+|\rout plotr      |x,y ,line_style \b
+|                 |move the pen to a new relative 2D position in user units
+|\rout plotrm     |x,y ,line_style \b
+|                 |move the pen to a new relative 2D position in millimeter units
+|\rout plotr3     |x,y,z ,line_style \b
+|                 |move the pen to a new relative 3D position in user units
+|\rout plotr3m    |x,y,z ,line_style \b
+|                 |move the pen to a new relative 3D position in millimeter units
+p|\rout plpage     |(void)\b
+|                 |feed a new page / clear the screen
+|\rout plpgon     |*x,*y ,n,filltype ,spacing,angle ,line_style,last \b
+|                 |plot a (filled) polygon
+|\rout plpie      |**label ,n,lablen ,radius,x,y ,*toptext ,topfac ,*bottext ,botfac \b
+|                 |plot an annotated pie
+|\rout plpline    |*x,*y ,n ,*marker ,dash \b
+|                 |plot a 2D polyline
+|\rout plpline3   |*x,*y,*z ,n,isym \b
+|                 |plot a 3D polyline
+|\rout plpolar    |size,angle ,pen \b
+|                 |plot e vector in polar coordinates in user units
+|\rout plpolarm   |size,angle ,pen \b
+|                 |plot e vector in polar coordinates in millimeter units
+|\rout plpolc     |*p \b
+|                 |retrieve the coefficients of the current polynomial
+|\rout plpolf     |*x,*y ,n,kk \b
+|                 |calculate a polynomial
+|\rout plpolv     |x \b
+|                 |evaluate the cureent polynomial in x
+|\rout plpoly     |*x,*y ,n,kk ,xmin,xmax ,line_style \b
+|                 |calculate and plot a polynomial
+r|\rout plrect     |x1,y1,x2,y2 \b
+|                 |plot a (filled) rectangle in user units
+|\rout plrectm    |x1,y1,x2,y2 \b
+|                 |plot a (filled) rectangle in millimeter units
+|\rout plrectr    |dx,dy \b
+|                 |plot a (filled) relative rectangle in user units
+|\rout plrectrm   |dx,dy \b
+|                 |plot a (filled) relative rectangle in millimeter units
+|\rout pldraw     |(void)\b
+|                 |user-defined routine redawing the canvas in X-applications
+|\rout plreserv   |xrg,yrg,yhigh \b
+|                 |move origin for concatenation of sub-plots
+|\rout plrotate   |dx,dy \b
+|                 |rotate user coordinate system
+s|\rout plsave     |(void)\b
+|                 |save current graphics context
+|\rout plscale3   |xmin,ymin,zmin,xmax,ymax,zmax,xlen,ylen,zlen \b
+|                 |define 3D scaling factors
+|\rout plset      |name ,value \b
+|                 |set global values
+|\rout plshade    |*xvert,*yvert ,nvert ,dir,wmesh ,line_style \b
+|                 |hatch polygon
+|\rout plsize     |*s \b
+|                 |return the length of a string plotted in the current font
+|\rout plsmof     |(*func )(ipt ),irange \b
+|                 |smooth a function
+|\rout plsmooth   |*a ,n,k \b
+|                 |perform k-point smoothing on (x,y) array
+|\rout plsort     |*x,*y ,n \b
+|                 |sort (x,y) array
+|\rout plsymbol   |isym \b
+|                 |plot a symbol
+t|\rout pltext0    |*text \b
+|                 |plot a string, returning to position
+|\rout pltext     |*s \b
+|                 |plot a string, leave pen at end
+|\rout pltrace    |(*f)(x,y),xmin,ymin,xmax,ymax,resol,grid ,*ident ,line_style \b
+|                 |track an (implicit) 2D function
+u|\rout plu[m]     |x,y \b
+|                 |move to position without plotting in user units
+|\rout plu[m]     |x,y \b
+|                 |move to position without plotting in user units
+|\rout plunclip   |(void)\b
+|                 |remove clipping
+|\rout plunsave   |(void)\b
+|                 |restore graphics context
+x|\rout plxbar     |v \b
+|                 |plot error bar in x-direction
+y|\rout plybar     |v \b
+|                 |plot error bar in x-direction
+ENDTAB
+
+Predefined names are:
+TAB llll
+| A0		    | A1	        | A2		    | A3
+| A4		    | A5	        | A6		    | A7
+| ANGLE		    | ArrowDown	        | ArrowLeft	    | ArrowRight
+| ArrowUp	    | CROSS	        | DASH		    | DASHUNIT
+| DOWN		    | Delete	        | EVENT_ASCII	    | EVENT_BUTTON
+| EVENT_DOWN	    | EVENT_FUNCTION    | EVENT_UP	    | End
+| Escape	    | F1	        | F10		    | F11
+| F12		    | F2	        | F3		    | F4
+| F5		    | F6	        | F7		    | F8
+| F9		    | GXcopy	        | GXxor		    | HEIGHT
+| Home		    | Insert	        | LEVENTS	    | MouseDrag
+| MouseLeftDown	    | MouseLeftUp       | MouseMiddleDown   | MouseMiddleUp
+| MouseRightDown    | MouseRightUp      | OPAQUETEXT	    | PENDIA
+| PLOTMODE	    | PLOTTER	        | PRECISION	    | PS
+| PageDown	    | PageUp	        | RECTFILL	    | RECTSTROKE
+| RESOLUTION	    | UP	        | X		    | XANGLE
+| XCROSS	    | XGRID	        | XIN		    | XLOG
+| XMARK		    | XPEN	        | XSIZE		    | XSKIP
+| XSQUAR	    | XU2M	        | XU2P		    | YANGLE
+| YCROSS	    | YGRID	        | YIN		    | YLOG
+| YMARK		    | YPEN	        | YSIZE		    | YSKIP
+| YSQUAR	    | YU2M	        | YU2P
+ENDTAB

@@ -1,0 +1,11 @@
+NAME plsave
+SHORT save current graphics context
+TYPE void
+ARG - void - -
+
+DESCRIPTION
+\this Save current position, origin and scaling parameters; use \rout plunsave
+to return them.
+EXAMPLES
+SEEEX
+\rout plreserv

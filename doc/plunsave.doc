@@ -1,0 +1,11 @@
+NAME plunsave
+SHORT restore (unsave) graphics context saved with \rout plsave
+TYPE void
+ARG - void - -
+
+DESCRIPTION
+\this Return previous position, origin and scaling parameters
+
+EXAMPLES
+SEEEX
+\rout plreserv

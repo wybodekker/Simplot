@@ -1,0 +1,132 @@
+NAME plinit
+SHORT initialize the system
+TYPE void
+ARG driver           int     -    plotter driver, currently PS, PSL or X
+ARG file             char*   -    plotfile name, stdout if empty, not used when driver is X
+ARG xsize,ysize      float   mm   paper size
+ARG xorg,yorg        float   mm   position of the origin relative to lower left of the paper
+ARG initial_font     char*   -    initial font name
+ARG alternate_font   char*   -    alternate font name
+
+DESCRIPTION
+\this 
+(re)initializes plot package. It chooses a new plotter driver.
+Currently three drivers are available: 
+DL
+\dt PS portrait oriented PostScript plotter
+\dt PSL landscape oriented PostScript plotter
+\dt X for plotting on the screen (X-windows or VGA).
+ENDDL
+
+\arg plinit resets all internal variables, including the origin and scaling.
+Scaling is reset to millimeter units in both x- and y-direction, and the
+origin is reset to \arg xorg,yorg millimeters relative to the lower left
+corner of the paper.
+
+The parameter \arg file is a name for the plotfile. It is not used when
+plotting in X-windows; otherwise, if it is empty then the PostScript output
+will be sent to standard output and if it is non-empty, then the plotfile will
+be \tt file.eps.
+
+The pair \arg width,height determines the paper/screen sizes in mm; it may
+also be replaced by one of the following macros:
+
+TAB lrcl
+A0              |       841 |x| 1189
+A1              |       594 |x| 841
+A2              |       420 |x| 594
+A3              |       297 |x| 420
+A4              |       210 |x| 297
+A5              |       146 |x| 210
+A6              |       105 |x| 146
+A7              |        74 |x| 105
+ENDTAB
+
+Using PSL for the plotter driver automatically exchanges paper width and
+height.  Thus A4 is the normal papersize, both for PS and for PSL.  For
+PostScript plotting, the papersize given should be the actual papersize of the
+plotter. It may be tempting to use other papersizes instead, for example to
+influence the behaviour of \rout plreserv. However, \rout plclip should be
+used for such purposes.
+
+The two font parameters make two fonts available, the initial font and an
+alternate font. The latter becomes effective if either \rout plfont is
+called or, in \rout plformat, a @--character is found in the format
+string.
+
+Available Postscript fonts have names constructed from the capital letters of
+their standard Postscript names.  Their geometries are found in files with
+those names in the directory \tt /simplot/fonts.  Furthermore, three fonts:
+Artist, Artist-Bold and Triplex are available - these are the fonts Simplot
+came with in the old days (i.e. in the seventies).  Currently available fonts
+are:
+
+TAB llll
+A     |Artist                    |HNBO  |Helvetica-Narrow-BoldOblique
+AB    |Artist-Bold               |HNO   |Helvetica-Narrow-Oblique
+T     |Triplex                   |HO    |Helvetica-Oblique
+AGB   |AvantGarde-Book           |NCSB  |NewCenturySchlbk-Bold
+AGBO  |AvantGarde-BookOblique    |NCSBI |NewCenturySchlbk-BoldItalic
+AGD   |AvantGarde-Demi           |NCSI  |NewCenturySchlbk-Italic
+AGDO  |AvantGarde-DemiOblique    |NCSR  |NewCenturySchlbk-Roman
+BD    |Bookman-Demi              |PB    |Palatino-Bold
+BDI   |Bookman-DemiItalic        |PBI   |Palatino-BoldItalic
+BL    |Bookman-Light             |PI    |Palatino-Italic
+BLI   |Bookman-LightItalic       |PR    |Palatino-Roman
+C     |Courier                   |S     |Symbol
+CB    |Courier-Bold              |TB    |Times-Bold
+CBO   |Courier-BoldOblique       |TBI   |Times-BoldItalic
+CO    |Courier-Oblique           |TI    |Times-Italic
+H     |Helvetica                 |TR    |Times-Roman
+HB    |Helvetica-Bold            |ZCMI  |ZapfChancery-MediumItalic
+HN    |Helvetica-Narrow          |ZD    |ZapfDingbats
+HNB   |Helvetica-Narrow-Bold
+ENDTAB
+
+If an empty string is given, Helvetica ("H") is used for the
+\arg initial_font and Symbol ("S") for the \arg alternate_font
+
+For plotting under X-windows, any available X-font definition string
+may be given. Default values are
+
+\tt "-*-helvetica-medium-r-*-*-10-*-*-*-*-*-*-*"
+
+ for the \arg initial_font and
+
+\tt "-*-symbol-medium-r-*-*-10-*-*-*-*-*-*-*"
+
+for the \arg alternate_font
+EXAMPLES
+SEEEX
+\rout plpoly
+\rout plshade
+\rout plfill
+\rout pldot
+\rout plclip
+\rout plarcr
+\rout plbox
+\rout plformat
+\rout plmvorg
+\rout plframe
+\rout plblock
+\rout plarrow
+\rout plfunc
+\rout plrotate
+\rout pltrace
+\rout plaxes
+\rout plpgon
+\rout plarc
+\rout plfont
+\rout plreserv
+\rout plhiss
+\rout plpline
+\rout plhist
+\rout plsmooth
+\rout plloop
+\rout program
+\rout plaxfit
+\rout plpolar
+\rout plpie
+\rout plpolv
+\rout plevent
+\rout plot

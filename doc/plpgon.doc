@@ -1,0 +1,14 @@
+NAME plpgon
+SHORT plot (filled) polygon
+TYPE void
+ARG x,y              float*  uu   arrays with datapoint coordinates in user units
+ARG n                int     -    number of datapoints
+ARG linetype         int     -    line format used for outline (see \rout plot)
+
+DESCRIPTION
+\this plots a filled and outlined polygon. 
+
+
+EXAMPLES
+FILE plpgon.sim
+GIF plpgon

@@ -1,0 +1,28 @@
+#!/usr/bin/perl -w
+# simman - man looking first for dvi man pages in the path $MANDVIPATH
+use Env;
+use Getopt::Std;		# use package providing option handling
+getopts('tk') or die "\n";
+$opts=""; 
+$opts.=" -k" if $opt_k;		# -k option is handled via standard man
+$opts.=" -t" if $opt_t;		# -t option print postscript on stdout
+$geo=($XW && $XH) ? "-expert -p 600 -s 5 -thorough -geometry ${XW}x${XH}+0+0" : '';
+
+$f=shift;
+$found=0;
+if (!$opt_k) {
+  for (split(/:/,$ENV{MANDVIPATH})) {
+    $olddir=`pwd`;
+    chdir($_);
+    if ( -f "$f.dvi") {
+      $found++;
+      system($opt_t ? "dvips -f <$f.dvi"
+                    : "xdvi $geo $f.dvi"
+            );
+    }
+    chdir($olddir);
+    last if $found;
+  }
+}
+exit(0) if $found;		# not found ? try standard man
+system("/usr/bin/man $opts $f");

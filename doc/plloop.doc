@@ -1,0 +1,51 @@
+NAME plloop
+SHORT  start event loop
+TYPE void
+ARG - void - -
+
+DESCRIPTION
+\this, if the plotter driver is X, starts an event loop, testing whether a
+key or a mouse button was hit. If so, \rout plevent is called, with
+information about the key that was hit and the current position of the mouse
+pointer.
+
+The user is responsible for delivering the \rout plevent routine. See 
+\rout plevent.
+
+If the plotter driver is PostScript (PS or PSL) then plloop is equivalent to
+calling \rout pldraw and \rout plend. The user is responsible for
+supplying the \rout pldraw-routine. This facality has been built in for
+users who want to temporarily convert an X-windows program into a PostScript
+plotting program without having to make it dynamically switchable .
+
+EXAMPLES
+The following program is a relatively simple example of the use of plloop, yet
+it is very illustrative for many features of simplot.  It plots MIRA-fractals
+for which the user can change the parameters interactively. The program sets
+up a loop recognizing several events:
+DL
+\dt F1 shows help information about the key recognized
+\dt q quits the program
+\dt p plots the current fractal to the plotter
+\dt 0-9.- these keys enter a number. The current number becomes visible in
+  the top centre of the window
+\dt n set the number of iterations to the current number and redraws the
+  fractal
+\dt a sets fractal parameter a to the current number and draws the new
+  fractal
+\dt b sets fractal parameter b to the current number and draws the new
+  fractal
+\dt mouse left button may be pressed and dragged to expand a subrectangle
+\dt mouse right button undoes the expansion, returning the fractal to its
+  original dimensions
+\dt mouse middle button displays two crosshairs, annotated with the x,y
+  position of their intersection
+ENDDL
+The following page shows the initial plot (a=0.4, b=0.999).
+
+FILE plloop.c
+GIF plloop
+SEEEX
+\rout plfill
+\rout plfunc
+\rout plevent

@@ -1,0 +1,29 @@
+NAME plshade
+SHORT hatch polygon
+TYPE void
+ARG *xvert,*yvert    float*  uu   vertices of the polygon
+ARG nvert            int     -    number of vertices
+ARG dir              float   degr direction of shading lines
+ARG wmesh            float    mm  distance between shading lines
+ARG linetype         int     dash see \rout plot
+
+DESCRIPTION
+\this shades a polygon determined by \arg nvert vertices whose coordinates
+(in user units) are stored in \arg xvert and \arg yvert.  The polygon
+outline is not drawn: use \rout plpline if you need it.
+
+The direction of the shading lines is \arg dir degrees with respect to the
+current x-axis.  The distance between the lines is \arg wmesh millimeters.
+\arg linetype (see \rout plot) determines the form of the shading lines.
+
+EXAMPLES
+The following script draws a polygon with \rout plpline and hatches it
+with solid as well as dased lines in two directions.
+FILE plshade.sim
+GIF plshade
+
+BUGS
+Concave polygons give unpredictable results when shading lines cross the
+border more than twice.
+SEEEX
+\rout program

@@ -1,0 +1,16 @@
+NAME pltext
+SHORT plot text, leaving the pen at the end
+TYPE void
+ARG string   char* - string to be drawn
+
+DESCRIPTION
+\this is equivalent to \rout plformat(.5,.5,\arg string) except that
+UL
+\item \arg string may not contain format specifications that need extra parameters
+\item the pen is left at the end of the string
+ENDUL
+
+EXAMPLES
+SEEEX
+\rout plreserv
+\rout plot

@@ -1,0 +1,61 @@
+NAME plaxes
+SHORT plots x- and/or y-axes and scales the user units
+TYPE void
+ARG xleft,ybot       float   uu   value at the left/low end of the axes
+ARG xright,ytop      float   uu   value at the right/high end of the axes
+ARG xlen,ylen        float   mm   lengths of the axes
+ARG xtext,ytext      char*   -    strings plotted at the right/upper end of the axes
+ARG text             char*   -    string plotted at the left end of the x-axis
+
+DESCRIPTION
+\this plots x- and y-axes and sets scale factors and user origin
+
+The placement of axes and numbers along the axes is governed by global
+variables set by \arg plset (T=TRUE, F=FALSE):
+
+TAB lccl
+global  |default|value |description
+X/YIN   |F/F	|T	|number at the right/above of the x/y axis
+        |	|F	|at the left/under
+X/YSQUAR|T/F	|T	|number square to the x/y-axis
+        |	|F	|number in the direction of the x/y-axis
+X/YANGLE|0/90	| \arg val |directions of the axes relative to the initial x-axis; any angle is permitted
+CROSS   |F	|T	|axes cross at user unit set by X/YCROSS
+        |	|F	|axes cross at xleft,ybot
+X/YCROSS|xleft/ybot| \arg val	|y/x axis crosses the x/y axis at \arg val user units if CROSS has been set to a non-zero value
+X/YMARK |0/0	| \arg val	|x/y axis scale marks are placed every \arg val user units
+        |	|0	|x/y axis scale marks are placed automatically
+X/YSKIP |0	| \arg val	|x/y axis numbers are placed at every \arg val scale mark
+        |	|0	|x/y axis numbers are placed automatically
+X/YGRID |F	|T	|grid lines at plotted through the numbered scale marks of the y/x axis
+        |	|F	|no grid lines are plotted
+ENDTAB
+
+
+BUGS
+Plaxes plots in GXcopy mode, even if the user has set another mode.
+
+
+EXAMPLES
+several features: plotting of a single axis by setting xl=0 or
+xleft=xright, plotting of scale ticks and number to the left or to the
+right of the axis, and the usage of YMARK:
+
+FILE plaxes.c
+GIF plaxes
+SEEEX
+\rout plpoly
+\rout plarc
+\rout plfont
+\rout plpline
+\rout plhist
+\rout plarcr
+\rout plformat
+\rout plloop
+\rout plmvorg
+\rout program
+\rout plfunc
+\rout plpolar
+\rout plrotate
+\rout pltrace
+\rout plpolv

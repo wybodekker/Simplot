@@ -1,0 +1,28 @@
+NAME plpolc
+SHORT find the coefficients of the polynomial calculated by plpolf/plpoly
+TYPE void
+ARG coeff double* - array receiving polynomial coefficients
+
+DESCRIPTION
+\this returns, in \arg coeff the normal coefficients of a polynomial calculated by
+\rout plpoly or \rout plpolf. Note that the array of coefficients is to be
+declared \it double.
+
+SEE ALSO
+\rout plpoly \rout plpolf 
+
+EXAMPLES
+The following Simplot-program does not call plinit, because there is nothing
+to plot. It calculates the same polynomial as the example in the manual page
+
+FILE plpolc.sim
+prints the following:
+VERB
+exp coeff
+  0 9801503565.8875
+  1 -9844259.1106
+  2 2471.8004
+ENDVERB
+which tells that the equation of the polynomial is:
+PAR
+y = 9801503565.8875 - 9844259.1106 x + 2471.8004 x^2

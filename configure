@@ -1,0 +1,189 @@
+#!/usr/bin/perl -w
+$install_directory='/home/site';
+
+mkdir('lib',0755);
+%handles=(DOT=>'.',DOC=>'doc',SRC=>'src');
+for (keys %handles) {
+  open($_,">$handles{$_}/Makefile") or
+    die "Could not open $handles{$_}/Makefile for output\n";
+}
+open(MAKE,">Makefile") or die "Could not open Makefile\n";
+select MAKE;
+print "INSTALLDIR=$install_directory\nPATH=/bin:/usr/bin\n";
+print <<'EOF';
+
+# files that can be removed:
+REMOVE= \
+  (/(.*).html$$/ && -f "$$1.doc") \
+||/.(bak|aux|auk|dep|log|bak|eps)$$/ \
+|| (-B && ! /\/(b.*|plbutton).gif/) \
+|| /^core$$/ \
+|| /~$$/ \
+|| /Makefile/ 
+
+# use perl to remove:
+remove=perl -e '$$_=shift; unlink if $(REMOVE)'
+
+all:  lib simplter simpltps simplot xyplot manpages
+
+lib: src
+	cd src; make lib
+
+simplot: lib src/simplot.c
+	cd src; make ot
+
+xyplot: lib src/xyplot.c
+	cd src; make xy
+
+simpltps: src/simpltps.c
+	cd src; make ps
+
+simplter: src/simplter.c
+	cd src; make er
+
+manpages:
+	cd doc; \
+	make; \
+	cd ..;
+
+install:
+	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplotfonts,simplot/html/images}; \
+	cp -af lib/libsimplot.a $(INSTALLDIR)/lib; \
+	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
+	cp -af bin/simpl{ot,ter,tps} bin/{simman,xyplot} $(INSTALLDIR)/bin; \
+	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot; \
+	cp -af doc/{images,*.html} $(INSTALLDIR)/simplot/html; \
+	cp -af fonts/* $(INSTALLDIR)/simplotfonts;
+
+clean:
+	find . -type f -exec $(remove) {} \; 
+
+tar:
+	v=`grep = include/version.h|tr -dc "[0-9.]"`; \
+	find . | \
+	perl -ne 'chomp; print "$$_\n" unless $(REMOVE)' | \
+	xargs tar czf simplot-$$v.tar.gz 
+
+EOF
+;
+
+open(MAKE,">doc/Makefile") or die "Could not open doc/Makefile\n";
+chdir('doc');
+print "PATH=.;../bin:$ENV{PATH}\n";
+print MAKE <<'EOF';
+export SIMPLOTFONTS=../fonts
+export TEXINPUTS=.::
+LIBDIR  = -L../lib -L/usr/openwin/lib -L/usr/X11R6/lib
+LIBS    = -lsimplot -lxview -lolgx -lX11 -lm
+DBXFLAGS= -g -Wall
+INCLUDES= -I/usr/openwin/include -I../include
+CFLAGS  = $(DBXFLAGS) $(INCLUDES) -Dlinux
+LDFLAGS	= $(LIBDIR) $(LIBS)
+.SUFFIXES : .c .o .sim .doc .eps .gif .html
+
+.c:	
+	gcc -o $@.o $(CFLAGS) -c $<
+	gcc -o $@ $@.o $(LDFLAGS) 
+	rm $@.o
+
+.sim.eps: ../bin/simplot
+	../bin/simplot $<
+	
+.doc.html:
+	../bin/doc2html $<
+
+EOF
+
+print "manpages: \\\n";
+$_=join " ",grep(s|(.*).doc|$1.html|,glob("*.doc"));
+write;
+
+print "# dependencies of manpages on program texts and eps-files\n";
+for $f (glob "*.doc")
+{ $_=`egrep '(^FILE |^GIF)' "$f"`;
+  s/ +$//gm;
+  s/GIF (.*?)\n/images\/$1.gif /gm;
+  s/FILE (.*?)\n/$1 /gm;
+  print "$f: $_\n" if ($_);
+}
+
+print "\n# dependencies of gif files\n";
+for $f (glob "*.c *.sim") {
+  open(IN,$f);
+  while(<IN>) {
+    next unless /plinit/;
+    next if /\[/;		# skip plformat: handled separately
+    chomp;
+    $suffix='';
+    s/.*plinit[ (]//;		# ...plinit PS file yyy...  -> PS file yyy ...
+                                # ...plinit(PS,"file",yyy...-> PS,"file",yyy,...
+    tr/ //d if /,/;		# remove spaces in .c case
+    s/,/ /g;			# PS,"file",yyy,...         -> PS "file" yyy ...
+    s/.*? (\S+?) .*/$1/;	# PS file yyy...            -> file
+                                # PS "file" yyy ...         -> "file"
+    s/"//g;			# "file"                    -> file
+                                # we now have either file or an empty string
+    # if it's empty, it writes the eps data to stdout and we use the name 
+    # of the source, without its extension, for the eps and gif files, and we
+    # reroute the eps file:
+    $_ or do { ($_=$f)=~s/\..*//; $suffix=" > $_.eps" };
+    # the executable is the source without any .c extension:
+    ($exec=$f)=~s/\.c//;
+    print "images/$_.gif: $exec; $exec$suffix; ../bin/p2g $_.eps\n";
+    last;
+  }
+}
+for (qw(H S ZCMI ZD A AB T)) {
+  print "images/$_.gif: plformat; plformat; ../bin/p2g $_.eps\n";
+}
+chdir("..");
+
+open(MAKE,">src/Makefile") or die "Could not open src/Makefile\n";
+print "PATH=../bin:$ENV{PATH}\n";
+print <<'EOF';
+export SIMPLOTFONTS=..
+LIBDIR  = -L../lib -L/usr/openwin/lib -L/usr/X11R6/lib
+LIBS    = -lsimplot -lxview -lolgx -lX11 -lm
+INCLUDE	= -I/usr/openwin/include -I../include
+CFLAGS  = -g -Wall $(DBXFLAGS) -Dlinux $(INCLUDE)
+CPPFLAGS  = -g -Dlinux -Wall $(DBXFLAGS) $(INCLUDE)
+LDFLAGS = $(LIBDIR) $(LIBS)
+
+include Objects
+
+all:  lib er ps ot xy
+er: ../bin/simplter
+ps: ../bin/simpltps
+ot: ../bin/simplot
+xy: ../bin/xyplot
+lib: ../lib/libsimplot.a
+
+../lib/libsimplot.a: $(OBJ)
+	ar rv ../lib/libsimplot.a $?
+	ranlib ../lib/libsimplot.a
+
+../bin/simplot:  simplot.o  lib; gcc -o $@ simplot.o  $(LDFLAGS)
+../bin/xyplot:   xyplot.o   lib; gcc -o $@ xyplot.o   $(LDFLAGS)
+../bin/simpltps: simpltps.o lib; gcc -o $@ simpltps.o $(LDFLAGS)
+../bin/simplter: simplter.o lib; gcc -o $@ simplter.o $(LDFLAGS)
+
+clean:
+	rm -f *.o *~ core *.bak 
+depend:
+	makedepend -I/usr/lib/gcc-lib/i486-linux/2.5.8/include $(INCLUDE) *.c
+
+# DO NOT DELETE
+EOF
+;
+
+close MAKE;
+chdir('src');
+warn "Running make depend...\n";
+system("make depend");
+
+format MAKE =
+^<<<<<<<<<<<<< ^<<<<<<<<<<<<< ^<<<<<<<<<<<<< ^<<<<<<<<<<<<< \ ~~
+$_,$_,$_,$_
+
+.
+

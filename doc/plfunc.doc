@@ -1,0 +1,17 @@
+NAME plfunc
+SHORT plot a two-dimensional function
+TYPE void
+ARG func(float)         float*   uu  function of x to be plotted
+ARG xmin,ymin,xmax,ymax float   uu   window in which the function is plotted
+ARG linetype            int     -    see \rout plot
+
+DESCRIPTION
+\this plfunc plots the function \arg func(x) as far as it is within the
+window \arg xmin, ymin, xmax, ymax.  Stepsize is adjusted depending on
+earlier changes in the curvature. As a result, functions with sudden changes
+may give problems.
+
+EXAMPLES
+see program sine.c on the next page
+FILE plfunc.c
+GIF plfunc

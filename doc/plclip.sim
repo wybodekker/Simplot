@@ -1,0 +1,6 @@
+#!../bin/simplot
+plinit PS plclip 60 60 15 15 "" "" 
+plset HEIGHT 3
+plrect 0 0 30 30 plclip 0 0 30 30
+plu 15 15 plformat 0 0 "STRING CENTERED IN THE CLIPPING RECTANGLE"
+plu 15 0  plformat 0 0 "STRING CENTERED ON THE BOTTOM LINE OF THE CLIPPING RECTANGLE"

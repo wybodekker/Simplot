@@ -1,0 +1,8 @@
+#!../bin/simplot
+n=20
+plrdx n 0  5 10 15 20 25 20 15 10  5  0  -5 -10 -15 -25 -20 -15 -10  -5  0
+plrdy n 0  5 10 15 20 25 30 35 40 45 50  45  40  35  30  25  20  15  10  0
+plinit PS plshade A4 50 50 "" ""
+plshade n 45 2 DOWN
+plshade n  0 2 DASH
+plpline n "O" DOWN

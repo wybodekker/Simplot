@@ -1,0 +1,20 @@
+#!../bin/simplot
+plinit PS plpgon A4 50 50 "" ""
+
+plrdx 4 0 10 10 0
+plrdy 4 0 0 10 10
+plpgon 4 DOWN 1
+
+plmvorgm 10 10
+plpgon 4 DOWN 0
+plrdx 4 3 3 7 7
+plrdy 4 3 7 7 3
+plpgon 4 DOWN 1
+
+plmvorgm 10 10
+plrdx 4 0 10 10 0
+plrdy 4 0 0 10 10
+plpgon 4 DOWN 0
+plrdx 4 3 7 7 3
+plrdy 4 3 3 7 7
+plpgon 4 DOWN 1

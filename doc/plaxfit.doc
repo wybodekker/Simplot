@@ -1,0 +1,23 @@
+NAME plaxfit
+SHORT plot axes fitted to a set of datapoints
+TYPE void
+ARG *x               float*  uu   pointer to an array of x-values
+ARG *y               float*  uu   pointer to an array of y-values
+ARG n                int     -    size of the x- and y-arrays
+ARG dproc            float   -    empty space between the plotted points and the axes
+ARG xl               float   mm   x-axis length
+ARG yl               float   mm   y-axis length
+ARG *xtext           char*   -    text along the x-axis (lower right)
+ARG *ytext           char*   -    text on top of the y-axis (upper left)
+ARG *text            char*   -    text under the picture (lower left)
+
+DESCRIPTION
+\this plots axes such that the data in \arg x and \arg y, if plotted by \rout plpline, do
+not come closer than \arg dproc percent of \arg x/yl to the x/y-axis.
+All other parameters and variables are as in \rout plaxes.
+
+EXAMPLES
+FILE plaxfit.sim
+GIF plaxfit
+SEEEX
+\rout plsmooth

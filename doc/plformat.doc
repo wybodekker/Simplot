@@ -1,0 +1,75 @@
+NAME plformat 
+SHORT plot text by extended C-formatstring with various justifications
+TYPE void
+ARG leftright        float   text horizontal shift
+ARG updown           float   text vertical shift
+ARG format           char*   -    any standard C-format
+
+DESCRIPTION
+\this  plots formatted data centered at the current position, shifted by
+(\arg leftright,updown ) text unit relative to the center. Text units are the
+length and height of the text. Thus \arg leftright =\arg updown =0,5 places
+the lower left of the text box at the current position.
+
+\arg format can be any valid C-language format string. As expected,
+the sequence \n inserts a newline, i.e. a new line of
+text is started below the initial position.
+
+Some symbols: @ ^ _ # \ and % will be
+output only if they are doubled. For the latter two this is obvious as
+it is imposed by the C-compiler. The first four have a special
+significance:
+
+DL
+\dt @_(at_sign) toggles between initial and alternate font (see \rout plinit)
+\dt ^_(uparrow) toggles between normal/subscript and superscript
+\dt \__(underscore) toggles between normal/superscript and subscript
+\dt #_(hash_mark) toggles between lower and upper ASCII table
+ENDDL
+
+EXAMPLES
+The following script shows how text can be justified relative to the current
+point:
+
+FILE plformat.sim 
+GIF plformat
+
+The following example plots symbol tables showing the Ascii
+characters in a given font. Both the normal (lower Ascii) and the shifted
+(upper Ascii) characters are shown.  Tables are shown here for the fonts
+Helvetica, Symbol, ZapfChancery-MediumItalic and ZapfDingbats.
+
+FILE plformat.c
+GIF H
+<p>
+GIF S
+<p>
+GIF ZCMI
+<p>
+GIF ZD
+<p>
+GIF A
+<p>
+GIF AB
+<p>
+GIF T
+<p>
+SEEEX
+\rout plfill
+\rout plclip
+\rout plbox
+\rout plframe
+\rout plarrow
+\rout plfunc
+\rout plrotate
+\rout pltrace
+\rout plaxes
+\rout plhiss
+\rout plreserv
+\rout plfont
+\rout plloop
+\rout plsmooth
+\rout program
+\rout plpolar
+\rout plpolv
+\rout plot

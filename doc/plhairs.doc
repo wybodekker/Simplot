@@ -1,0 +1,17 @@
+NAME plhairs
+SHORT draw horizontal and/or vertical hairlines
+TYPE void
+ARG x,y       float uu position at which the hairs are drawn
+ARG hor,vert  int   -  if TRUE, draw horizontal/vertical hair
+
+DESCRIPTION
+\this draws horizontal and/or vertical hairlines, depending on the 
+values of \arg hor and \arg vert. \this is normally used in event-catching 
+routines, such as plevent.
+
+SEE ALSO
+\rout plevent
+
+EXAMPLES
+SEEEX
+\rout xyplot

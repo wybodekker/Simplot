@@ -1,0 +1,7 @@
+#!../bin/simplot
+plinit PS plfont A4 50 50 "" ""
+plfont
+plaxes 0 0 100 100 100 30 xtext ytext "Example for plfont"
+plu 50 60 plformat 0 0 "@Example for plfont (string started with @@)"
+plu 50 30 plformat 0 0 "Example for plfont @(string without initial @@)"
+plframe 5 3

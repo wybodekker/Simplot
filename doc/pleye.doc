@@ -1,0 +1,12 @@
+NAME pleye
+SHORT define location and focus of the eye in 3D plot in user units
+TYPE void
+ARG xeye,yeye,zeye   float   uu   position of the eye
+ARG xfoc,yfoc,zfoc   float   uu   position of the eye's focus
+
+DESCRIPTION
+\this set eye-position and focus position in user units.
+
+EXAMPLES
+SEEEX
+\rout plblock

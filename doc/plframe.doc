@@ -1,0 +1,30 @@
+NAME plframe
+SHORT draw a box around current plot
+TYPE void
+ARG dist    float mm distance betweeen the box and the extremes of the plot
+ARG radius  float mm radius of the corners
+
+DESCRIPTION
+\this plots a box with rounded corners (radius=\arg radius) at a distance
+of dist mm of what was plotted since either the start of the plot or since the
+last call of \arg plframe with dist<0.  If \arg dist<0, the limits are
+initialized, but nothing is plotted.
+
+EXAMPLES
+FILE plframe.sim
+GIF plframe
+SEEEX
+\rout plformat
+\rout plarrow
+\rout plfunc
+\rout plrotate
+\rout pltrace
+\rout plaxes
+\rout plreserv
+\rout plhiss
+\rout plhist
+\rout plsmooth
+\rout program
+\rout plaxfit
+\rout plpie
+\rout plot

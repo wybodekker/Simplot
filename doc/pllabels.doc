@@ -1,0 +1,13 @@
+NAME pllabels
+SHORT draw an array of labels
+TYPE void
+ARG x,y         float*   uu   positions of labels to be plotted
+ARG lbels	char**	 -    pointers to the labels
+ARG n           int      -    number of labels
+ARG dx,dy	float    -    offsets for plformat
+ARG angle	float    deg  text angle
+ARG transparant	int      -    true for transparant, false for opaque drawing
+
+DESCRIPTION
+\this draws the labels in \arg labels at the positions in \arg x and \arg y,
+

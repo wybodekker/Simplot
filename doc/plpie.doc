@@ -1,0 +1,28 @@
+NAME plpie
+SHORT plot a simple pie diagram
+TYPE void
+ARG values           float*  any  relative sizes of the segments
+ARG n                int     -    number of segments to be plotted
+ARG labels           char**  -    array of 16-character strings, for labelling the segments
+ARG r                float   uu   pie radius
+ARG x,y              float   uu   position of the center of the pie
+ARG toptext          char*   -    text to be plotted on top of the pie
+ARG topfac           float   -    enlargement factor for the top text symbol size
+ARG bottext          char*   -    text to be plotted under the pie
+ARG botfac           float   -    enlargement factor for the bottom text symbol size
+
+DESCRIPTION
+\this plots a pie showing the relative contributions
+of values in \arg values to their total.  The segments are labeled with
+string of up to 16 characters stored in \arg labels and two texts of variable
+size are placed over and under the pie.
+
+Usage in a simplot script needs a special treatment for the segment labels:
+these are not read like other arrays, but exactly \arg n strings must be
+placed between the arguments \arg n and \arg r.
+
+
+EXAMPLES
+FILE plpie.sim
+GIF plpie
+

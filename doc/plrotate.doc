@@ -1,0 +1,12 @@
+NAME plrotate
+SHORT rotate user coordinate system
+TYPE void
+ARG angle            float   degr rotation angle
+
+DESCRIPTION
+\this rotates the user coordinate system by \arg angle degrees in
+counterclockwise direction.
+
+EXAMPLES
+FILE plrotate.sim
+GIF plrotate

@@ -1,0 +1,10 @@
+#!../bin/simplot
+plinit PS plrotate A4 50 50 "" ""
+plaxes 0 0 10 10 50 50 x y ""
+            plot 5 5 UP plformat 0 0 "0 degrees"
+plrotate 30 plot 5 5 UP plformat 0 0 "30 degrees"
+plrotate 30 plot 5 5 UP plformat 0 0 "60 degrees"
+plrotate 30 plot 5 5 UP plformat 0 0 "90 degrees"
+plrotate 30 plot 5 5 UP plformat 0 0 "120 degrees"
+plframe 5 3
+

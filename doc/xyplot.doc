@@ -1,0 +1,108 @@
+NAME xyplot
+SHORT produce xyplot for binary or ASCII data
+USAGE \this [options] [file]
+
+\this is a program which is practically useful and at the same time a good example
+for the use of the simplot routines. The source can be a convenient starting point 
+for your own applications.
+PAR
+\this reads a file (or standard input by default) containing graphic
+information and plots it.  The file may either be an ascii file with 1 to 3
+columns, or it may be a binary file.
+PAR
+Ascii files may have comment lines starting with # and comments (not
+necessarily starting with a #) may be added after the two numbers on a line.
+PAR
+Without one of the options -w, -o or -n, an ascii input file is assumed, and
+\arg xyplot reads the columns that are plotted in an x-y frame. The number of
+columns in an ASCII file depends on the options -1 and -m:
+DL
+\dt (no_options) two columns, with x and y values
+\dt -1 one column, with y-values; the corresponding x-values are assumed
+  to be 0, 1, 2, ... etcetera.
+\dt -m three columns: x-value, y-value, and a marker which is plotted
+  instead of a dot.
+\dt -1_-m two columns: y-value and a marker.
+ENDDL
+A marker may have up to 7 characters. The last one of these characters may be
+given a special significance: If a file .xycolors exists in the current
+directory, and its first column contains this last character, the marker, less
+its last character, will be plotted in the color defined in columns 2 (red), 3
+(green) and 4 (blue) of this file. If the marker becomes empty after removal
+of its last character, a dot will be plotted in that color. So if .xycolors
+contains:
+VERB
+X 1 0 0
+ENDVERB
+then a marker <i>testX</i> will be plotted as <i>test</i> in red. A marker <i>X</i>
+will generate a red dot.
+
+
+OPTIONS
+Options -w, -o and -n cause the input file to be considered a binary file. In that
+case binary words are read and each word is considered a y-value. The
+corresponding x-value is set to the next available integer, starting
+at 1. Thus the first y-value will have x=0. Numbers quoting datalength or offset
+may contain a trailing k,K,M,or m, which multiplies the number with 1024 or 1024x1024.
+Especially useful for offsets is a trailing w, setting the offset
+count in units of a word, or a trailing D, setting the offset count in
+units of displayed datalength. 
+
+TAB ll
+<b>-s</b>                     | sets stickmode (see keystrokes)
+<b>-g</b>                     | sets grid on
+<b>-w</b> <i>wordlength</i>    | sets the length of the word to be read in bytes; default: 4 bytes
+<b>-o</b> <i>offset</i>        | sets the number of bytes to be skipped at the start of the file
+<b>-n</b> <i>datalength</i>    | sets the length of the data in words. Used to cut off the end of the file
+<b>-x</b> <i>xtext</i>         | sets the string plotted along the x-axis
+<b>-y</b> <i>ytext</i>         | sets the string plotted along the y-axis
+<b>-t</b> <i>text</i>          | sets the string plotted in the lower left corner; default: the filename
+<b>-1</b>                     | (default for binary data): the datafile contains only y-data, x's are set to 0,1,2,3,...
+<b>-m</b>                     | the dataset has an extra column containing a marker of up to 7 characters. These markers are used instead of bullets to mark the datapoints, as described before.
+<b>-X</b> <i>size</i>          | sets the axes lengths (both x an y) in mm; default: 120
+<b>-Y</b> <i>size</i>          | sets the y-axis length (only y) in mm; default: same as x-axis length.
+<b>-D</b> <i>size</i>          | sets the dot size in mm; default: 1
+<b>-d</b> <i>degree</i>        | sets the polynomial degree; default: 0 (no polynomial)
+ENDTAB
+
+KEYSTROKES
+Several keystrokes are available that influence the display interactively.
+Some of these make use of a number (the current number) that has been typed
+before hitting the key:
+
+TAB ll
+<b>F1</b>             | Help. Shows the available keystrokes. Pressing F1 again returns the xy display.  
+<b>c</b>              | Toggle connection lines between points. Initially, points are shown without interconnecting lines.  
+<b>d</b>              | Set polynomial degree to current number. Initially, no polynomial is shown. Typing a number, followed by d, shows the best fit polynomial of degree number through the points. The r-key may be used to show the residuals of the polynomial fit. This may be useful when looking for a good polynomial representation fo r a set of datapoints.  
+<b>D</b>              | Set dot size. Initially points are shown as 1 mm dots. This may be changed with the D key, preceded by a number. A zero number or no number at all removes the dots.  
+<b>e</b>              | Toggle plotting of even points only.  
+<b>f</b>              | Fourier transform the data or (if current number is non-zero) transform them back
+<b>g</b>              | Toggle grid-plotting.  
+<b>s</b>              | Toggle stick mode. In stick mode, datapoints are shown as sticks at position x with height y. This mode is especially useful for the detection of clustering in large amounts of data. The option m may be useful to output the x-values separating the clusters to standard output.  
+<b>m</b>              | Print the pointer's current x and y to stdout.  
+<b>o</b>              | Toggle plotting of odd points only.  
+<b>O</b>              | Output differences datafile. The y-differences of the datapoints are written to a file with the same name as the input file with a .txt extension. This is of course only useful for equidistant data.  
+<b>p</b>              | Plot to a PostScript file.  
+<b>P</b>              | Plot to the PostScript plotter 
+<b>q</b>              | Quit 
+<b>r</b>              | Toggle residual plotting. The differences between the y-values of the datapoints and the y-values for the current polynomial are shown instead of the datapoints themselves. Pressing r again returns to the datapoint display.  
+<b>w</b>              | Write out 4-byte integer binary. The y-values of the datapoints are written to a file with the same name as the input file with a .out extension. This is of course only useful for equidistant data.  
+<b>z</b>              | Zoom out by 10%.  
+<b>[0-9.-]</b>        | Used for entering numbers.  
+<b>Escape</b>         | Clear current number.  
+<b>Left</b>           | Move left by half a screen.  
+<b>Right</b>          | Move right by half a screen.  
+<b>MouseLeftdrag</b>  | Expand. A rectangle dragged with the left mouse button is expanded. Normally one presses the button on the lower left corner and releases it at the upper right corner. Starting and ending in other corners inverts the x- and/or y-axes. Pressing the left button and releasing at in the same position undoes the expansion, i.e. the axes are fitted to the extremes of the data.  
+<b>MouseMiddleDrag</b>| Track position and integrate. Dragging the mouse with the middle button pressed shows the current x,y position in the upper left corner, followed by the sum of the y-values of the datapoints that are between the initial position and the current position.
+ENDTAB
+
+
+EXAMPLES
+VERB
+xyplot -o 1024 file             # wordlength 4, offset 1024 bytes
+xyplot -o 1k   file             # wordlength 4, offset 1024 bytes
+xyplot -o 1K   file             # wordlength 4, offset 1024 words = 4096 bytes
+xyplot -w 2 -n 33 -o 10D        # wordlength 2, display only 33 words, 
+                                # offset 10*33*2=660 bytes
+xyplot -w 2 -n 33 -o 11D        # look at the next chop of 33 words
+ENDVERB

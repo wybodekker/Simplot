@@ -1,0 +1,41 @@
+NAME pltrace
+SHORT traces an (implicit) 2-dimensional function
+TYPE void
+ARG func(float,float)     float* uu   function of x and y to be traced
+ARG xmin,ymin,xmax,ymax   float  uu   in this window
+ARG resol                 float  mm   resolution (=stepsize)
+ARG grid                  float  mm   search grid's linedistance
+ARG ident                 char*  -    marker to be plotted with the curve
+
+DESCRIPTION
+\this traces a function in the rectangle xmin,ymin,xmax,ymax.  For example: 
+PAR
+func(x,y) = x^2 + y^2 - 25
+PAR
+plots a circle with a radius of 5 user units
+and the centre at the origin. But, of course, pltrace is not the most
+efficient method for plotting a circle.
+
+\arg resol is the resolution of the plot in mm, i.e., the curve will be
+plotted in steps of \arg resol mm long.  \arg grid is the line-distance of
+an imaginary grid placed over the plotting area. It is used for searching
+starting points of (sub)curves.  If a (sub)curve happens to lie completely
+within a ``pixel'' of the grid, then it will not be found.
+
+EXAMPLES
+The program pltrace1.c plots the function
+PAR
+f(x,y)=x^2+y^2-cos(18x)-cos(18y)
+PAR
+By adjusting FIRST, LAST and STEP you can
+easily adapt it to plot other cross-sections above and below the plane of the
+paper.  
+
+FILE pltrace1.c
+GIF pltrace1
+
+FILE pltrace2.c
+GIF pltrace2
+
+FILE pltrace3.c
+GIF pltrace3

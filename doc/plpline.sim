@@ -1,0 +1,10 @@
+#!../bin/simplot
+plinit PS plpline A4 50 50 H ZD
+plaxes 0 0 100 150 100 50 "xx##xx" "" "" 
+plset HEIGHT 5
+n=4 plrdxy n 10 10 40 80 60 60 80 10
+plpline n @#6 DOWN plmvorg 0 20
+plpline n @#7 UP   plmvorg 0 20
+plpline n @#8 DASH plmvorg 0 20
+plpline n @P DASH
+plframe 5 3

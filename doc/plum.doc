@@ -1,0 +1,12 @@
+NAME plum
+SHORT move to a position without plotting
+TYPE void
+ARG x,y float mm position to which the pen is moved
+
+DESCRIPTION
+\this moves the pen to (\arg x,y) in millimeter units, without drawing anything. It is
+equivalent to plotm(\arg x,y,UP).
+
+
+SEE ALSO
+\rout plotm, plu

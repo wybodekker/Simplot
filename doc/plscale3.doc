@@ -1,0 +1,13 @@
+NAME plscale3
+SHORT defines scaling factors and origin for 3-D coordinate system
+TYPE void
+ARG xmin,ymin,zmin   float   uu   value at the left/low/bottom end of the axes
+ARG xmax,ymax,zmax   float   uu   value at the right/high/top end of the axes
+ARG xlen,ylen,zlen   float   mm   lengths of the axes
+
+DESCRIPTION
+\this defines scaling factors and user origin for a 3-D coordinate system.
+
+EXAMPLES
+SEEEX
+\rout plblock

@@ -1,0 +1,20 @@
+NAME plrectm
+SHORT plot a (filled) rectangle in millimeter units
+TYPE void
+ARG x1,y1            float   mm   one vertex of the rectangle
+ARG x2,y2            float   mm   diagonally opposite vertex
+
+DESCRIPTION
+\this, if border-drawing is set (see \rout plset), plots a rectangle
+between (x1,y1) and (x2,y2) in millimeter units
+and, if filling is set (see \rout plset), fills it with the
+current fill color.  This is the default case since plinit sets the fill color
+to NoColor.
+
+SEE ALSO
+\rout plfcolor
+\rout plset
+
+EXAMPLES
+SEEEX
+\rout plpolar

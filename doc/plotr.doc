@@ -1,0 +1,17 @@
+NAME plotr
+SHORT move pen in user units, relative to current position
+TYPE void
+ARG x,y            float  uu   relative new pen position
+ARG linetype       int     -   see \rout plot
+
+DESCRIPTION
+\this moves the pen by (\arg x,y) user units, relative to the current position.
+The format of the line produced (if any) is determined by the
+\arg linetype parameter - see \rout plot.
+
+SEE ALSO
+\rout plot, \rout plotm, \rout plotrm, \rout plu, \rout plum
+EXAMPLES
+SEEEX
+\rout plfunc
+\rout plot

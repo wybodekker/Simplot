@@ -1,0 +1,35 @@
+NAME plfill
+SHORT fill and/or stroke current path
+TYPE void
+ARG - void - -
+
+DESCRIPTION
+\this fills the current path using the current fill color and then strokes it using
+the current stroke color.  For filling of complex paths, the non-zero winding
+rule is applied.
+
+The current path is the most recent uninterrupted series of pen movements,
+either with the pen up or with the pen down. Interruptions in that path are
+normally caused by many simplot calls such as color changes, (non-stroked)
+text plotting or program exit. Those interruptions cause the current path to
+be stroked.
+
+
+EXAMPLES
+The following example plots two stroked rectangles, each with its own fill
+color and then plots two circles in opposite directions but as a single path.
+By opposing the directions, the path is effectively a ring. For the
+rectangles, filling is performed using plset(RECTFILL,TRUE).  Plfill cannot be
+used here, since rectangle are plotted using special PostScript commands, not
+by explicit pen movements.
+
+FILE plfill.c
+GIF plfill
+
+SEE ALSO
+\rout plcolor, plfcolor, plrect
+PAR
+Postscript Language Reference  Manual, page 163.
+
+BUGS
+Plfill does not yet work for X programs.

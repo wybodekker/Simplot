@@ -1,0 +1,12 @@
+NAME plunclip
+SHORT remove current clipping rectangle
+TYPE void
+ARG - void - -
+
+DESCRIPTION
+\this removes the current  clipping rectangle and replaces it with the 
+default one, restricting drawing to the paper size set with \rout plinit.
+
+SEE ALSO
+\rout plclip
+

@@ -1,0 +1,22 @@
+NAME plfcolor
+SHORT change the filling color
+TYPE void
+ARG red,green,blue   float - rgb components (0..1)
+
+DESCRIPTION
+\this changes the color for subsequent filling operations. The parameters
+give the red, green and blue fraction, such that black is represented by 0,0,0
+and white by 1,1,1. For many colors, macros have been predefined, thus
+permitting the replacement of the three parameters with one predefined
+constant. Thus white may also be set with plfcolor(White) and black with
+plfcolor(Black). See \rout plcolor for a table of recognised color names.
+PAR
+A special case is the color NoColor: after plfcolor(NoColor) filling is
+inhibited.  This is the default case as plinit calls plfcolor(NoColor).
+
+SEE ALSO
+\rout plcolor, \rout plrect, \rout plrectm
+
+EXAMPLES
+SEEEX
+\rout plfill

@@ -1,0 +1,10 @@
+NAME plpscomt
+SHORT insert a comment in the PostScript outputDfile
+TYPE void
+ARG comment          char*   -    comment to be written in the PostScript output
+
+DESCRIPTION
+\this inserts a comment in the PostScript output. This is useful if one
+wants to do something with the PostScript output other than merely plot it.
+Just returns if plotter driver is X.
+

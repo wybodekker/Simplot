@@ -1,0 +1,11 @@
+#!../bin/simplot
+plinit PS plpie A4 0 0 ZCMI "" 
+n=3 plrdx n 123 234 454 
+plset HEIGHT 3
+plpie n
+      Hardware Software Services
+      50
+      100 100
+      "1997 Forecast" 2
+      "Total 94005\nBudget 80000" 1.5
+plframe 5 5

@@ -1,0 +1,12 @@
+#!../bin/simplot
+plinit PS plot3 A4 100 100 "" ""
+plscale3 0 0 0 50 50 50 100 100 100 
+pleye 100 70 70 50 50 50 
+plotm3 0 0 10 UP plformat 0 0 Z
+plotm3 0 10 0 UP plformat 0 0 Y
+plotm3 10 0 0 UP plformat 0 0 X
+plblock 0 0 0 50 50 50 
+plset PENDIA 1
+plot3 0 0 0 UP plot3 50 50 50 DOWN #3D-diagonal through origin
+plot3 0 50 0 DOWN #2D-diagonal in y=50 plane
+plot3 50 0 0 DOWN #2D-diagonal in z=0 plane

@@ -1,0 +1,28 @@
+NAME plmvorg
+SHORT move origin in user units
+TYPE void
+ARG x,y              float   uu   position to which the origin is moved
+
+DESCRIPTION
+\this moves the origin (the position (0,0)) of the user units coordinate system to
+the position (\arg x,y) in the current user units coordinate system 
+(\rout plmvorg).
+
+EXAMPLES
+The following program draws axes, then moves the origin and plots the same
+axes again; as the axes cross in the origin (\it i.e. in the point (0,0)) in
+millimeters, the new axes are shifted with respect to thne initial axes.
+Finally, a dot is plotted in the new coordinate system, before as well as
+after moving the origin with \rout plmvorgm.  
+
+FILE plmvorg.sim
+GIF plmvorg
+SEEEX
+\rout plformat
+\rout plaxes
+\rout plpgon
+\rout plreserv
+\rout plpline
+\rout plhist
+\rout program
+\rout plot

@@ -1,0 +1,14 @@
+#!../bin/simplot
+n=4 plrdx n 1 2 4 5 plrdy n 3 4 2 1
+
+plinit PS plhist  A4 50 50 "" ""
+plaxes 0 0 6 5 30 30 "" "" "BARS base=1"
+plrect 0 0 6 5
+       plhist n BARS TRUE 1   plmvorg 8 0
+plaxes 0 0 6 5 30 30 "" "" "ENVELOPE base=2.5"
+plrect 0 0 6 5
+       plhist n ENVELOPE TRUE 2.5 plmvorg 8 0
+plaxes 0 0 6 5 30 30 "" "" "STICKS base=0"
+plrect 0 0 6 5
+       plhist n STICKS TRUE 0
+plframe 5 3

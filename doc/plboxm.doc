@@ -1,0 +1,15 @@
+NAME plbox
+SHORT plot a rectangle with rounded corners 
+TYPE void
+ARG x1,y1            float   mm   position of a corner of the box
+ARG x2,y2            float   mm   position of the opposite corner
+ARG r                float   mm   radius of the rounded corner
+
+DESCRIPTION
+\this plots a rectangle with rounded corners, radius r. all units in millimeters.
+
+EXAMPLES
+FILE plbox.sim
+GIF plbox
+SEEEX
+\rout program

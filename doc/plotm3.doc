@@ -1,0 +1,13 @@
+NAME plotm3
+SHORT move pen to new 3-D position in millimeters
+TYPE void
+ARG x,y,z          float  mm   new pen position
+ARG linetype       int     -   see \rout plot
+
+DESCRIPTION
+\this moves the pen to (\arg x,y,z) in millimeters.
+The format of the line produced (if any) is determined by the
+\arg linetype parameter - see \rout plot.
+
+SEE ALSO
+\rout plot3, \rout plotr3, \rout plotrm3

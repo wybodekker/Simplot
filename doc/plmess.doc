@@ -1,0 +1,16 @@
+NAME plmess
+SHORT display a message
+TYPE void
+ARG format           char*   -    format creating the message from the optional parameters
+
+DESCRIPTION
+\this creates a message formatted using the format-string and the optional parameters. If PostScript
+is the plotter driver the message is sent to standard error. In X, the message
+is displayed in the top center of the display window. If the message
+contains a BELL-character (ASCII 7) it is removed and sent to standard
+error.
+
+EXAMPLES
+SEEEX
+\rout plfill
+\rout plloop

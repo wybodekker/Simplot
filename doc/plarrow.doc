@@ -1,0 +1,24 @@
+NAME plarrow
+SHORT plot an arrow
+TYPE void
+ARG dx,dy            float   uu   displacement of the arrow
+ARG dptr             float   mm   length of the pointer
+ARG angs             float   degr small angle of the pointer
+ARG angl             float   degr large angle or the pointer
+ARG both             int     -    if TRUE, both ends will have a pointer
+ARG open             int     -    if TRUE, the pointer is open
+ARG filled           int     -    if TRUE, the pointer is filled
+ARG perp             int     -    if TRUE, text in the shaft is perpendicular to it
+ARG text             char*   -    text in the middle of the shaft
+
+DESCRIPTION
+\this plots an arrow, starting at the current position, extending to dx,dy.
+If dptr=0, the current symbol height will be used.
+Filling of the pointer is performed inside the polygon 12341 (see the example below).
+An open pointer misses lines 1--2 and 4--1.
+
+EXAMPLES
+FILE plarrow.sim
+GIF plarrow
+SEEEX
+\rout plpolv

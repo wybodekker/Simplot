@@ -1,0 +1,34 @@
+NAME plreserv
+SHORT move origin for concatenating sub-plots
+TYPE void
+ARG xorg,yorg        float   mm   relative origin in a sub-plot
+ARG yhigh            float   mm   reserved height for next sub-plot
+
+DESCRIPTION
+\this is used to generate sub-plots and arranging these in the available
+space.  It moves the origin so that the next sub-plot is plotted below
+previous one.  If the sub-plot doesn't fit below previous one, a new column of
+sub-plots will be started. The coordinates of the origin in the reserved space
+will be at \arg xorg,yorg millimeters realtive to the lower left corner of
+that space.  The height of the reserved space will be \arg yhigh millimeters.
+Use plclip or plclipm to arrange for blank margins around the plotting field.
+
+EXAMPLES
+The following example arranges variable width sub-plots in columns. In order
+to prevent the plots to overlap it is important that their contents do not
+reach x-positions more than xorg millimeters to the left of the x-position of
+the origin -- preferably plotting should occur only to the right of the
+origin. Thus centering the strings this example would cause overlap:
+
+FILE plreserv.sim
+GIF plreserv1
+
+The next example fills available space regularly with boxes; note that the
+origin and the clipping window are marked afterwards -- doing it first would
+make the plotting space unavailable for use by plreserv:
+
+FILE plreserv.c
+GIF plreserv2
+SEEEX
+\rout pltrace
+\rout plhiss

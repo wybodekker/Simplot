@@ -1,0 +1,54 @@
+#!/usr/bin/perl
+$0 eq "../bin/makemanual" or die "Don't run this application directly; use make manpages\n";
+chomp($_=`grep P_version ../include/version.h`);
+s/.*=(.*);/$1/;
+$version=$_;
+$out=0;
+open(OUT,">manual.tex");
+select(OUT);
+
+print '\documentclass{simplotman}
+\usepackage{supertabular,multicol,graphicx}
+\version{'.$version.'}{\today}
+\newcommand     {\D}[1]{{\bf #1}}
+\newcommand     {\V}[1]{{\rm #1}}
+\renewcommand   {\I}[1]{{\bf\sl #1}}
+\newcommand     {\C}[1]{{\tt #1}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{50mm}
+{\Huge\bfseries SIMPLOT}\\\\[-1ex]
+\rule{\textwidth}{1.5mm}\\\\[-1ex]
+\hspace*{\fill}\parbox{80mm}{\raggedleft\rule{0mm}{5mm}
+Plot routines for C-programmers\\\\
+Version '.$version.'\\\\
+\today}\vfill
+{\bf Wybo Dekker}\\\\[-1ex]
+\rule{\textwidth}{1.5mm}
+\newpage
+\header{}{}[]
+\rule{1pt}{0pt}
+\newpage
+';
+
+@ARGV=(glob("simplot.tex xyplot.tex p*.tex"));
+while (<>)
+{ if (! $out)
+  { if (/\\header{/) {
+      s/.*header{//;
+      s/}.*//;
+      chop;
+      $header=$_;
+    } elsif (/^\\section/) {
+      $out=1;
+      print "\%==========$header==========\n";
+      print "\\header{$header}{3}[SIMPLOT]\n$_";
+    }
+  } elsif (/^\\end{document/) {
+    $out=0;
+    print "\\newpage\n\n";
+  } else { print }
+}
+print "\\end{document}\n";
+close(OUT);
+

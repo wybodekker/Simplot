@@ -1,0 +1,151 @@
+Simplot - a plot package for C programmers
+          also containing an interpreter `simplot' for non-programmers
+
+Installation
+============
+The package comes in a gzipped archive simplot-x.yy.tar.gz.
+The following packages need to be installed:
+	TeX
+	Perl
+	XView
+ 
+Install as follows:
+
+        tar xzf simplot-x.y.tar.gz
+	cd simplot-x.y
+	  # if you don't want to install in /usr/local, 
+	  # then edit the second line of configure
+	perl configure
+	make
+	make install
+
+You can clean the simplot directory tree with:
+	make clean
+You can re-calculate all dependencies with:
+	perl configure
+
+This package should be downloadable from:
+
+http://www/servalys.nl
+
+The plot routines
+=================
+Simplot is, in essence, a package of C plot routines. The first
+routine to be called is normally plinit. Plinit does the following:
+
+- It chooses the output format: either PostScript or X
+- It sets the output file (only necessary for PostScript)
+- It sets the paper/window size
+- It sets the origin
+- It chooses the two fonts that can be used 
+
+It is possible to change the output format dynamically. So one can
+draw under X, using the mouse and keystrokes to adjust the picture,
+and then change the output format to PostScript to dump the image to
+the printer.
+
+The interpreter
+===============
+For those who don't like programming, there is an interpreter program,
+also called simplot, which reads plot routine names and their
+parameters from an ASCII file (a simplot script) and executes them.
+
+The manual pages
+================
+Simplot is documented in manual pages, written in Latex. This choice
+was made, instead of using the standard nroff format, as it makes it
+possible to include graphics.
+
+A Perl script, simman, is provided. This script first tries to find
+the manpage in the directories specified by the environment variable
+MANDVIPATH. If it finds the manpage, it is displayed (or a PostScript
+file is written to standard output if the -t option is given). If no
+manpage was found, then the standard man is called with the same
+parameters and options.
+
+Environment variables
+=====================
+Currently, two environment variables are relevant for Simplot:
+SIMPLOTFONTS - should be set to the directory where the simplot
+               executables (simplot, simpltps,simerr,simman) and font- and
+               man-subdirectories can be found.
+MANDVIPATH -   colon-concatenated paths where simman finds the DVI manpages. 
+               Normally this path should also contain
+	       ...:$SIMPLOTDIR/man/dvi:...
+
+These variables should probably be defined in /etc/profile. In the
+default installation, and using bash, the definitions would be:
+
+	export SIMPLOTFONTS=/usr/local/simplotfonts
+	export MANDVIPATH=/usr/local/man/dvi
+
+Users who like to prepare their own manpages in latex could also use
+the simplotman class and would add (in .bashrc) their own path to
+MANDVIPATH:
+
+	export MANDVIPATH=$MANDVIPATH:$HOME/man/dvi
+
+They also would need to make simplotman.cls available with:
+	
+	export TEXINPUTS=$TEXINPUTS:/usr/local/tex
+
+The simplot directory tree
+==========================
+This is the tree after make:
+
+simplot			Makefile README libsimplot.a makedos maketar
+|      			simman simplot simplter simpltps xyplot
+| 
+|___fonts		(files containing font metrics and PostScript
+|			 definitions for some fonts)
+|
+|___include		readme simplot.h simpltio.h simpltsy.h
+|
+|___man			(latex sources, programs, simplotscripts,
+|                        dvi- and .eps-files needed
+|    			 for the manpages), Makefile
+|
+|___src			(C sources, objectfiles),
+                        Makefile Objects externals.h
+
+The make install command copies all files that are required for
+Simplot applications to the INSTALLDIRectory, defined in the head of
+the Makefile. The default for this directory is /usr/local, and the
+make install command should therefore normally be executed with root
+privileges. The following files are created or overwritten by make
+install:
+
+/usr
+ |___local
+     |
+     |___bin            simplot simplter simpltps xyplot
+     |
+     |___include	simplot.h simpltsy.h
+     |
+     |___man		(.dvi and .eps files for the manpages)
+     |
+     |___simplotfonts	(font metric files and 3 files with PostScript 
+     |                   data for the Artist and Triplex fonts)
+     |
+     |___tex		simplotman.cls	
+ 
+
+
+MSDOS-files
+===========
+The MS-DOS version (currently producing only PostScript output) can be
+installed with:
+	make msdos
+
+The MS-DOS C: directory will be mounted on /c, so fstab should
+contain an appropriate entry.  After copying the files, dosemu should
+be started and the library and executables are produced with:
+
+	cd \simplot\src
+	make
+
+The environment variable SIMPLOTFONTS should be set by entering:
+	
+	set SIMPLOTFONTS=C:\simplot\fonts
+
+in autoexec.bat and autoexec.emu. Also, c:\simplot should be added to the PATH.

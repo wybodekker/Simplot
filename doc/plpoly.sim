@@ -1,0 +1,11 @@
+#!../bin/simplot
+n=4 xmin=1991 xmax=1992.1 ymin=0 ymax=2500
+plinit PS plpoly A4 50 50 "" ""
+plrdx n 1991 1991.5 1992 1992.1
+plrdy n 800 700 1600 2200
+plaxes xmin ymin xmax ymax 100 70 "" "" ""
+plpline n X DOWN
+plframe 5 3
+plclip xmin ymin xmax ymax
+plpoly n 2 xmin xmax DOWN
+plpolc

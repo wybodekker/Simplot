@@ -1,0 +1,26 @@
+NAME plhiss
+SHORT plot shaded histogram
+TYPE void
+ARG x,y              float*  uu   arrays defining the histogram
+ARG n                int     -    number of elements in the arrays
+ARG type             int     -    histogram type: BARS, ENVELOPE or STICKS
+ARG baseline         int     -    if TRUE, a baseline is drawn
+ARG ybase            float   uu   y-position of the baseline, if any
+ARG style_contour    int     -    line style for the histogram contours
+ARG angle            float   degr angle for hatching
+ARG distance         float   mm   distance between hatching lines
+ARG style_shade      int     -    line style for hatching lines
+
+DESCRIPTION
+\this plots a histogram using values in arrays \arg x (position) and \arg y
+(height+ybase). \arg x must be in ascending order. If \arg baseline is TRUE a
+baseline is drawn at y=\arg ybase. \arg type determines the histogram type
+and can have one of three predefined values: BARS, ENVELOPE and STICKS. See
+the example for further explanation.
+
+The histogram contours are dashed according to the parameter \arg style_contour
+the histogram may also be hatched by setting \arg distance to a non-zero value.
+
+EXAMPLES
+FILE plhiss.c
+GIF plhiss

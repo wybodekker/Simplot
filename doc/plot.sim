@@ -1,0 +1,25 @@
+#!../bin/simplot
+plinit PS plot A4 50 160 "" ""
+plset HEIGHT 3
+plformat .5 .5 "Dashed line examples"
+plmvorg 0 -10 pltext0 "DASHUNIT = 1 mm:" plotr 0 -6 UP
+d=1111 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=2222 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=4444 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=8888 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=1212 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=2121 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=2424 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=4242 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+plset DASHUNIT .2
+plmvorg 60 0
+pltext0 "DASHUNIT = 0.2 mm:" plotr 0 -6 UP
+d=1411 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=1141 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=1331 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=2282 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=2822 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=2662 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=1811 plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+d=0    plotr 40 0 d plformat .5 .5 %6.0f d plotr -40 -6 UP 
+plframe 5 3

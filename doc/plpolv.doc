@@ -1,0 +1,14 @@
+NAME plpolv
+SHORT calculate the value of a point of the polynomial calculated by
+TYPE float
+ARG x float uu x-value for which polynomial value is to be returned
+
+DESCRIPTION
+\this returns the value at \arg x of the polynomial calculated earlier by
+plpoly/plpolf.
+
+EXAMPLES
+The following program plot a polynomial and then instructs you how to
+interpolate on it by hand. The program itself interpolates by using {\bf
+FILE plpolv.c
+GIF plpolv

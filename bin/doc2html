@@ -1,0 +1,153 @@
+#!/usr/bin/perl -w
+use vars qw($d);
+
+($file=shift) =~ s|\.doc$||;
+open(IN,"$file.doc") or die "could not find $file.doc\n";
+open(OUT,">$file.html") or die "could not open $file.html\n";
+print OUT <<EOF;
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body text	=	"#000000"
+      vlink	=	"#a04045"
+      background=       "images/back.gif"
+      alink	=	"#a6302d"
+      link	=	"#4040BD"
+>
+EOF
+
+$intab=$name=$see=0;
+while(<IN>) {
+  chomp;
+  replace();
+  s|\\item|<li>|;
+  s|^UL$|<ul>|;		# unordered list
+  s|^ENDUL$|</ul>|;
+  s|^OL$|<ol>|;		# ordered list
+  s|^ENDOL$|</ol>|;
+  s|^DL$|<dl>|;		# description list
+  s|^ENDDL$|</dl>|;
+
+  /^$/ and do {
+    print OUT "<p>\n";
+  },next;
+  /^NAME/ and do {
+    s|^NAME\s+||;
+    print OUT "<h1>$_ - ";
+    $name=$_;
+  },next;
+  /^SHORT/ and do {
+    s|^SHORT\s+||;
+    print OUT "$_</h1>\n";
+  },next;
+  /^TYPE/ and do { 
+    ($d,$return)=split;
+  },next;
+  /^GIF / and do {
+    s|^GIF (.*)|<p><img src=images/$1.gif><p>|;
+    print OUT;
+  },next;
+  /^FILE / and do {
+    s|^FILE ||;
+    verbatim("$_");
+  },next;
+  /^ARG/ and do {
+    $intab or ptabhead();
+    $intab=1;
+    $line=join('<td>',split(/\s+/,$_,5));
+    $line=~s|^ARG||;
+    $line=~s|<td>-|<td>&nbsp|g;
+    print OUT "<tr>$line\n";
+  },next;
+  /^OPTIONS/ and do {
+    print OUT "<p>OPTIONS<p>\n";
+  },next;  
+  /^DESCRIPTION/ and do {
+    $intab and ptabtail();
+    $intab=0;
+  },next;  
+  /^EXAMPLES/ and do {
+    print OUT "<h1>Examples</h1>\n";
+  },next;
+  /^SEE / and do {
+    print OUT "<h1>See also</h1>\n";
+    $see=1;
+  },next;
+  /^SEEEX$/ and do {
+    $see or print OUT $see ? "<br>" : "<h1>See also</h1>\n";
+    print OUT "(for examples:)\n";
+  },next;
+  /^PAR$/ and do {
+    print OUT "<p>\n";
+  },next;
+  /^TAB/ and do {
+    print OUT "<p><table border>\n";
+    while (<IN>) {
+      last if /^ENDTAB/;
+      replace();
+      s/\s+\|/&nbsp|/g;
+      s/\|\s*$/\|&nbsp/;
+      if (s/\\b$//) {	# blue lines end in \b
+        s/^/<tr bgcolor=lightblue><td>/;
+	s/\|/<td>/g;
+      } else {		# blue cells start with \b:
+	s/^/<tr>\|/;
+        s/\|\\b /<td bgcolor=lightblue>/g;	# |\b -> <td bgcolor=lightblue>
+	s/\|/<td>/g;				# |   -> <td>
+      }
+      print OUT;
+    }
+    print OUT "</table><p>\n";
+  },next;
+  /^VERB/ and do {
+    print OUT "<PRE>\n";
+  },next;
+  /^ENDVERB/ and do {
+    print OUT "</PRE>\n";
+  },next;
+  /^USAGE/ and do {
+    s|^USAGE ||;
+    print OUT "<h1>USAGE</h1>$_\n<h1>DESCRIPTION</h1>\n";
+  },next;
+
+  print OUT "$_\n";
+}
+print OUT "</body>\n</html>";
+
+sub ptabhead {
+  print OUT "<p><table border>\n".
+            "<tr bgcolor=lightblue><th>parameter<th>type<th>units<th>description\n";
+}
+sub ptabtail {
+  print OUT "<tr><td bgcolor=pink>returns:<td>$return<td>&nbsp<td>&nbsp\n".
+            "</table><p>\n".
+	    "<h1>Description</h1>\n";
+}
+sub verbatim {
+  $file=shift;
+  open(FILE,$file) or die "$file not found\n";
+  print OUT "<p><pre>\n";
+  while(<FILE>) {
+    s|^#!\.\.|#!/usr|;
+#   s|>|&gt;|g;
+#   s|<|&lt;|g;
+#   s|&|&amp;|g;
+    print OUT;
+  }
+  print OUT "</pre><p>\n";
+  close FILE;
+}
+sub replace {
+  s|\\this|\\rout $name|g if $name;
+  s|\\arg\s+(\w+)|<b>$1</b>|g;
+  s|\\rout\s+(\w+)|<a href=$1.html>$1</a>|g;
+  s|\\\\|<br>\n|;
+  s|\^(\d+)|<sup>$1</sup>|g;
+  s|\\dt\s+(\S+)|<dt>$1<dd>| and s|([^\\])_|$1 |g;
+  s|\\_|_|g;
+  s|\\it\s+(\S+)|<i>$1</i>|g;
+  s|\\tt\s+(\S+)|<tt>$1</tt>|g;
+}
+

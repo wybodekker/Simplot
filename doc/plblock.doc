@@ -1,0 +1,15 @@
+NAME plblock
+SHORT plots a block (3D rectangle) using user units
+TYPE void
+ARG x1,y1,z1         float   uu   position of a corner of the block
+ARG x2,y2,z2         float   uu   position of the diagonally opposite corner
+
+DESCRIPTION
+\this plots a block (3D rectangle) between (x1,y2,z1) and (x2,y2,z2).
+
+EXAMPLES
+The following program plots two blocks, the first in millimeters, the second,
+using thick lines, in user units: 
+
+FILE plblock.sim
+GIF plblock

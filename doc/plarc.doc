@@ -1,0 +1,26 @@
+NAME plarc
+SHORT plot an arc using user units
+TYPE void
+ARG xcentr,ycentr    float   uu   position of the center of the arc
+ARG radius           float   uu   radius of the arc
+ARG angl             float   degr angle of radius to the start relative to x-axis
+ARG arc              float   degr size of the arc
+ARG linestyle        int     -    see \rout plot
+
+DESCRIPTION
+\this
+plots an arc, center position and radius in user units.
+For positive \arg arc, the arc is plotted anti-clockwise.
+If \arg arc is larger than 360 degrees it is truncated to that value.
+
+EXAMPLES
+FILE plarc.sim
+GIF plarc
+
+SEE ALSO
+\rout plarcr, \rout plarcm, \rout plarcrm
+SEEEX
+\rout program
+\rout plfill
+\rout plarcr
+\rout plformat

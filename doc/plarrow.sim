@@ -1,0 +1,24 @@
+#!../bin/simplot
+plinit PS plarrow A4 30 30 "" ""
+# set some constants
+dx=130 dy=40 dptr=50 angs=20 angl=60
+
+# plot the big arrow
+plset PENDIA .5 plarrow dx dy dptr 20 60 0 0 0 0 text
+
+# plot instructive arrows
+plset PENDIA .1 angs=10 angl=20 dptr=8
+plarrow dx 0 dptr angs angl 0 0 1 0 dx
+plarrow 0 dy dptr angs angl 0 0 1 1 dy
+plot 88 7 UP plarrow 48 18 dptr angs angl 1 0 1 0 dptr
+
+# mark some points in the big arrow
+plot 84 33 UP plformat -.5 -.5 angl
+plot 117 40 UP plformat -.5 -.5 angs
+plot 93 31 UP plformat 0 0 1 
+plot 75 43 UP plformat 0 0 2
+plot dx+2 dy UP plformat 0 0 3
+plot 86 9 UP plformat 0 0 4
+
+# frame around all
+plframe 5 3

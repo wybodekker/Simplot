@@ -1,0 +1,15 @@
+NAME plarcrm
+SHORT plot arc from current position, relative center in millimeter units
+TYPE void
+ARG dx,dy            float   mm   center of the arc, relative to the current position
+ARG arc              float   degr length of the arc
+ARG linetype         int     -    see \rout plot
+
+DESCRIPTION
+\this plots an arc starting at the current position.
+The center position is defined millimeter units relative to the current position.
+For positive \arg arc the arc is plotted anti-clockwise.
+The pen is left at the end of the arc.
+
+SEE ALSO
+\rout plarc, \rout plarcm, \rout plarcr

@@ -1,0 +1,61 @@
+NAME plcolor
+SHORT change color
+TYPE void
+ARG red,green,blue   float - rgb components (0..1)
+
+DESCRIPTION
+\this changes the color for subsequent plotting operations. The parameters
+give the red, green and blue fraction, such that black is represented by 0,0,0
+and white by 1,1,1. For many colors, macros have been predefined, thus
+permitting the replacement of the three parameters with one predefined
+constant. Thus white may also be set with plcolor(White) and black with
+plcolor(Black).
+
+The following table shows the predefined colors; a lightblue background color 
+indicates that 1, 2, 3 or 4 may be appended, where 1 is equivalent to nothing
+appended, and 2, 3 and 4 represent darker colors (100, 93, 80 and 55%
+respectively).
+
+TAB lll
+AliceBlue             |\b AntiqueWhite        |\b Aquamarine            |\b Azure
+Beige                 |\b Bisque              |Black                    |BlanchedAlmond
+\b Blue               |BlueViolet             |\b Brown                 |\b Burlywood
+\b CadetBlue          |\b Chartreuse          |\b Chocolate             |\b Coral
+CornflowerBlue        |\b Cornsilk            |\b Cyan                  |\b DarkGoldenrod
+DarkGreen             |DarkKhaki              |\b DarkOliveGreen        |\b DarkOrange
+\b DarkOrchid         |DarkSalmon             |\b DarkSeaGreen          |DarkSlateBlue
+\b DarkSlateGray      |DarkTurquoise          |DarkViolet               |\b DeepPink
+\b DeepSkyBlue        |DimGray                |\b DodgerBlue            |\b Firebrick
+FloralWhite           |ForestGreen            |Gainsboro                |GhostWhite
+\b Gold               |\b Goldenrod           |\b Gray                  |\b Green
+GreenYellow           |\b Honeydew            |\b HotPink               |\b IndianRed
+\b Ivory              |\b Khaki               |\b Lavender              |\b LavenderBlush
+LawnGreen             |\b LemonChiffon        |\b LightBlue             |LightCoral
+\b LightCyan          |\b LightGoldenrod      |LightGoldenrodYellow     |LightGray
+\b LightPink          |\b LightSalmon         |LightSeaGreen            |\b LightSkyBlue
+LightSlateBlue        |LightSlateGray         |\b LightSteelBlue        |\b LightYellow
+LimeGreen             |Linen                  |\b Magenta               |\b Maroon
+MediumAquamarine      |MediumBlue             |\b MediumOrchid          |\b MediumPurple
+MediumSeaGreen        |MediumSlateBlue        |MediumSpringGreen        |MediumTurquoise
+MediumVioletRed       |MidnightBlue           |MintCream                |\b MistyRose
+Moccasin              |\b NavajoWhite         |Navy                     |NavyBlue
+OldLace               |\b OliveDrab           |\b Orange                |\b OrangeRed
+\b Orchid             |PaleGoldenrod          |\b PaleGreen             |\b PaleTurquoise
+\b PaleVioletRed      |PapayaWhip             |\b PeachPuff             |Peru
+\b Pink               |\b Plum                |PowderBlue               |\b Purple
+\b Red                |\b RosyBrown           |\b RoyalBlue             |SaddleBrown
+\b Salmon             |SandyBrown             |\b SeaGreen              |\b Seashell
+\b Sienna             |\b SkyBlue             |\b SlateBlue             |\b SlateGray
+\b Snow               |\b SpringGreen         |\b SteelBlue             |\b Tan
+\b Thistle            |\b Tomato              |\b Turquoise             |\b VioletRed
+Violet                |\b Wheat               |WhiteSmoke               |White
+\b Yellow             |YellowGreen            ||
+ENDTAB
+EXAMPLES
+SEEEX
+\rout plfill
+\rout plsmooth
+\rout plloop
+\rout program
+\rout plfunc
+\rout pltrace
