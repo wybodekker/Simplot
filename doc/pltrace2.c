@@ -12,10 +12,10 @@
 #define YMIN -50
 #define XMAX +50
 #define YMAX +50
-#define XL   75
-#define YL   75
-#define RESOL .05
-#define GRID 2
+#define XL   150
+#define YL   150
+#define RESOL  0 // finest, i.e. 0.05 mm
+#define GRID   2
 float z;
 
 float efsin(float xx,float yy)
@@ -36,7 +36,7 @@ int main()
   plrect(XMIN,YMIN,XMAX,YMAX);
   for (i=0,z=1;i<=8;i++)
   { ident[0]=i+'1';
-    pltrace(efsin,XMIN,YMIN,XMAX,YMAX,RESOL,GRID,ident,0);
+    pltrace(efsin,XMIN,YMIN,XMAX,YMAX,RESOL,GRID,ident,DOWN);
     z *= 2;
   }
   plframe(5,3);
