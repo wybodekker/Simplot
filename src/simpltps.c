@@ -71,18 +71,9 @@ char *name(char *code) {
 }
 int main(int argc, char *argv[]) {
    char *c,*orient,*font0,*font1,line[100];
-#ifdef msdos
-
-   char *filename[3]={"\\ar",
-                      "\\arbo",
-                      "\\tr"};
-#else
-
    char *filename[3]={"/ar",
                       "/arbo",
                       "/tr"};
-#endif
-
    char pathname[256];
    int i;
    FILE *in,*out;

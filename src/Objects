@@ -7,7 +7,6 @@ P_dp.o \
 P_err.o \
 P_event.o \
 P_font.o \
-P_mous.o \
 P_mp.o \
 P_nu2str.o \
 P_p.o \
