@@ -12,6 +12,8 @@
 000211: something wrong with clipping in landscape mode. try:
 	plinit PSL t 100 50 15 15 "" "" plaxes 0 0 100 100 50 30 "" "" "" 
 	I therefore had to remove using PSL instead of PS when xl>yl in xyplot
-
+010108: The problem is: plinit is programmed such that you can change PS into PSL
+	and leave A4 there. But if you replace A4 with 210,297 you need to swap
+	the two numbers after changging from PS to PSL. This is counterintuitive.
 
 $Id$
