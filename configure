@@ -12,7 +12,8 @@ for (qw/gs pnmcrop ppmtogif pdflatex convert makedepend /) {
    executable($_,1) or exit 1;
 }
 
-system("echo '#include <xview/xview.h>' |cpp -E - >& /dev/null") and die "xview development package is not installed\n";
+# this does not work:
+# system("echo '#include <xview/xview.h>' |cpp -E - >& /dev/null") and die "xview development package is not installed\n";
 
 open(OUT,">include/simpltfn.h") or
    die "could not open include/simpltfn.h for writing: $!\n";
