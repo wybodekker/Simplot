@@ -259,7 +259,7 @@ void pldraw(void) {
          if (print_coef)
             for (i=0;i<=poldeg_now;i++) {
                plformat(.5,.5-i-i,"%2d %+#8e",i,*(polcoef+i));
-               printf("%2d %+#8e\n",i,*(polcoef+i));
+               printf("%2d %+#.28e\n",i,*(polcoef+i));
             }
          print_coef=FALSE;
       }

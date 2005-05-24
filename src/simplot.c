@@ -826,7 +826,7 @@ Execute:
          plpolc(coeff);
          fprintf(stderr,"\nexp coeff\n");
          for (i=0; i<=P_kpol; i++)
-            fprintf(stderr,"%3d %.12g\n",i,coeff[i]);
+            fprintf(stderr,"%3d %.22g\n",i,coeff[i]);
          break;
       case PLpolf:
          rv(&a);
