@@ -44,7 +44,7 @@ while(<IN>) {
   },next;
   /^GIF / and do {
     s|^GIF (.*)|<img src=images/$1.gif alt=$1>|;
-    print OUT;
+    print OUT "<p>$_<p>";
   },next;
   /^FILE / and do {
     s|^FILE ||;
@@ -128,10 +128,8 @@ sub verbatim {
   open(FILE,$file) or die "$file not found\n";
   print OUT "<pre>\n";
   while(<FILE>) {
-    s|^#!\.\.|#!/usr/local|;
-#   s|>|&gt;|g;
-#   s|<|&lt;|g;
-#   s|&|&amp;|g;
+    next if /^#!/;
+    next if /\$Id:/;
     print OUT;
   }
   print OUT "</pre>\n";
