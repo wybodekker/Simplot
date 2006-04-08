@@ -43,7 +43,7 @@ while(<IN>) {
     ($d,$return)=split;
   },next;
   /^GIF / and do {
-    s|^GIF (.*)|<img src=images/$1.gif alt=$1>|;
+    s|^GIF (.*)|<img src="images/$1.gif" alt="$1">|;
     print OUT "<p>$_<p>";
   },next;
   /^FILE / and do {
@@ -112,7 +112,14 @@ while(<IN>) {
 
   print OUT "$_\n";
 }
-print OUT "</body>\n</html>";
+print OUT <<EOF
+  <div id="validator-badges">
+    <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
+  </div>
+  </body>
+</html>
+EOF
+;
 
 sub ptabhead {
   print OUT "<table border=1 summary=\"parameters\">\n".
@@ -130,6 +137,8 @@ sub verbatim {
   while(<FILE>) {
     next if /^#!/;
     next if /\$Id:/;
+    s/</\&lt;/g;
+    s/>/\&gt;/g;
     print OUT;
   }
   print OUT "</pre>\n";
