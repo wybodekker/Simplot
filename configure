@@ -1,6 +1,14 @@
 #!/usr/bin/perl -w
 
-$install_directory		= '/usr/local'	; # change this eventually
+unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
+  print "missing openwin libraries\n";
+  print "install the xview rpms (included in the distribution) first,\n";
+  print "add /usr/openwin/lib to your /etc/ld.so.conf,\n";
+  print "and run ldconfig\n";
+  exit 1;
+}
+
+$install_directory		= '/local'	; # change this eventually
 $dots_per_inch			= 600		; # dots/inch for the printer
 $pixels_per_mm			= 1280/368	; # pixels/mm for the screen
 $printer_default_char_height	= 2		; # default symbol height for printer
