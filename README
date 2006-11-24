@@ -6,7 +6,7 @@ Installation
 The package comes in a gzipped archive simplot-x.yy.tar.gz.
 The following packages and  need to be installed:
 	Perl
-	Openlook XView + development package
+	Openlook XView + development package (rpms included in rpm directory)
 	netpbm
  
 Install as follows:
