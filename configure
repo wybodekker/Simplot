@@ -221,7 +221,7 @@ lib: ../lib/libsimplot.a
 clean:
 	rm -f *.o *~ core *.bak 
 depend:
-	makedepend -I/usr/lib/gcc-lib/i486-linux/2.5.8/include $(INCLUDE) *.c
+	gcc -I ../include -M *.c >>Makefile
 
 # DO NOT DELETE
 EOF
