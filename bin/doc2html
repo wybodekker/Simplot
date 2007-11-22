@@ -10,7 +10,7 @@ print OUT <<EOF;
 <head>
 <title>$file</title>
 <link rel="stylesheet" type="text/css" href="simplot.css">
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 </head>
 <body>
 EOF
@@ -32,12 +32,12 @@ while(<IN>) {
   },next;
   /^NAME/ and do {
     s|^NAME\s+||;
-    print OUT "<h1>$_ - ";
+    print OUT "<h2>$_ - ";
     $name=$_;
   },next;
   /^SHORT/ and do {
     s|^SHORT\s+||;
-    print OUT "$_</h1>\n";
+    print OUT "$_</h2>\n";
   },next;
   /^TYPE/ and do { 
     ($d,$return)=split;
@@ -66,14 +66,14 @@ while(<IN>) {
     $intab=0;
   },next;  
   /^EXAMPLES/ and do {
-    print OUT "<h1>Examples</h1>\n";
+    print OUT "<h2>Examples</h2>\n";
   },next;
   /^SEE / and do {
-    print OUT "<h1>See also</h1>\n";
+    print OUT "<h2>See also</h2>\n";
     $see=1;
   },next;
   /^SEEEX$/ and do {
-    $see or print OUT $see ? "<br>" : "<h1>See also</h1>\n";
+    $see or print OUT $see ? "<br>" : "<h2>See also</h2>\n";
     print OUT "(for examples:)\n";
   },next;
   /^PAR$/ and do {
@@ -107,7 +107,7 @@ while(<IN>) {
   },next;
   /^USAGE/ and do {
     s|^USAGE ||;
-    print OUT "<h1>USAGE</h1>$_\n<h1>DESCRIPTION</h1>\n";
+    print OUT "<h2>USAGE</h2>$_\n<h2>DESCRIPTION</h2>\n";
   },next;
 
   print OUT "$_\n";
@@ -128,7 +128,7 @@ sub ptabhead {
 sub ptabtail {
   print OUT "<tr><td bgcolor=\"#ffa0ab\">returns:</td><td>$return</td><td>&nbsp;</td><td>&nbsp;</tr>\n".
             "</table>\n".
-	    "<h1>Description</h1>\n";
+	    "<h2>Description</h2>\n";
 }
 sub verbatim {
   $file=shift;
