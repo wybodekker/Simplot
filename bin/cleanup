@@ -7,6 +7,7 @@ sub wanted {
   return if /(navbar|index).html/;
   return if /(back|back_nav|but|plbutton|tex|texdark).gif/;
   return if /plbutton.png/;
+  return if /xview*.rpm/;
   return unless (				# remove it if 
     /(.*).html$/ &&				# it is an html file, but
     -f "$1.doc"					# and there is a corresponding .doc file
