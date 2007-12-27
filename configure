@@ -221,7 +221,7 @@ lib: ../lib/libsimplot.a
 clean:
 	rm -f *.o *~ core *.bak 
 depend:
-	gcc -I ../include -M *.c >>Makefile
+	gcc -I ../include -I /usr/openwin/include/ -M *.c >>Makefile
 
 # DO NOT DELETE
 EOF
