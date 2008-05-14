@@ -1,10 +1,5 @@
-th {
-  background-image:url(images/texdark.gif);
-  text-align:center;
-  font-weight:bold
-}
 body {
-  background-image:url(images/tex.gif);
+  background-image:url(images/ser.gif);
   background-color:#A0D9DD;
   color:#000000;
 }
@@ -14,3 +9,9 @@ img {
 a.link    { color:#101055 }
 a.visited { color:#901000 }
 a.active  { color:#901000 }
+th,h2,h3,h4 {
+  background-image:url(images/serdark.gif);
+  background-color:#A0D9DD;
+  color:#000000;
+}
+
