@@ -7,6 +7,17 @@ unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
   print "and run ldconfig\n";
   exit 1;
 }
+$RPMVERSIONSIMPLOT='xview-3.2p1.4-706.1 xview-devel-3.2p1.4-706.1 ';
+$RPMVERSIONHERE=`rpm -qf /usr/openwin |sort |tr '\n' ' '`;
+if ($RPMVERSIONHERE ne $RPMVERSIONSIMPLOT) {
+  print <<EOF
+    Your openwin files come from rpms named:
+       $RPMVERSIONHERE 
+    while those provided by simplot are:
+       $RPMVERSIONSIMPLOT
+    Please check that your version is newer!
+EOF
+}
 
 $install_directory		= '/local'	; # change this eventually
 $dots_per_inch			= 600		; # dots/inch for the printer
@@ -16,7 +27,7 @@ $screen_default_char_height	= 3		; # default symbol height for screen
 
 use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
 
-for (qw/gs pnmcrop ppmtogif pdflatex convert makedepend /) {
+for (qw/gs pnmcrop ppmtogif pdflatex convert/) {
    executable($_,1) or exit 1;
 }
 
@@ -249,10 +260,10 @@ sub executable {
     $ex =~ s/\s+.*//;
     my $root = rootdir;
     for my $dir (path) {
-        opendir( DOT, $dir =~ /^$root/ ? $dir
+        opendir( DT, $dir =~ /^$root/ ? $dir
                                        : catfile($ENV{PWD},$dir)
                ) || next;
-        while ( my $e = readdir(DOT) ) {
+        while ( my $e = readdir(DT) ) {
             next unless $e eq $ex;
             $e = catfile($dir,$e);
             next unless -f $e;
