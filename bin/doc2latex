@@ -50,11 +50,11 @@ print OUT <<'EOF';
 \newpage
 EOF
 
-$intab=$name=$see=0;
+$intab=$name=$see=$verbatim=0;
 while(<>) {
   next if /\$Id/;
   chomp;
-  replace();
+  replace() unless $verbatim;
   #s|\\item|<li>|;
   s|^UL$|\\begin{compactitem}|;		# unordered list
   s|^ENDUL$|\\end{compactitem}|;
@@ -121,7 +121,7 @@ while(<>) {
     print OUT "\n\n";
   },next;
   /^TAB (.*)/ and do {
-    print OUT "\n\n\\begin{longtable}{\@{}$1\@{}}\n";
+    print OUT "\n\n\\begin{longtable}{$1}\n";
     while (<>) {
       last if /^ENDTAB/;
       replace();
@@ -130,6 +130,7 @@ while(<>) {
 	s/\|/\&/g;
       } else {		# blue cells start with \b:
         s/\|\\b (\w+)/|\\lightblue{$1}/g;	# |\b -> <td bgcolor=lightblue>
+        s/^\\b (\w+)/\\lightblue{$1}/g;	# \b -> <td bgcolor=lightblue> (at start of line)
 	s/\|/\&/g;				# |   -> <td>
       }
       s|$|\\NN|;
@@ -139,9 +140,11 @@ while(<>) {
   },next;
   /^VERB/ and do {
     print OUT "\\begin{verbatim}\n";
+    $verbatim=1;
   },next;
   /^ENDVERB/ and do {
     print OUT "\\end{verbatim}\n";
+    $verbatim=0;
   },next;
   /^USAGE/ and do {
     s|^USAGE ||;
@@ -155,7 +158,7 @@ close OUT;
 system("pdflatex -interaction=batchmode manual; pdflatex -interaction=batchmode manual");
 
 sub ptabhead {
-  print OUT "\n\n\\begin{tabular}{\@{}lllll\@{}}\\FL\n".
+  print OUT "\n\n\\begin{tabular}{lllll}\\FL\n".
             "\\rowcolor{lightblue}parameter&type&units&description\\ML\n";
 }
 sub ptabtail {
@@ -178,13 +181,15 @@ sub verbatim {
 sub replace {
   s/\\n /\\$&/;
   s/\\this/\\textbf{$name}/g if $name;
-  s/\\arg\s+(\S+)/\\textbf{$1}/g;
+  s/\\arg\s+([A-Za-z0-9,]+)/\\textbf{$1}/g;
+  s/\\arg( -[A-Za-z0-9])/\\textbf{$1}/;
+  s/\\arg( \[0-9.-\])/\\textbf{$1}/;
   s/\\rout\s+(\w+)/\\hyperlink{$1}{$1}/g;
   s/\^(\d+)/\\textsuperscript{$1}/g;
   s/\\dt\s+(\S+)/\\item\[$1]/ and do { s/([^_])_/$1 /g; s/ _/_{} /g };
   s/\\it\s+(\S+)/\\emph{$1}/g;
   s/\\tt\s+(\S+)/\\texttt{$1}/g;
-  s/([_#$%&])/\\$1/g;
+  s/([_#\$%&])/\\$1/g;
   s/\^/\\^{}/g;
 }
 

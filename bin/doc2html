@@ -10,12 +10,12 @@ print OUT <<EOF;
 <head>
 <title>$file</title>
 <link rel="stylesheet" type="text/css" href="simplot.css">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Content-Type" content="text/html">
 </head>
 <body>
 EOF
 
-$intab=$name=$see=0;
+$cvsversion=$intab=$name=$see=0;
 while(<IN>) {
   chomp;
   replace();
@@ -91,7 +91,7 @@ while(<IN>) {
 	s/\|/<\/td><td>/g;
       } else {		# blue cells start with \b:
 	s/^/<tr>\|/;
-        s/\|\\b /<td>/g;	# |\b -> <td bgcolor=lightblue>
+        s/\|\\b /<td bgcolor="lightblue">/g;	# |\b -> <td bgcolor=lightblue>
 	s/\|/<td>/g;				# |   -> <td>
       }
       s|$|</td></tr>|;
@@ -109,15 +109,16 @@ while(<IN>) {
     s|^USAGE ||;
     print OUT "<h2>USAGE</h2>$_\n<h2>DESCRIPTION</h2>\n";
   },next;
+  /^\$Id: / and do {
+    $cvsversion = "<!-- $_ -->";
+  },next;
 
   print OUT "$_\n";
 }
 print OUT <<EOF
-  <div id="validator-badges">
-    <p><small><a href="http://validator.w3.org/check/referer">[Validate]</a></small></p>
-  </div>
-  </body>
+</body>
 </html>
+$cvsversion
 EOF
 ;
 
