@@ -3,20 +3,10 @@
 unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
   print "missing openwin libraries\n";
   print "install the xview rpms (included in the distribution) first,\n";
+  print "(for Debian, use the .deb packages)\n";
   print "add /usr/openwin/lib to your /etc/ld.so.conf,\n";
   print "and run ldconfig\n";
   exit 1;
-}
-$RPMVERSIONSIMPLOT='xview-3.2p1.4-706.1 xview-devel-3.2p1.4-706.1 ';
-$RPMVERSIONHERE=`rpm -qf /usr/openwin |sort |tr '\n' ' '`;
-if ($RPMVERSIONHERE ne $RPMVERSIONSIMPLOT) {
-  print <<EOF
-    Your openwin files come from rpms named:
-       $RPMVERSIONHERE 
-    while those provided by simplot are:
-       $RPMVERSIONSIMPLOT
-    Please check that your version is newer!
-EOF
 }
 
 $install_directory		= '/local'	; # change this eventually
@@ -56,6 +46,7 @@ select MAKE;
 print <<EOF
 INSTALLDIR=$install_directory
 PATH=/bin:/usr/bin
+SHELL=/bin/bash
 EOF
 ;
 
