@@ -14,7 +14,7 @@
 #define YMAX +50
 #define XL   150
 #define YL   150
-#define RESOL  0 // finest, i.e. 0.05 mm
+#define RESOL .3
 #define GRID   2
 float z;
 
@@ -38,9 +38,10 @@ int main() {
    plaxes(XMIN,YMIN,XMAX,YMAX,XL,YL,"x","y",
           "Z=[sin(15sinX)/(15sinX)+.25] sin(30sinY)/(30sinY)*150");
    plrect(XMIN,YMIN,XMAX,YMAX);
+   plset(OPAQUETEXT,TRUE);
    for (i=0,z=1;i<=8;i++) {
       ident[0]=i+'1';
-      pltrace(efsin,XMIN,YMIN,XMAX,YMAX,RESOL,GRID,ident,DOWN);
+      pltrace(ident,efsin,XMIN,YMIN,XMAX,YMAX,RESOL,GRID,DOWN);
       z *= 2;
    }
    plframe(5,3);
