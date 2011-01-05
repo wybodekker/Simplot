@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <math.h>
 #include <simplot.h>
-#define RESOL .5
-#define GRID 1
+#define RESOL .3
+#define GRID 2
 #define FIRST -2
 #define LAST 2
 #define STEP .5
@@ -31,7 +31,7 @@ int main() {
             plcolor(Blue);
          else
             plcolor(Black);
-      pltrace(func,-1,-1,1,1,RESOL,GRID,"",DOWN);
+      pltrace("",func,-1,-1,1,1,RESOL,GRID,DOWN);
    }
    plframe(5,3);
    exit(0);

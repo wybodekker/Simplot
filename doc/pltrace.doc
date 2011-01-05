@@ -1,11 +1,11 @@
 NAME pltrace
 SHORT traces an (implicit) 2-dimensional function
 TYPE void
+ARG ident                 char*  ---  marker to be plotted with the curve
 ARG func(float,float)     float* uu   function of x and y to be traced
 ARG xmin,ymin,xmax,ymax   float  uu   in this window
-ARG resol                 float  mm   resolution (=stepsize)
-ARG grid                  float  mm   search grid's linedistance
-ARG ident                 char*  ---  marker to be plotted with the curve
+ARG resol                 float  %    resolution relative to visible field, default 0 = 1% 
+ARG grid                  float  %    search grid's line distance relative to visible field, default 0 = 1%
 ARG linetype              int    ---  see \rout plot
 
 DESCRIPTION

@@ -42,7 +42,7 @@ void curve(float (*func)(float,float),float p,float q,char *name,char *form) {
    plframe(30,2);           //box around origin
    plu(0,-35);
    plformat(0,-.5,"%s\n%s\na=%g b=%g",name,form,a,b);
-   pltrace(func,-30,-30,30,30,0,3," ",DOWN);
+   pltrace("",func,-30,-30,30,30,0,0,DOWN);
 }
 
 int main() {
