@@ -915,7 +915,7 @@ void	plsort(float *x, float *y, int n);
 void	plsymbol(int isym);
 void	pltext(char *s); 
 void	pltext0(char *text); 
-void	pltrace(float(*f)(float, float), float xmin, float ymin, float xmax, float ymax, float resol, float grid, char *ident, int dash);
+void	pltrace(char *ident, float(*f)(float, float), float xmin, float ymin, float xmax, float ymax, float resol, float grid, int linetype);
 void	plu(float x, float y);
 void	plum(float x,float y);
 void	plunclip(void);
