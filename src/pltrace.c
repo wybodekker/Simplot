@@ -94,11 +94,11 @@ void pltrace( char *ident,
         // trace contour in +x-direction (iturn0=-1)
         // and in -x-direction (iturn0=1):
         for (iturn0=-1;iturn0<=1;iturn0+=2) {
-          int ready = 0;
+          int ready = FALSE;
           idir = 2;                           // direction for first step
           iturn = iturn0;                     // initial increment for idir
-          xa = MAX(x-xgrid*(iturn+1)/2,xmin); // otherwise, save the new point and return 0:2,xmin);
-          xb = MIN(x-xgrid*(iturn-1)/2,xmax); // initial window
+          xa = MAX(x-xgrid*(iturn+1)/2.0,xmin); // otherwise, save the new point and return 0:2,xmin);
+          xb = MIN(x-xgrid*(iturn-1)/2.0,xmax); // initial window
           xxxold = x;
           yyyold = yyold;
           fffold = ffold;
@@ -120,7 +120,7 @@ void pltrace( char *ident,
             if (n==0) {
               plot(xx,yy,UP);
               if ((iturn0 == -1) && P_sav(xx,yy)) {
-                ready = 1;
+                ready = TRUE;
                 break;
               }
             }
