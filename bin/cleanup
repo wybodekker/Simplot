@@ -4,11 +4,11 @@ use File::Find;
 
 sub wanted {
   return unless -f;
-  return if /(navbar|index).html/;
-  return if /(back|back_nav|but|plbutton|ser|serdark|button).gif/;
-  return if /plbutton.png/;                     # used by manual.tex without the extension
+  return if /index.shtml/;
+  return if /plbutton.gif/;
+  return if /logosimplot.png/;			# 
   return unless (				# remove it if 
-    /(.*).html$/ &&				# it is an html file, but
+    /(.*).shtml$/ &&				# it is an html file, but
     -f "$1.doc"					# and there is a corresponding .doc file
   ) ||						# or also remove it if
   /\.(bak|aux|auk|dep|log|bak|eps|pdf)$/ ||	# it has one of these extensions or
