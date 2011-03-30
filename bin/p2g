@@ -7,10 +7,10 @@ gs -q -dNOPAUSE \
       -dSAFER \
       -sDEVICE=ppmraw \
       -r100 \
-      -sOutputFile="|pnmcrop|ppmtogif -transparent white >images/$base.gif" \
+      -sOutputFile="|pnmcrop|ppmtogif -transparent white >graphics/$base.gif" \
       $1 </dev/null
 
 # make the pdf for the manual:
-../bin/epstopdf $1 && mv $base.pdf images
+../bin/epstopdf $1 && mv $base.pdf graphics
 
 # $Id$
