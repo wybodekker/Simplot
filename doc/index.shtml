@@ -1,0 +1,298 @@
+<!--#include virtual="blok1.inc" -->
+<title>Simplot - a plot package for C programmers</title>
+<!--#include virtual="blok2.inc" -->
+<h1>simplot library</h1><h2>overview of available routines</h2><p/>
+
+Simplot is a plot package, especially designed for C programmers. It also
+contains a <a href=simplot.html>simplot</a> program for use by those having no
+programming experience at all.
+
+A very simple program, let's call it simple.c,  looks like this:
+
+<PRE>
+#include &lt;simplot.h&gt;
+
+int main(void) {
+   plinit(X,"",200,200,15,15,"","");
+   plloop();
+   exit(0);
+}
+</PRE>
+
+This program simply displays an X window of 200 x 200 millimeters, which has the
+origin at 15 mm from the left side and 15 mm from the bottom. It makes use of the
+default <tt>plevent</tt> routine, which recognises only a few interactions: the key stroke
+<tt>q</tt>
+ends your program, and the left mouse button displays cross hairs and their <tt>(x,y)</tt>
+position. The window also shows one button `Quit', which you can click with obvious
+results.
+
+Assuming that you installed Simplot in the default location, <tt>/simplot,</tt> you can
+compile this program with:
+
+<PRE>
+cc -I/usr/openwin/include \
+   -I/simplot/include \
+   -c -o simple.o simple.c
+
+cc -L/simplot/lib \
+   -L/usr/openwin/lib \
+   -L/usr/X11R6/lib \
+   -lsimplot -lxview -lolgx -lX11 -lm \
+   -o simple simple.o \
+</PRE>
+
+You can make your own <tt>plevent</tt> routine to have more functionality. Here is an example:
+
+<PRE>
+#include &lt;simplot.h&gt;
+
+void plevent(float x, float y, int key) {
+   static float xx,yy;
+   static int leftdown=FALSE;
+   switch(key) {
+      case 'q':
+         plend();
+         exit(0);
+         break;
+      case MouseMiddleDown:
+         plmess("%g %g",x,y);
+         plhairs(x,y,TRUE,TRUE);
+         break;
+      case MouseLeftDown:
+         leftdown=TRUE;
+         plmess("%g %g",x,y);
+         plu(xx=x,yy=y);
+         break;
+      case MouseDrag:
+         plmess("%g %g",x,y);
+         if (leftdown) {
+    	   plu(xx,yy);
+	   pld(xx=x,yy=y);
+         } else {
+           plhairs(x,y,TRUE,TRUE);
+         }
+         break;
+      case MouseLeftUp:
+      case MouseMiddleUp:
+         leftdown=FALSE;
+         plhairs(x,y,FALSE,FALSE);
+         plmess("");
+         break;
+   }
+}
+
+int main(void) {
+   plinit(X,"",200,200,15,15,"","");
+   plloop();
+   exit(0);
+}
+</PRE>
+
+This program shows the same cross hairs as the previous example, but in this case on
+pressing the middle mouse button. The left button now lets you draw free-hand curves.
+
+Here is an overview of all Simplot's routines; click on the routine names for full
+detail:
+<p/>
+<table class="simplot" summary="routines">
+<tr><td>a</td><td><a href=plarc.shtml>plarc</a>&nbsp;</td><td>xcenter,ycenter,radius,start_angle,arc ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>plot an arc using user units</td></tr>
+<tr><td></td><td><a href=plarcm.shtml>plarcm</a>&nbsp;</td><td>xcenter,ycenter,radius,start_angle,arc ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>plot an arc using user units</td></tr>
+<tr><td></td><td><a href=plarcr.shtml>plarcr</a>&nbsp;</td><td>dxcenter,dycenter,arc ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>plot an arc relative to the current position, in user uits</td></tr>
+<tr><td></td><td><a href=plarcrm.shtml>plarcrm</a>&nbsp;</td><td>dxcenter,dycenter,arc ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>plot an arc relative to the current position, in millimeter uits</td></tr>
+<tr><td></td><td><a href=plarrow.shtml>plarrow</a>&nbsp;</td><td>dx,dy,len_pointer,ang_small,ang_large ,both_ends ,open,filled,perpendicular ,*text </td></tr>
+<tr><td><td>&nbsp;<td>plot an annotated arrow</td></tr>
+<tr><td></td><td><a href=plaxes.shtml>plaxes</a>&nbsp;</td><td>xleft,ybot,xright,ytop,xlen,ylen ,*xtext,*ytext,*text </td></tr>
+<tr><td><td>&nbsp;<td>plot x-- and y--axes, more or less automatically</td></tr>
+<tr><td></td><td><a href=plaxfit.shtml>plaxfit</a>&nbsp;</td><td>*x,*y ,n ,dpercent,xlen,ylen ,*xtext,*ytext,*text </td></tr>
+<tr><td><td>&nbsp;<td>plot axes, fitted to an (x,y) array</td></tr>
+<tr><td>b</td><td><a href=plblock.shtml>plblock</a>&nbsp;</td><td>x1,y1,z1,x2,y2,z2 </td></tr>
+<tr><td><td>&nbsp;<td>plot a 3D-block in user units</td></tr>
+<tr><td></td><td><a href=plblockm.shtml>plblockm</a>&nbsp;</td><td>x1,y1,z1,x2,y2,z2 </td></tr>
+<tr><td><td>&nbsp;<td>plot a 3D-block in millimeter units</td></tr>
+<tr><td></td><td><a href=plbox.shtml>plbox</a>&nbsp;</td><td>x1,y1,x2,y2,radius </td></tr>
+<tr><td><td>&nbsp;<td>plot a box with rounded corners in user units</td></tr>
+<tr><td></td><td><a href=plboxm.shtml>plboxm</a>&nbsp;</td><td>x1,y1,x2,y2,radius </td></tr>
+<tr><td><td>&nbsp;<td>plot a box with rounded corners in millimeter units</td></tr>
+<tr><td></td><td><a href=plbutton.shtml>plbutton</a>&nbsp;</td><td>*label ,(*func )()</td></tr>
+<tr><td><td>&nbsp;<td>create a button in an X-display</td></tr>
+<tr><td>c</td><td><a href=plclip.shtml>plclip</a>&nbsp;</td><td>x1,y1,x2,y2 </td></tr>
+<tr><td><td>&nbsp;<td>set clipping rectangle in user units</td></tr>
+<tr><td></td><td><a href=plclipm.shtml>plclipm</a>&nbsp;</td><td>x1,y1,x2,y2 </td></tr>
+<tr><td><td>&nbsp;<td>set clipping rectangle in millimeter units</td></tr>
+<tr><td></td><td><a href=plcont.shtml>plcont</a>&nbsp;</td><td>*xy,*x,*y ,nx,ny,nxa ,height ,*ident ,line_style ,*flag </td></tr>
+<tr><td><td>&nbsp;<td>plot contours in an (x,y) array</td></tr>
+<tr><td></td><td><a href=plcolor.shtml>plcolor</a>&nbsp;</td><td>red,green,blue </td></tr>
+<tr><td><td>&nbsp;<td>set the current color</td></tr>
+<tr><td>d</td><td><a href=pld.shtml>pld</a>&nbsp;</td><td>x,y </td></tr>
+<tr><td><td>&nbsp;<td>draw a straight line to a position in user units</td></tr>
+<tr><td></td><td><a href=pldm.shtml>pldm</a>&nbsp;</td><td>x,y </td></tr>
+<tr><td><td>&nbsp;<td>draw a straight line to a position in millimeter units</td></tr>
+<tr><td></td><td><a href=pldot.shtml>pldot</a>&nbsp;</td><td>x,y </td></tr>
+<tr><td><td>&nbsp;<td>plot a dot with diameter equal to current linewidth in user units</td></tr>
+<tr><td></td><td><a href=pldotm.shtml>pldotm</a>&nbsp;</td><td>x,y </td></tr>
+<tr><td><td>&nbsp;<td>plot a dot with diameter equal to current linewidth in millimeter units</td></tr>
+<tr><td></td><td><a href=pldraw.shtml>pldraw</a>&nbsp;</td><td>(void)</td></tr>
+<tr><td><td>&nbsp;<td>the user's drawing routine; (re)draws everything</td></tr>
+<tr><td>e</td><td><a href=plend.shtml>plend</a>&nbsp;</td><td>(void) </td></tr>
+<tr><td><td>&nbsp;<td>end plotting session</td></tr>
+<tr><td></td><td><a href=plevent.shtml>plevent</a>&nbsp;</td><td>xpointer,yointer ,event_code </td></tr>
+<tr><td><td>&nbsp;<td>handle X-events</td></tr>
+<tr><td></td><td><a href=plexit.shtml>plexit</a>&nbsp;</td><td>*message </td></tr>
+<tr><td><td>&nbsp;<td>print a message to standard error and exit</td></tr>
+<tr><td></td><td><a href=pleye.shtml>pleye</a>&nbsp;</td><td>xeye,yeye,zeye,xfocus,yfocus,zfocus </td></tr>
+<tr><td><td>&nbsp;<td>define location and focus of the eye in a 3D plot in user units</td></tr>
+<tr><td></td><td><a href=pleyem.shtml>pleyem</a>&nbsp;</td><td>xeye,yeye,zeye,xfocus,yfocus,zfocus </td></tr>
+<tr><td><td>&nbsp;<td>define location and focus of the eye in a 3D plot in millimeter units</td></tr>
+<tr><td>f</td><td><a href=plfill.shtml>plfill</a>&nbsp;</td><td>fill_red,fill_green,fill_blue,stroke_red,stroke_green,stroke_blue </td></tr>
+<tr><td><td>&nbsp;<td>fill and/or stroke the current path</td></tr>
+<tr><td></td><td><a href=plfcolor.shtml>plfcolor</a>&nbsp;</td><td>fill_red,fill_green,fill_blue </td></tr>
+<tr><td><td>&nbsp;<td>set fill_color for filled objects</td></tr>
+<tr><td></td><td><a href=plfont.shtml>plfont</a>&nbsp;</td><td>(void)</td></tr>
+<tr><td><td>&nbsp;<td>toggle between primary and alternate font</td></tr>
+<tr><td></td><td><a href=plformat.shtml>plformat</a>&nbsp;</td><td>left_right,up_down ,*format... </td></tr>
+<tr><td><td>&nbsp;<td>plot text according to extended C-format string with justification</td></tr>
+<tr><td></td><td><a href=plframe.shtml>plframe</a>&nbsp;</td><td>distance ,radius </td></tr>
+<tr><td><td>&nbsp;<td>draw a (rounded) box around current plot</td></tr>
+<tr><td></td><td><a href=plfunc.shtml>plfunc</a>&nbsp;</td><td>(*func)(xf),xmin,ymin,xmax,ymax ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>plot a 2D function</td></tr>
+<tr><td>g</td><td><a href=plget.shtml>plget</a>&nbsp;</td><td>name </td></tr>
+<tr><td><td>&nbsp;<td>return the value of a global variable</td></tr>
+<tr><td>h</td><td><a href=plhairs.shtml>plhairs</a>&nbsp;</td><td>x,y ,horizontal,vertical </td></tr>
+<tr><td><td>&nbsp;<td>(re)display or clear horizontal and/or vertical hairs in an X-application</td></tr>
+<tr><td></td><td><a href=plhiss.shtml>plhiss</a>&nbsp;</td><td>*x,*y ,n,type,baseline ,ybase ,line_style ,ang,dis ,icshad </td></tr>
+<tr><td><td>&nbsp;<td>plot shaded histogram</td></tr>
+<tr><td></td><td><a href=plhist.shtml>plhist</a>&nbsp;</td><td>*x,*y ,n,type,baseline ,ybase </td></tr>
+<tr><td><td>&nbsp;<td>plot histogram or stick plot</td></tr>
+<tr><td>i</td><td><a href=plinit.shtml>plinit</a>&nbsp;</td><td>drvr ,*file ,xsize,ysize ,*main_font,*alternate_font </td></tr>
+<tr><td><td>&nbsp;<td>initialize the plot-system</td></tr>
+<tr><td>l</td><td><a href=plloop.shtml>plloop</a>&nbsp;</td><td>(void)</td></tr>
+<tr><td><td>&nbsp;<td>start event loop</td></tr>
+<tr><td>m</td><td><a href=plmess.shtml>plmess</a>&nbsp;</td><td>*format... </td></tr>
+<tr><td><td>&nbsp;<td>display a formatted message</td></tr>
+<tr><td></td><td><a href=plmvorg.shtml>plmvorg</a>&nbsp;</td><td>x,y </td></tr>
+<tr><td><td>&nbsp;<td>move the origin in user units</td></tr>
+<tr><td></td><td><a href=plmvorgm.shtml>plmvorgm</a>&nbsp;</td><td>x,y </td></tr>
+<tr><td><td>&nbsp;<td>move the origin in millimeter units</td></tr>
+<tr><td>o</td><td><a href=plot.shtml>plot</a>&nbsp;</td><td>x,y ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>move the pen to a new 2D position in user units</td></tr>
+<tr><td></td><td><a href=plotm.shtml>plotm</a>&nbsp;</td><td>x,y ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>move the pen to a new 2D position in millimeter units</td></tr>
+<tr><td></td><td><a href=plot3.shtml>plot3</a>&nbsp;</td><td>x,y,z ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>move the pen to a new 3D position in user units</td></tr>
+<tr><td></td><td><a href=plotm3.shtml>plotm3</a>&nbsp;</td><td>x,y,z ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>move the pen to a new 3D position in millimeter units</td></tr>
+<tr><td></td><td><a href=plotr.shtml>plotr</a>&nbsp;</td><td>x,y ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>move the pen to a new relative 2D position in user units</td></tr>
+<tr><td></td><td><a href=plotrm.shtml>plotrm</a>&nbsp;</td><td>x,y ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>move the pen to a new relative 2D position in millimeter units</td></tr>
+<tr><td></td><td><a href=plotr3.shtml>plotr3</a>&nbsp;</td><td>x,y,z ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>move the pen to a new relative 3D position in user units</td></tr>
+<tr><td></td><td><a href=plotrm3.shtml>plotrm3</a>&nbsp;</td><td>x,y,z ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>move the pen to a new relative 3D position in millimeter units</td></tr>
+<tr><td>p</td><td><a href=plpage.shtml>plpage</a>&nbsp;</td><td>(void)</td></tr>
+<tr><td><td>&nbsp;<td>feed a new page / clear the screen</td></tr>
+<tr><td></td><td><a href=plpgon.shtml>plpgon</a>&nbsp;</td><td>*x,*y ,n,filltype ,spacing,angle ,line_style,last </td></tr>
+<tr><td><td>&nbsp;<td>plot a (filled) polygon</td></tr>
+<tr><td></td><td><a href=plpie.shtml>plpie</a>&nbsp;</td><td>**label ,n,lablen ,radius,x,y ,*toptext ,topfac ,*bottext ,botfac </td></tr>
+<tr><td><td>&nbsp;<td>plot an annotated pie</td></tr>
+<tr><td></td><td><a href=plpline.shtml>plpline</a>&nbsp;</td><td>*x,*y ,n ,*marker ,dash </td></tr>
+<tr><td><td>&nbsp;<td>plot a 2D polyline</td></tr>
+<tr><td></td><td><a href=plpline3.shtml>plpline3</a>&nbsp;</td><td>*x,*y,*z ,n,isym </td></tr>
+<tr><td><td>&nbsp;<td>plot a 3D polyline</td></tr>
+<tr><td></td><td><a href=plpolar.shtml>plpolar</a>&nbsp;</td><td>size,angle ,pen </td></tr>
+<tr><td><td>&nbsp;<td>plot e vector in polar coordinates in user units</td></tr>
+<tr><td></td><td><a href=plpolarm.shtml>plpolarm</a>&nbsp;</td><td>size,angle ,pen </td></tr>
+<tr><td><td>&nbsp;<td>plot e vector in polar coordinates in millimeter units</td></tr>
+<tr><td></td><td><a href=plpolc.shtml>plpolc</a>&nbsp;</td><td>*p </td></tr>
+<tr><td><td>&nbsp;<td>retrieve the coefficients of the current polynomial</td></tr>
+<tr><td></td><td><a href=plpolf.shtml>plpolf</a>&nbsp;</td><td>*x,*y ,n,kk </td></tr>
+<tr><td><td>&nbsp;<td>calculate a polynomial</td></tr>
+<tr><td></td><td><a href=plpolv.shtml>plpolv</a>&nbsp;</td><td>x </td></tr>
+<tr><td><td>&nbsp;<td>evaluate the cureent polynomial in x</td></tr>
+<tr><td></td><td><a href=plpoly.shtml>plpoly</a>&nbsp;</td><td>*x,*y ,n,kk ,xmin,xmax ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>calculate and plot a polynomial</td></tr>
+<tr><td>r</td><td><a href=plrect.shtml>plrect</a>&nbsp;</td><td>x1,y1,x2,y2 </td></tr>
+<tr><td><td>&nbsp;<td>plot a (filled) rectangle in user units</td></tr>
+<tr><td></td><td><a href=plrectm.shtml>plrectm</a>&nbsp;</td><td>x1,y1,x2,y2 </td></tr>
+<tr><td><td>&nbsp;<td>plot a (filled) rectangle in millimeter units</td></tr>
+<tr><td></td><td><a href=plrectr.shtml>plrectr</a>&nbsp;</td><td>dx,dy </td></tr>
+<tr><td><td>&nbsp;<td>plot a (filled) relative rectangle in user units</td></tr>
+<tr><td></td><td><a href=plrectrm.shtml>plrectrm</a>&nbsp;</td><td>dx,dy </td></tr>
+<tr><td><td>&nbsp;<td>plot a (filled) relative rectangle in millimeter units</td></tr>
+<tr><td></td><td><a href=pldraw.shtml>pldraw</a>&nbsp;</td><td>(void)</td></tr>
+<tr><td><td>&nbsp;<td>user-defined routine redawing the canvas in X-applications</td></tr>
+<tr><td></td><td><a href=plreserv.shtml>plreserv</a>&nbsp;</td><td>xrg,yrg,yhigh </td></tr>
+<tr><td><td>&nbsp;<td>move origin for concatenation of sub-plots</td></tr>
+<tr><td></td><td><a href=plrotate.shtml>plrotate</a>&nbsp;</td><td>dx,dy </td></tr>
+<tr><td><td>&nbsp;<td>rotate user coordinate system</td></tr>
+<tr><td>s</td><td><a href=plsave.shtml>plsave</a>&nbsp;</td><td>(void)</td></tr>
+<tr><td><td>&nbsp;<td>save current graphics context</td></tr>
+<tr><td></td><td><a href=plscale3.shtml>plscale3</a>&nbsp;</td><td>xmin,ymin,zmin,xmax,ymax,zmax,xlen,ylen,zlen </td></tr>
+<tr><td><td>&nbsp;<td>define 3D scaling factors</td></tr>
+<tr><td></td><td><a href=plset.shtml>plset</a>&nbsp;</td><td>name ,value </td></tr>
+<tr><td><td>&nbsp;<td>set global values</td></tr>
+<tr><td></td><td><a href=plshade.shtml>plshade</a>&nbsp;</td><td>*xvert,*yvert ,nvert ,dir,wmesh ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>hatch polygon</td></tr>
+<tr><td></td><td><a href=plsize.shtml>plsize</a>&nbsp;</td><td>*s </td></tr>
+<tr><td><td>&nbsp;<td>return the length of a string plotted in the current font</td></tr>
+<tr><td></td><td><a href=plsmooth.shtml>plsmooth</a>&nbsp;</td><td>*a ,n,k </td></tr>
+<tr><td><td>&nbsp;<td>perform k-point smoothing on (x,y) array</td></tr>
+<tr><td></td><td><a href=plsort.shtml>plsort</a>&nbsp;</td><td>*x,*y ,n </td></tr>
+<tr><td><td>&nbsp;<td>sort (x,y) array</td></tr>
+<tr><td></td><td><a href=plsymbol.shtml>plsymbol</a>&nbsp;</td><td>isym </td></tr>
+<tr><td><td>&nbsp;<td>plot a symbol</td></tr>
+<tr><td>t</td><td><a href=pltext0.shtml>pltext0</a>&nbsp;</td><td>*text </td></tr>
+<tr><td><td>&nbsp;<td>plot a string, returning to position</td></tr>
+<tr><td></td><td><a href=pltext.shtml>pltext</a>&nbsp;</td><td>*s </td></tr>
+<tr><td><td>&nbsp;<td>plot a string, leave pen at end</td></tr>
+<tr><td></td><td><a href=pltrace.shtml>pltrace</a>&nbsp;</td><td>(*f)(x,y),xmin,ymin,xmax,ymax,resol,grid ,*ident ,line_style </td></tr>
+<tr><td><td>&nbsp;<td>track an (implicit) 2D function</td></tr>
+<tr><td>u</td><td><a href=plu.shtml>plu</a>[m]&nbsp;</td><td>x,y </td></tr>
+<tr><td><td>&nbsp;<td>move to position without plotting in user units</td></tr>
+<tr><td></td><td><a href=plu.shtml>plu</a>[m]&nbsp;</td><td>x,y </td></tr>
+<tr><td><td>&nbsp;<td>move to position without plotting in user units</td></tr>
+<tr><td></td><td><a href=plunclip.shtml>plunclip</a>&nbsp;</td><td>(void)</td></tr>
+<tr><td><td>&nbsp;<td>remove clipping</td></tr>
+<tr><td></td><td><a href=plunsave.shtml>plunsave</a>&nbsp;</td><td>(void)</td></tr>
+<tr><td><td>&nbsp;<td>restore graphics context</td></tr>
+<tr><td>x</td><td><a href=plxbar.shtml>plxbar</a>&nbsp;</td><td>v </td></tr>
+<tr><td><td>&nbsp;<td>plot error bar in x-direction</td></tr>
+<tr><td>y</td><td><a href=plybar.shtml>plybar</a>&nbsp;</td><td>v </td></tr>
+<tr><td><td>&nbsp;<td>plot error bar in x-direction</td></tr>
+</table>
+<p/>
+Predefined names are:
+<table class="simplot" summary="constants">
+<tr><td>  A0&nbsp;<td> A1&nbsp;<td> A2&nbsp;<td> A3</td></tr>
+<tr><td>  A4&nbsp;<td> A5&nbsp;<td> A6&nbsp;<td> A7</td></tr>
+<tr><td>  ANGLE&nbsp;<td> ArrowDown&nbsp;<td> ArrowLeft&nbsp;<td> ArrowRight</td></tr>
+<tr><td>  ArrowUp&nbsp;<td> CROSS&nbsp;<td> DASH&nbsp;<td> DASHUNIT</td></tr>
+<tr><td>  DOWN&nbsp;<td> Delete&nbsp;<td> EVENT_ASCII&nbsp;<td> EVENT_BUTTON</td></tr>
+<tr><td>  EVENT_DOWN&nbsp;<td> EVENT_FUNCTION&nbsp;<td> EVENT_UP&nbsp;<td> End</td></tr>
+<tr><td>  Escape&nbsp;<td> F1&nbsp;<td> F10&nbsp;<td> F11</td></tr>
+<tr><td>  F12&nbsp;<td> F2&nbsp;<td> F3&nbsp;<td> F4</td></tr>
+<tr><td>  F5&nbsp;<td> F6&nbsp;<td> F7&nbsp;<td> F8</td></tr>
+<tr><td>  F9&nbsp;<td> GXcopy&nbsp;<td> GXxor&nbsp;<td> HEIGHT</td></tr>
+<tr><td>  Home&nbsp;<td> Insert&nbsp;<td> LEVENTS&nbsp;<td> MouseDrag</td></tr>
+<tr><td>  MouseLeftDown&nbsp;<td> MouseLeftUp&nbsp;<td> MouseMiddleDown&nbsp;<td> MouseMiddleUp</td></tr>
+<tr><td>  MouseRightDown&nbsp;<td> MouseRightUp&nbsp;<td> OPAQUETEXT&nbsp;<td> PDF</td></tr>
+<tr><td>  PDFL&nbsp;<td> PENDIA&nbsp;<td> PLOTMODE&nbsp;<td> PLOTTER</td></tr>
+<tr><td>  PRECISION&nbsp;<td> PS&nbsp;<td> PSL</td></tr>
+<tr><td>  PageDown&nbsp;<td> PageUp&nbsp;<td> RECTFILL&nbsp;<td> RECTSTROKE</td></tr>
+<tr><td>  RESOLUTION&nbsp;<td> UP&nbsp;<td> X&nbsp;<td> XANGLE</td></tr>
+<tr><td>  XCROSS&nbsp;<td> XGRID&nbsp;<td> XIN&nbsp;<td> XLOG</td></tr>
+<tr><td>  XMARK&nbsp;<td> XPEN&nbsp;<td> XSIZE&nbsp;<td> XSKIP</td></tr>
+<tr><td>  XSQUAR&nbsp;<td> XU2M&nbsp;<td> XU2P&nbsp;<td> YANGLE</td></tr>
+<tr><td>  YCROSS&nbsp;<td> YGRID&nbsp;<td> YIN&nbsp;<td> YLOG</td></tr>
+<tr><td>  YMARK&nbsp;<td> YPEN&nbsp;<td> YSIZE&nbsp;<td> YSKIP</td></tr>
+<tr><td>  YSQUAR&nbsp;<td> YU2M&nbsp;<td> YU2P</td></tr>
+</table>
+<!--#include virtual="blok3.inc" -->
+<!--#config timefmt="%Y-%m-%d %X %Z" -->
+<!--#echo var="LAST_MODIFIED" -->
+<!--#include virtual="blok4.inc" -->
