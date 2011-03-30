@@ -5,23 +5,23 @@ Installation
 ============
 The package comes in a gzipped archive simplot-x.yy.tar.gz.
 The following packages and  need to be installed:
-	Perl
-	Openlook XView + development package (rpms included in rpm directory)
-	netpbm
+        Perl
+        Openlook XView + development package (rpms included in rpm directory)
+        netpbm
  
 Install as follows:
 
         tar xzf simplot-x.y.tar.gz
-	cd simplot-x.y
+        cd simplot-x.y
         edit ./configure, first paragraph
-	perl configure
-	make
-	make install  # as root
+        perl configure
+        make
+        make install  # as root
 
 You can clean the simplot directory tree with:
-	make clean
+        make clean
 You can re-calculate all dependencies with:
-	perl configure
+        perl configure
 
 This package should be downloadable from:
 
@@ -65,20 +65,20 @@ install:
 /usr
  |___local
      |
-     |___lib 		libsimplot.a
+     |___lib              libsimplot.a
      |
-     |___bin            simplot simplter simpltps xyplot
+     |___bin              simplot simplter simpltps xyplot
      |
-     |___include	simplot.h simpltsy.h simpltfn.h
+     |___include          simplot.h simpltsy.h simpltfn.h
      |
      |___simplot
          |
-         |___html	html files of the documentation
+         |___html         html files of the documentation
          |   |
-         |   |___images images for html documentation 
+         |   |___graphics graphics for html documentation 
          |
-         |___doc        manual.pdf
+         |___doc          manual.pdf
          |
-         |___fonts	(font metric files)
+         |___fonts        (font metric files)
 
 $Id$
