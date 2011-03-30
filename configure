@@ -10,6 +10,8 @@ unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
 }
 
 $install_directory		= '/local'	; # change this eventually
+$web_directory			= "$ENV{HOME}/public_html/dekkerdocumenten/simplot"; # needs SSI!
+$css_file			= '../dd.css'	; # path to css file, relative to $web_directory
 $dots_per_inch			= 600		; # dots/inch for the printer
 $pixels_per_mm			= 1280/368	; # pixels/mm for the screen
 $printer_default_char_height	= 2		; # default symbol height for printer
@@ -20,6 +22,10 @@ use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
 for (qw/gs pnmcrop ppmtogif pdflatex convert/) {
    executable($_,1) or exit 1;
 }
+
+-w $install_directory or die "Fatal: $install_directory not found - please update configure\n";
+-w $web_directory or die "Fatal: $web_directory not found - please update configure\n";
+-r "$web_directory/$css_file" or warn "Warning: $web_directory/$css_file not found\n";
 
 # this does not work:
 # system("echo '#include <xview/xview.h>' |cpp -E - >& /dev/null") and die "xview development package is not installed\n";
@@ -45,6 +51,8 @@ open(MAKE,">Makefile") or die "Could not open Makefile\n";
 select MAKE;
 print <<EOF
 INSTALLDIR=$install_directory
+WEBDIR=$web_directory
+CSSFILE=$css_file
 PATH=/bin:/usr/bin
 SHELL=/bin/bash
 EOF
@@ -79,14 +87,15 @@ manpages:
 	make; \
 	cd ..;
 
-install: all
-	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplot/{fonts,doc},simplot/html/images}; \
+install: all tar
+	mkdir -p $(INSTALLDIR)/{lib,include,bin,simplot/{fonts,doc},simplot/html/graphics}; \
 	cp -af lib/libsimplot.a $(INSTALLDIR)/lib; \
 	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
 	cp -af bin/simpl{ot,ter,tps} bin/xyplot $(INSTALLDIR)/bin; \
 	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot; \
-	cp -af doc/{images,*.html,*.css} $(INSTALLDIR)/simplot/html; \
-	cp -af doc/manual.pdf $(INSTALLDIR)/simplot/doc; \
+	rsync -a --exclude='*.pdf' --exclude=CVS doc/{graphics,*.shtml,*.inc} $(WEBDIR)/; \
+	cp -af simplot-*.tar.gz  doc/manual.pdf $(WEBDIR)/; \
+	ln -sf ${CSSFILE} $(WEBDIR)/simplot.css; \
         mkdir -p $(INSTALLDIR)/simplot/fonts; \
 	cp `find fonts -type f -print` $(INSTALLDIR)/simplot/fonts; \
         echo '#define SIMPLOTFONTDIR "$(INSTALLDIR)/simplot/fonts"' >$(INSTALLDIR)/include/simpltfn.h
@@ -122,7 +131,7 @@ DBXFLAGS= -g -Wall
 INCLUDES= -I/usr/openwin/include -I../include
 CFLAGS  = $(DBXFLAGS) $(INCLUDES) -Dlinux
 LDFLAGS	= $(LIBDIR) $(LIBS)
-.SUFFIXES : .c .o .sim .doc .eps .gif .html
+.SUFFIXES : .c .o .sim .doc .eps .gif .shtml
 
 .c:	
 	gcc -o $@.o $(CFLAGS) -c $<
@@ -132,7 +141,7 @@ LDFLAGS	= $(LIBDIR) $(LIBS)
 .sim.eps: ../bin/simplot
 	../bin/simplot $<
 
-.doc.html:
+.doc.shtml:
 	../bin/doc2html $<
 
 manual:	manpages
@@ -141,14 +150,14 @@ manual:	manpages
 EOF
 
 print "manpages: \\\n";
-$_=join " ",grep(s|(.*).doc|$1.html|,glob("*.doc"));
+$_=join " ",grep(s|(.*).doc|$1.shtml|,glob("*.doc"));
 write;
 
 print "# dependencies of manpages on program texts and eps-files\n";
 for $f (glob "*.doc")
 { $_=`egrep '(^FILE |^GIF)' "$f"`;
   s/ +$//gm;
-  s/GIF (.*?)\n/images\/$1.gif /gm;
+  s/GIF (.*?)\n/graphics\/$1.gif /gm;
   s/FILE (.*?)\n/$1 /gm;
   print "$f: $_\n" if ($_);
 }
@@ -175,17 +184,17 @@ for $f (glob "*.c *.sim") {
     $_ or do { ($_=$f)=~s/\..*//; $suffix=" > $_.eps" };
     # the executable is the source without any .c extension:
     ($exec=$f)=~s/\.c//;
-    print "images/$_.gif: $exec; $exec$suffix; ../bin/p2g $_.eps\n";
+    print "graphics/$_.gif: $exec; $exec$suffix; ../bin/p2g $_.eps\n";
     last;
   }
 }
 for (qw(H S ZCMI ZD A AB T)) {
-  print "images/$_.gif: plformat; plformat; ../bin/p2g $_.eps\n";
+  print "graphics/$_.gif: plformat; plformat; ../bin/p2g $_.eps\n";
 }
-print "images/xy.gif:\n";
+print "graphics/xy.gif:\n";
 print "\t../bin/xyplot -b -x 'East Longitude' -y Latitude -t 'Dutch cities' ../xy\n";
-print "\tconvert -crop 0x0 ../xy.pdf images/xy.gif\n";
-print "\tmv ../xy.pdf images/xy.pdf\n";
+print "\tconvert -crop 0x0 ../xy.pdf graphics/xy.gif\n";
+print "\tmv ../xy.pdf graphics/xy.pdf\n";
 
 chdir("..");
 
