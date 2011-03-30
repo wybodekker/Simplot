@@ -82,7 +82,7 @@ while(<>) {
     ($d,$return)=split;
   },next;
   /^GIF / and do {
-    s|^GIF (.*)|\n\n\\includegraphics[scale=.8]{images/$1}\n\n|;
+    s|^GIF (.*)|\n\n\\includegraphics[scale=.8]{graphics/$1}\n\n|;
     print OUT;
   },next;
   /^FILE / and do {
