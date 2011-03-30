@@ -3,16 +3,11 @@ use vars qw($d);
 
 ($file=shift) =~ s|\.doc$||;
 open(IN,"$file.doc") or die "could not find $file.doc\n";
-open(OUT,">$file.html") or die "could not open $file.html\n";
+open(OUT,">$file.shtml") or die "could not open $file.shtml\n";
 print OUT <<EOF;
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
+<!--#include virtual="blok1.inc" -->
 <title>$file</title>
-<link rel="stylesheet" type="text/css" href="simplot.css">
-<meta http-equiv="Content-Type" content="text/html">
-</head>
-<body>
+<!--#include virtual="blok2.inc" -->
 EOF
 
 $cvsversion=$intab=$name=$see=0;
@@ -32,18 +27,18 @@ while(<IN>) {
   },next;
   /^NAME/ and do {
     s|^NAME\s+||;
-    print OUT "<h2>$_ - ";
+    print OUT "<h1>$_</h1><h2>";
     $name=$_;
   },next;
   /^SHORT/ and do {
     s|^SHORT\s+||;
-    print OUT "$_</h2>\n";
+    print OUT "$_</h2><p>\n";
   },next;
   /^TYPE/ and do { 
     ($d,$return)=split;
   },next;
   /^GIF / and do {
-    s|^GIF (.*)|<img src="images/$1.gif" alt="$1">|;
+    s|^GIF (.*)|<img src="graphics/$1.gif" alt="$1">|;
     print OUT "<p>$_<p>";
   },next;
   /^FILE / and do {
@@ -80,7 +75,7 @@ while(<IN>) {
     print OUT "\n";
   },next;
   /^TAB/ and do {
-    print OUT "<table border=1>\n";
+    print OUT "<table class=\"simplot\">\n";
     while (<IN>) {
       last if /^ENDTAB/;
       replace();
@@ -116,18 +111,20 @@ while(<IN>) {
   print OUT "$_\n";
 }
 print OUT <<EOF
-</body>
-</html>
+<!--#include virtual="blok3.inc" -->
+<!--#config timefmt="%Y-%m-%d %X %Z" -->
+<!--#echo var="LAST_MODIFIED" -->
+<!--#include virtual="blok4.inc" -->
 $cvsversion
 EOF
 ;
 
 sub ptabhead {
-  print OUT "<table border=1 summary=\"parameters\">\n".
+  print OUT "<table class=\"simplot\" summary=\"parameters\">\n".
             "<tr><th>parameter</th><th>type</th><th>units</th><th>description</th></tr>\n";
 }
 sub ptabtail {
-  print OUT "<tr><td bgcolor=\"#ffa0ab\">returns:</td><td>$return</td><td>&nbsp;</td><td>&nbsp;</tr>\n".
+  print OUT "<tr><td class=\"simplot\">returns:</td><td>$return</td><td>&nbsp;</td><td>&nbsp;</tr>\n".
             "</table>\n".
 	    "<h2>Description</h2>\n";
 }
@@ -149,7 +146,7 @@ sub replace {
   s/<(.*?)>/&lt;$1&gt;/g;
   s|\\this|\\rout $name|g if $name;
   s|\\arg\s+(\S+)|<b>$1</b>|g;
-  s|\\rout\s+(\w+)|<a href=$1.html>$1</a>|g;
+  s|\\rout\s+(\w+)|<a href="$1.shtml">$1</a>|g;
   s|\\\\|<br>\n|;
   s|\^(\d+)|<sup>$1</sup>|g;
   s|\\dt\s+(\S+)|<dt>$1<dd>| and do { s|([^_])_|$1 |; s/ _/_ / };
