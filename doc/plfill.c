@@ -23,7 +23,7 @@ void pldraw(void) {
 }
 
 int main(int argc,char *argv[]) { // without an argument, make a PS file and quit; use X otherwise
-   plinit(argc==1 ? PS : X,"plfill",100,100,15,15,"","");
+   plinit(argc==1 ? PS : X,"plfill",105,105,15,15,"","");
    plset(HEIGHT,4);
    plset(PENDIA,2);
    plset(RECTFILL,TRUE);
