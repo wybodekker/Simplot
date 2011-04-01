@@ -7,7 +7,7 @@ ARG k             int     ---    degree of the polynomial
 ARG xmin,xmax     float   uu   plotrange
 ARG linetype      int     ---    format of the line drawn
 
-DESCRIPTION
+HEAD Description
 \this fits a polynomial of degree \arg k through \arg n points stored in
 the arrays \arg x and \arg y, and then plots it between \arg xmin and
 \arg xmax.  If the NULL pointer is given instead of \arg x or \arg y, the
@@ -16,15 +16,15 @@ values 0..n-1 are used instead.  After executing it, the function
 x-position, or the function \rout plpolc may be used to find the
 coefficients.
 
-SEE ALSO
+HEAD See also 
 \rout plpolf, \rout plpolc, \rout plpolv
 PAR
 G.E.Forsythe, "Generation and use of orthogonal polynomials for data-fitting
 with a digital computer" SIAM Journal on Numerical Analysis vol 5, page 74
 
-EXAMPLES
+HEAD Examples
 FILE plpoly.sim
-GIF plpoly
+PNG plpoly
 PAR
 Because of the plpolc statement this program  prints:
 TAB ll
@@ -37,8 +37,8 @@ which tells that the equation of the polynomial is:
 PAR
 y = 9801916765.45 - 9844674.11426 x + 2471.90463773 x^2
 
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plpolv
 
 $Id$

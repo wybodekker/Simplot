@@ -5,15 +5,15 @@ ARG array            float*  uu   array to be smoothed
 ARG n                int     ---    length of array
 ARG k                int     ---    number of points of the smooth (must be odd)
 
-DESCRIPTION
-\this applies a \arg k-point (\arg k must be odd and <\arg n)
+HEAD Description
+\this applies a \arg k-point (\arg k must be odd and \lt \arg n)
 quartic-cubic smooth to the \arg n values in \arg array.  The first and last
 \arg k/2 points in a are unaffected.
 PAR
 see c.g.enke, t.a.nieman, anal. chem. vol 48, page 705a
 
-EXAMPLES
+HEAD Examples
 FILE plsmooth.c
-GIF plsmooth
+PNG plsmooth
 
 $Id$

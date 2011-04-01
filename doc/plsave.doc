@@ -3,11 +3,11 @@ SHORT save current graphics context
 TYPE void
 ARG --- void --- ---
 
-DESCRIPTION
+HEAD Description
 \this Save current position, origin and scaling parameters; use \rout plunsave
 to return them.
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plreserv
 
 $Id$

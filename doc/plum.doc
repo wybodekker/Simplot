@@ -3,12 +3,12 @@ SHORT move to a position in mm without plotting
 TYPE void
 ARG x,y float mm position to which the pen is moved
 
-DESCRIPTION
+HEAD Description
 \this moves the pen to (\arg x,y) in millimeter units, without drawing anything. It is
 equivalent to plotm(\arg x,y,UP).
 
 
-SEE ALSO
+HEAD See also 
 \rout plotm, plu
 
 $Id$

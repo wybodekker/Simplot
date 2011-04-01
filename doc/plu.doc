@@ -3,17 +3,17 @@ SHORT move to a position without plotting
 TYPE void
 ARG x,y              float   uu   position to which the pen is moved
 
-DESCRIPTION
+HEAD Description
 \this moves the pen to (\arg x,y) without plotting anything. It is
 equivalent to \rout plot(\arg x,y,UP).
 
 
-SEE ALSO
+HEAD See also 
 \rout plot, pld
 
-EXAMPLES
+HEAD Examples
 
-SEEEX
+HEAD See also
 \rout plfill
 \rout plclip
 \rout plarcr

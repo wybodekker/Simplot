@@ -4,19 +4,19 @@ TYPE void
 ARG x1,y1            float   uu   one vertex of the rectangle
 ARG x2,y2            float   uu   diagonally opposite vertex
 
-DESCRIPTION
+HEAD Description
 \this, if border-drawing is set (see \rout plset), plots a rectangle
 between (x1,y1) and (x2,y2) in user units
 and, if filling is set (see \rout plset), fills it with the
 current fill color.  This is the default case since plinit sets the fill color
 to NoColor.
 
-SEE ALSO
+HEAD See also 
 \rout plfcolor
 \rout plset
 
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plfill
 \rout plclip
 \rout plarcr

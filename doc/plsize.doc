@@ -4,12 +4,12 @@ TYPE float
 ARG s                char*   ---    characterstring
 ARG plsize           float   mm   length of \arg s
 
-DESCRIPTION
+HEAD Description
 \this returns the length in millimeters of string \arg s, if plotted
 in the current font. This is the distance between initial and final
 penposition when the string would be plotted with \rout pltext.
 
-EXAMPLES
+HEAD Examples
 
 
 $Id$

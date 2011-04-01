@@ -3,11 +3,11 @@ SHORT plot text like pltext, but return to position
 TYPE void
 ARG string           char*   ---	string to be drawn
 
-DESCRIPTION
+HEAD Description
 \this plots \arg string like pltext, but returns to the starting  position
 
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plot
 
 $Id$

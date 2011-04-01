@@ -1,7 +1,11 @@
 NAME xyplot
 SHORT produce x-y plot for binary or ASCII data
-USAGE \this [options] [file]
+HEAD Usage
+VERB
+\this [options] [file]
+ENDVERB
 
+HEAD Description
 \this is a program which is practically useful and at the same time a good example
 for the use of the simplot routines. The source can be a convenient starting point
 for your own applications.
@@ -20,12 +24,9 @@ Without one of the options -w, -o or -n, an ascii input file is assumed, and
 \this reads the columns that are plotted in an x-y frame. The number of
 columns in an ASCII file depends on the options -1 and -m:
 DL
-\dt (no_options) two columns, with x and y values; a third column, with markers, may
-be present, but will not be used.
-\dt -1 one column, with y-values; the corresponding x-values are assumed
-  to be 0, 1, 2, ... etcetera.
-\dt -m three columns: x-value, y-value, and a marker which is plotted
-  instead of a dot.
+\dt (no_options) two columns, with x and y values; a third column, with markers, may be present, but will not be used.
+\dt -1 one column, with y-values; the corresponding x-values are assumed to be 0, 1, 2, ... etcetera.
+\dt -m three columns: x-value, y-value, and a marker which is plotted instead of a dot.
 \dt -1_-m two columns: y-value and a marker.
 ENDDL
 A marker may have up to 7 characters. The last one of these characters may be
@@ -42,7 +43,7 @@ then a marker \it testX    will be plotted as \it test    in red. A marker \it X
 will generate a red dot.
 PAR
 
-OPTIONS
+HEAD Options
 Options -w, -o and -n cause the input file to be considered a binary file. In that
 case binary words are read and each word is considered a y-value. The
 corresponding x-value is set to the next available integer, starting
@@ -53,8 +54,8 @@ count in units of a word, or a trailing D, setting the offset count in
 units of displayed datalength.
 
 TAB lp{130mm}
-\arg -s                       | sets stick mode (see keystrokes)
-\arg -c                       | sets connect mode (see keystrokes)
+\arg -s                       | sets stick mode (see Section Keystrokes)
+\arg -c                       | sets connect mode (see Section Keystrokes)
 \arg -g                       | sets grid on
 \arg -w  \it wordlength       | sets the length of the word to be read in bytes; default: 4 bytes
 \arg -o  \it offset           | sets the number of bytes to be skipped at the start of the file
@@ -74,7 +75,7 @@ TAB lp{130mm}
 \arg -B                       | no X display presented, PDF plot generated and sent to the plotter
 ENDTAB
 
-KEYSTROKES
+HEAD Keystrokes
 Several keystrokes are available that influence the display interactively.
 Some of these make use of a number (the current number) that has been typed
 before hitting the key:
@@ -111,7 +112,7 @@ TAB lp{127mm}
 ENDTAB
 
 
-EXAMPLES
+HEAD Examples
 VERB
 xyplot -o 1024 file             # wordlength 4, offset 1024 bytes
 xyplot -o 1k   file             # wordlength 4, offset 1024 bytes
@@ -132,6 +133,6 @@ ENDVERB
 
 The first of the two shows this picture:
 
-GIF xy
+PNG xy
 
 $Id$

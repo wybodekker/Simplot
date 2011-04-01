@@ -5,7 +5,7 @@ ARG x,y              float*  ---    datapoints
 ARG n                int     ---    number of datapoints
 ARG k                int     ---    degree of the polynomial
 
-DESCRIPTION
+HEAD Description
 \this fits a polynomial of degree \arg k through \arg n points stored in
 the arrays \arg x and \arg y.  If the NULL pointer is given instead of
 \arg x or \arg y, the values 0..n-1 are used instead.  This routine is
@@ -15,7 +15,7 @@ polynomial in any x-position, or the function \rout plpolc may be used to find
 the coefficients.
 
 
-SEE ALSO
+HEAD See also 
 
 \rout plpoly, plpolc, plpolv, plpolc
 
@@ -23,8 +23,8 @@ G.E.Forsythe, "Generation and use of orthogonal polynomials for data-fitting
 with a digital computer" SIAM Journal on Numerical Analysis, vol 5, page 74
 
 
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plpolc
 
 $Id$

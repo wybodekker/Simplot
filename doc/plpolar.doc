@@ -5,17 +5,17 @@ ARG size             float   uu   size (length) of the vector
 ARG angle            float   degr direction of the vector with respect to the x-axis
 ARG linetype       int     ---   see \rout plot
 
-DESCRIPTION
+HEAD Description
 \this draws a line of length \arg size user units
 in the direction that makes an angle of \arg angle degrees
 with respect to the current x-axis.
 
 
-EXAMPLES
+HEAD Examples
 The following example draws two hexagons, one in user units, the other in
 millimeters:
 
 FILE plpolar.sim
-GIF plpolar
+PNG plpolar
 
 $Id$

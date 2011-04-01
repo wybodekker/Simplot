@@ -6,7 +6,7 @@ ARG n                int     ---     number of points
 ARG label            char*   ---     string to be centered around each point
 ARG linetype         int     ---     see \rout plot
 
-DESCRIPTION
+HEAD Description
 \this plots the datapoints in x, y and z, by marking them with the centered
 string label. As Simplot centers strings in vertical direction assuming that
 at least one fullsized character such as capital X is present, lower case

@@ -8,7 +8,7 @@ ARG resol                 float  %    resolution relative to visible field, defa
 ARG grid                  float  %    search grid's line distance relative to visible field, default 0 = 1%
 ARG linetype              int    ---  see \rout plot
 
-DESCRIPTION
+HEAD Description
 \this traces a function in the rectangle xmin,ymin,xmax,ymax.  For example:
 PAR
 func(x,y) = x^2 + y^2 - 25
@@ -24,7 +24,7 @@ an imaginary grid placed over the plotting area. It is used for searching
 starting points of (sub)curves.  If a (sub)curve happens to lie completely
 within a ``pixel'' of the grid, then it will not be found.
 
-EXAMPLES
+HEAD Examples
 The program pltrace1.c plots the function
 PAR
 f(x,y)=x^2+y^2-cos(18x)-cos(18y)
@@ -34,12 +34,12 @@ easily adapt it to plot other cross-sections above and below the plane of the
 paper.
 
 FILE pltrace1.c
-GIF pltrace1
+PNG pltrace1
 
 FILE pltrace2.c
-GIF pltrace2
+PNG pltrace2
 
 FILE pltrace3.c
-GIF pltrace3
+PNG pltrace3
 
 $Id$

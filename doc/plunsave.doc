@@ -3,11 +3,11 @@ SHORT restore (unsave) graphics context saved with \rout plsave
 TYPE void
 ARG --- void --- ---
 
-DESCRIPTION
+HEAD Description
 \this Return previous position, origin and scaling parameters
 
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plreserv
 
 $Id$

@@ -3,15 +3,15 @@ SHORT find the coefficients of the polynomial calculated by plpolf/plpoly
 TYPE void
 ARG coeff double* --- array receiving polynomial coefficients
 
-DESCRIPTION
+HEAD Description
 \this returns, in \arg coeff the normal coefficients of a polynomial calculated by
 \rout plpoly or \rout plpolf. Note that the array of coefficients is to be
 declared \it double.
 
-SEE ALSO
+HEAD See also 
 \rout plpoly \rout plpolf
 
-EXAMPLES
+HEAD Examples
 The following Simplot-program does not call plinit, because there is nothing
 to plot. It calculates the same polynomial as the example in the manual page
 

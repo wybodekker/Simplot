@@ -3,11 +3,11 @@ SHORT remove current clipping rectangle
 TYPE void
 ARG --- void --- ---
 
-DESCRIPTION
+HEAD Description
 \this removes the current  clipping rectangle and replaces it with the
 default one, restricting drawing to the paper size set with \rout plinit.
 
-SEE ALSO
+HEAD See also 
 \rout plclip
 
 

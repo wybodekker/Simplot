@@ -5,7 +5,7 @@ ARG x  float*  --- array to be sorted
 ARG y  float*  --- array that follows
 ARG n  int     --- number of elements
 
-DESCRIPTION
-\this sorts x in ascending (n>1) or descending (n<-1) order y is sorted concurrently with x
+HEAD Description
+\this sorts x in ascending (n \gt 1) or descending (n \lt -1) order y is sorted concurrently with x
 
 $Id$

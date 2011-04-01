@@ -4,7 +4,7 @@ TYPE void
 ARG sd      float   uu   distance of the crosses to the center
 ARG range   float   uu   total length of the bar
 
-DESCRIPTION
+HEAD Description
 \this plots a vertical error bar centered around the current position
 The total length of the bar is \arg range and is meant to indicate the range
 of the data represented by the bar.
