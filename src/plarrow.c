@@ -12,7 +12,7 @@ void plarrow(float dx,
              int filled,
              int perp,
              char *text) {
-   extern float P_angle,P_ppmm,P_pndia,P_sx,P_sy,P_symhig,P_xorig,P_yorig;
+   extern float P_angle,P_ppmm,P_sx,P_sy,P_symhig,P_xorig,P_yorig;
    float al,arrl,as,dp,gap,tal,tas;
    int i,n;
    float x[5],y[5],da;
