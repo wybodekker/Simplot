@@ -10,16 +10,16 @@ print OUT <<EOF;
 <!--#include virtual="blok2.inc" -->
 EOF
 
-$cvsversion=$intab=$name=$see=0;
+$cvsversion=$intab=$name=0;
 while(<IN>) {
   chomp;
   replace();
-  s|\\item|<li>|;
-  s|^UL$|<ul>|;		# unordered list
+  s|\\item(.*)|<li>$1</li>|;
+  s|^UL$|<ul>|;         # unordered list
   s|^ENDUL$|</ul>|;
-  s|^OL$|<ol>|;		# ordered list
+  s|^OL$|<ol>|;         # ordered list
   s|^ENDOL$|</ol>|;
-  s|^DL$|<dl>|;		# description list
+  s|^DL$|<dl>|;         # description list
   s|^ENDDL$|</dl>|;
 
   /^$/ and do {
@@ -32,14 +32,14 @@ while(<IN>) {
   },next;
   /^SHORT/ and do {
     s|^SHORT\s+||;
-    print OUT "$_</h2><p>\n";
+    print OUT "$_</h2><p/>\n";
   },next;
   /^TYPE/ and do { 
     ($d,$return)=split;
   },next;
-  /^GIF / and do {
-    s|^GIF (.*)|<img src="graphics/$1.gif" alt="$1">|;
-    print OUT "<p>$_<p>";
+  /^PNG / and do {
+    s|^PNG (.*)|<p><img src="graphics/$1.png" alt="$1"/></p>|;
+    print OUT "$_";
   },next;
   /^FILE / and do {
     s|^FILE ||;
@@ -50,59 +50,34 @@ while(<IN>) {
     $intab=1;
     $line=join('</td><td>',split(/\s+/,$_,5));
     $line=~s|^ARG</td>||;
-    $line=~s|<td>-|<td>&nbsp;|g;
+    $line=~s|<td>-|<td>|g;
     print OUT "<tr>$line</td></tr>\n";
   },next;
-  /^OPTIONS/ and do {
-    print OUT "OPTIONS\n";
-  },next;  
-  /^DESCRIPTION/ and do {
+  /^HEAD\s+(.*)/ and do {
     $intab and ptabtail();
     $intab=0;
-  },next;  
-  /^EXAMPLES/ and do {
-    print OUT "<h2>Examples</h2>\n";
-  },next;
-  /^SEE / and do {
-    print OUT "<h2>See also</h2>\n";
-    $see=1;
-  },next;
-  /^SEEEX$/ and do {
-    $see or print OUT $see ? "<br>" : "<h2>See also</h2>\n";
-    print OUT "(for examples:)\n";
+    print OUT "<h2>$1</h2>";
   },next;
   /^PAR$/ and do {
-    print OUT "\n";
+    print OUT "\n<p></p>\n";
   },next;
   /^TAB/ and do {
     print OUT "<table class=\"simplot\">\n";
     while (<IN>) {
       last if /^ENDTAB/;
       replace();
-      s/\s+\|/&nbsp;|/g;
-      s/\|\s*$/\|&nbsp;/;
-      if (s/\\b$//) {	# blue lines end in \b
-        s/^/<tr><td>/;
-	s/\|/<\/td><td>/g;
-      } else {		# blue cells start with \b:
-	s/^/<tr>\|/;
-        s/\|\\b /<td bgcolor="lightblue">/g;	# |\b -> <td bgcolor=lightblue>
-	s/\|/<td>/g;				# |   -> <td>
-      }
-      s|$|</td></tr>|;
+      s/\s*\|\s*/<\/td><td>/g;
+      s/.*/<tr><td>$&<\/td><\/tr>/;
+      s/<td>\\b/<td class="simplot">/g;
       print OUT;
     }
     print OUT "</table>\n";
   },next;
   /^VERB/ and do {
-    print OUT "<PRE>\n";
+    print OUT "<pre>\n";
   },next;
   /^ENDVERB/ and do {
-    print OUT "</PRE>\n";
-  },next;
-  /^USAGE/ and do {
-    s|^USAGE ||;
-    print OUT "<h2>USAGE</h2>$_\n<h2>DESCRIPTION</h2>\n";
+    print OUT "</pre>\n";
   },next;
   /^\$Id: / and do {
     $cvsversion = "<!-- $_ -->";
@@ -124,9 +99,8 @@ sub ptabhead {
             "<tr><th>parameter</th><th>type</th><th>units</th><th>description</th></tr>\n";
 }
 sub ptabtail {
-  print OUT "<tr><td class=\"simplot\">returns:</td><td>$return</td><td>&nbsp;</td><td>&nbsp;</tr>\n".
-            "</table>\n".
-	    "<h2>Description</h2>\n";
+  print OUT "<tr><td class=\"simplot\">returns:</td><td>$return</td></tr>\n".
+            "</table>\n";
 }
 sub verbatim {
   $file=shift;
@@ -135,21 +109,26 @@ sub verbatim {
   while(<FILE>) {
     next if /^#!/;
     next if /\$Id:/;
-    s/</\&lt;/g;
-    s/>/\&gt;/g;
+    replace();
     print OUT;
   }
   print OUT "</pre>\n";
   close FILE;
 }
-sub replace {
-  s/<(.*?)>/&lt;$1&gt;/g;
+sub replace { # this is done on the input lines before anyting else
+  s|\&|\&amp;|g;
+  s|\\le |\&le; |g;
+  s|\\ge |\&ge; |g;
+  s|\\lt |\&lt; |g;
+  s|\\gt |\&gt; |g;
+  s|<|\&lt;|g;
+  s|>|\&gt;|g;
   s|\\this|\\rout $name|g if $name;
   s|\\arg\s+(\S+)|<b>$1</b>|g;
   s|\\rout\s+(\w+)|<a href="$1.shtml">$1</a>|g;
   s|\\\\|<br>\n|;
   s|\^(\d+)|<sup>$1</sup>|g;
-  s|\\dt\s+(\S+)|<dt>$1<dd>| and do { s|([^_])_|$1 |; s/ _/_ / };
+  s|\\dt\s+(\S+)|<dt>$1</dt><dd>| and do { s|([^_])_|$1 |; s/ _/_ /; s/$/<\/dd>/; };
   s|\\_|_|g;
   s|\\it\s+(\S+)|<i>$1</i>|g;
   s|\\tt\s+(\S+)|<tt>$1</tt>|g;
