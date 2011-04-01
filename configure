@@ -19,7 +19,7 @@ $screen_default_char_height	= 3		; # default symbol height for screen
 
 use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
 
-for (qw/gs pnmcrop ppmtogif pdflatex convert/) {
+for (qw/gs pnmcrop pdflatex convert/) {
    executable($_,1) or exit 1;
 }
 
@@ -131,7 +131,7 @@ DBXFLAGS= -g -Wall
 INCLUDES= -I/usr/openwin/include -I../include
 CFLAGS  = $(DBXFLAGS) $(INCLUDES) -Dlinux
 LDFLAGS	= $(LIBDIR) $(LIBS)
-.SUFFIXES : .c .o .sim .doc .eps .gif .shtml
+.SUFFIXES : .c .o .sim .doc .eps .png .shtml
 
 .c:	
 	gcc -o $@.o $(CFLAGS) -c $<
@@ -155,14 +155,14 @@ write;
 
 print "# dependencies of manpages on program texts and eps-files\n";
 for $f (glob "*.doc")
-{ $_=`egrep '(^FILE |^GIF)' "$f"`;
+{ $_=`egrep '(^FILE |^PNG)' "$f"`;
   s/ +$//gm;
-  s/GIF (.*?)\n/graphics\/$1.gif /gm;
+  s/PNG (.*?)\n/graphics\/$1.png /gm;
   s/FILE (.*?)\n/$1 /gm;
   print "$f: $_\n" if ($_);
 }
 
-print "\n# dependencies of gif files\n";
+print "\n# dependencies of png files\n";
 for $f (glob "*.c *.sim") {
   open(IN,$f);
   while(<IN>) {
@@ -179,21 +179,21 @@ for $f (glob "*.c *.sim") {
     s/"//g;			# "file"                    -> file
                                 # we now have either file or an empty string
     # if it's empty, it writes the eps data to stdout and we use the name 
-    # of the source, without its extension, for the eps and gif files, and we
+    # of the source, without its extension, for the eps and png files, and we
     # reroute the eps file:
     $_ or do { ($_=$f)=~s/\..*//; $suffix=" > $_.eps" };
     # the executable is the source without any .c extension:
     ($exec=$f)=~s/\.c//;
-    print "graphics/$_.gif: $exec; $exec$suffix; ../bin/p2g $_.eps\n";
+    print "graphics/$_.png: $exec; $exec$suffix; ../bin/p2g $_.eps\n";
     last;
   }
 }
 for (qw(H S ZCMI ZD A AB T)) {
-  print "graphics/$_.gif: plformat; plformat; ../bin/p2g $_.eps\n";
+  print "graphics/$_.png: plformat; plformat; ../bin/p2g $_.eps\n";
 }
-print "graphics/xy.gif:\n";
+print "graphics/xy.png:\n";
 print "\t../bin/xyplot -b -x 'East Longitude' -y Latitude -t 'Dutch cities' ../xy\n";
-print "\tconvert -crop 0x0 ../xy.pdf graphics/xy.gif\n";
+print "\tconvert -crop 0x0 ../xy.pdf graphics/xy.png\n";
 print "\tmv ../xy.pdf graphics/xy.pdf\n";
 
 chdir("..");
