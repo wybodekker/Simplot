@@ -55,7 +55,7 @@ while(<>) {
   next if /\$Id/;
   chomp;
   replace() unless $verbatim;
-  #s|\\item|<li>|;
+
   s|^UL$|\\begin{compactitem}|;		# unordered list
   s|^ENDUL$|\\end{compactitem}|;
   s|^OL$|\\begin{compactenum}|;		# ordered list
@@ -81,8 +81,8 @@ while(<>) {
   /^TYPE/ and do { 
     ($d,$return)=split;
   },next;
-  /^GIF / and do {
-    s|^GIF (.*)|\n\n\\includegraphics[scale=.8]{graphics/$1}\n\n|;
+  /^PNG / and do {
+    s|^PNG (.*)|\n\n\\includegraphics[scale=.8]{graphics/$1}\n\n|;
     print OUT;
   },next;
   /^FILE / and do {
@@ -93,30 +93,14 @@ while(<>) {
     $intab or ptabhead();
     $intab=1;
     s|^ARG\s*||;
-    $line=join('&',split(/\s+/,$_,5));
+    $line=join('&',split(/\s+/,$_,4));
     print OUT "$line\\NN\n";
   },next;
-  /^KEYSTROKES/ and do {
-    print OUT "\\subsection{KEYSTROKES}\n";
-  },next;  
-  /^OPTIONS/ and do {
-    print OUT "\\subsection{OPTIONS}\n";
-  },next;  
-  /^DESCRIPTION/ and do {
+  /^HEAD\s+(.*)/ and do {
     $intab and ptabtail();
     $intab=0;
+    print OUT "\\subsection{$1}\n";
   },next;  
-  /^EXAMPLES/ and do {
-    print OUT "\\subsection{Examples}\n";
-  },next;
-  /^SEE / and do {
-    print OUT "\\subsection{See also}\n";
-    $see=1;
-  },next;
-  /^SEEEX$/ and do {
-    $see or print OUT $see ? "\\\\" : "\\subsection{See also}\n";
-    print OUT "(for examples:)\n";
-  },next;
   /^PAR$/ and do {
     print OUT "\n\n";
   },next;
@@ -163,8 +147,7 @@ sub ptabhead {
 }
 sub ptabtail {
   print OUT "\\pink{returns:}&$return&&\\LL\n".
-            "\\end{tabular}\n\n".
-	    "\\subsection{Description}\n";
+            "\\end{tabular}\n\n";
 }
 sub verbatim {
   $file=shift;
@@ -179,7 +162,11 @@ sub verbatim {
   close FILE;
 }
 sub replace {
-  s/\\n /\\$&/;
+  s/\\n /\\$&/g;
+  s/\\lt /\$<\$ /g;
+  s/\\gt /\$>\$ /g;
+  s/\\le /\$<=\$ /g;
+  s/\\ge /\$>=\$ /g;
   s/\\this/\\textbf{$name}/g if $name;
   s/\\arg\s+([A-Za-z0-9,]+)/\\textbf{$1}/g;
   s/\\arg( -[A-Za-z0-9])/\\textbf{$1}/;
