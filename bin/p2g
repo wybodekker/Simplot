@@ -1,13 +1,13 @@
 #!/bin/sh
 file=$1
 base=${file%.*}
-# make the gif:
+# make the png
 gs -q -dNOPAUSE \
       -dNOPROMPT \
       -dSAFER \
       -sDEVICE=ppmraw \
       -r100 \
-      -sOutputFile="|pnmcrop|ppmtogif -transparent white >graphics/$base.gif" \
+      -sOutputFile="|pnmcrop|convert - -transparent white graphics/$base.png" \
       $1 </dev/null
 
 # make the pdf for the manual:
