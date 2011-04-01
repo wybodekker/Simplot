@@ -11,15 +11,15 @@ ARG *xtext           char*   ---  text along the x-axis (lower right)
 ARG *ytext           char*   ---  text on top of the y-axis (upper left)
 ARG *text            char*   ---  text under the picture (lower left)
 
-DESCRIPTION
+HEAD Description
 \this plots axes such that the data in \arg x and \arg y, if plotted by \rout plpline, do
 not come closer than \arg dproc percent of \arg x/yl to the x/y-axis.
 All other parameters and variables are as in \rout plaxes.
 
-EXAMPLES
+HEAD Examples
 FILE plaxfit.sim
-GIF plaxfit
-SEEEX
+PNG plaxfit
+HEAD See also
 \rout plsmooth
 
 $Id$
