@@ -1,6 +1,7 @@
 #!/usr/bin/perl -w
 use strict;
 use File::Find;
+use File::Path;
 
 sub wanted {
   return unless -f;
@@ -23,4 +24,4 @@ sub wanted {
   unlink $_;
 }
 find(\&wanted,'.');
-
+rmtree('lib')
