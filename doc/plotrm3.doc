@@ -4,12 +4,12 @@ TYPE void
 ARG x,y,z          float  mm   relative new pen position
 ARG linetype       int     ---   see \rout plot
 
-DESCRIPTION
+HEAD Description
 \this moves the pen by (\arg x,y,z) millimeters, relative to the current position.
 The format of the line produced (if any) is determined by the
 \arg linetype parameter - see \rout plot.
 
-SEE ALSO
+HEAD See also 
 \rout plot3, \rout plotm3, \rout plotr3
 
 $Id$

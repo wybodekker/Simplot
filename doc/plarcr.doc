@@ -5,17 +5,17 @@ ARG dx,dy            float   uu   center of the arc, relative to the current pos
 ARG arc              float   degr length of the arc
 ARG linetype         int     ---  see \rout plot
 
-DESCRIPTION
+HEAD Description
 \this plots an arc starting at the current position.
 The center position is defined user units relative to the current position.
 For positive \arg arc the arc is plotted anti-clockwise.
 The pen is left at the end of the arc.
 
-SEE ALSO
+HEAD See also 
 \rout plarcrm, \rout plarcm, \rout plarc
 
-EXAMPLES
+HEAD Examples
 FILE plarcr.sim
-GIF plarcr
+PNG plarcr
 
 $Id$

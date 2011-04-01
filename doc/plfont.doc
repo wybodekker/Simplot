@@ -3,19 +3,19 @@ SHORT toggle between primary and alternative font
 TYPE void
 ARG --- void --- ---
 
-DESCRIPTION
+HEAD Description
 \this toggles between primary and alternative font. Toggling between fonts
 may also be performed by using the @-character in strings plotted with
 plformat, but there, after leaving the routine, the original font is restored.
 Thus plfont actually sets the default font for plformat.
 
-EXAMPLES
+HEAD Examples
 The following program plots axes using the alternative font (Symbol), then a
 text in the normal font by switching font within the text. Finally, a text in
 alternate font is plotted, showing that font switching within a text is only
 FILE plfont.sim
-GIF plfont
-SEEEX
+PNG plfont
+HEAD See also
 \rout plformat
 
 $Id$

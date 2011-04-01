@@ -11,7 +11,7 @@ ARG topfac           float   -    enlargement factor for the top text symbol siz
 ARG bottext          char*   -    text to be plotted under the pie
 ARG botfac           float   -    enlargement factor for the bottom text symbol size
 
-DESCRIPTION
+HEAD Description
 \this plots a pie showing the relative contributions
 of values in \arg values to their total.  The segments are labeled with
 string of up to 16 characters stored in \arg labels and two texts of variable
@@ -22,9 +22,9 @@ these are not read like other arrays, but exactly \arg n strings must be
 placed between the arguments \arg n and \arg r.
 
 
-EXAMPLES
+HEAD Examples
 FILE plpie.sim
-GIF plpie
+PNG plpie
 
 
 $Id$

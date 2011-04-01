@@ -4,14 +4,14 @@ TYPE void
 ARG *label     char* --- label displayed by the button
 ARG func(void) void* --- function associated with the button
 
-DESCRIPTION
+HEAD Description
 \this, if the plotter driver is X, creates a button on the panel, labeled
 with the string in \arg label. When the button is pressed, the user-defined
 routine \arg func will be called.
 
 If PS is the plotter driver \arg plbutton has no effect.
 
-EXAMPLES
+HEAD Examples
 Every X-windows Simplot display comes with one initial button, labeled 'Quit'.
 It calls \rout plend when pressed and is created by the statement:
 
@@ -19,6 +19,6 @@ plbutton("Quit",plend);
 
 This is an example of a Simplot X-window showing this button:
 
-GIF plbutton
+PNG plbutton
 
 $Id$

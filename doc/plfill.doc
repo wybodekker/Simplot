@@ -3,7 +3,7 @@ SHORT fill and/or stroke current path
 TYPE void
 ARG --- void --- ---
 
-DESCRIPTION
+HEAD Description
 \this fills the current path using the current fill color and then strokes it using
 the current stroke color.  For filling of complex paths, the non-zero winding
 rule is applied.
@@ -15,7 +15,7 @@ text plotting or program exit. Those interruptions cause the current path to
 be stroked.
 
 
-EXAMPLES
+HEAD Examples
 The following example plots two stroked rectangles, each with its own fill
 color and then plots two circles in opposite directions but as a single path.
 By opposing the directions, the path is effectively a ring. For the
@@ -24,14 +24,14 @@ used here, since rectangle are plotted using special PostScript commands, not
 by explicit pen movements.
 
 FILE plfill.c
-GIF plfill
+PNG plfill
 
-SEE ALSO
+HEAD See also 
 \rout plcolor, plfcolor, plrect
 PAR
 Postscript Language Reference  Manual, page 163.
 
-BUGS
+HEAD Bugs
 Plfill does not yet work for X programs.
 
 $Id$

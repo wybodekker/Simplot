@@ -3,7 +3,7 @@ SHORT return the value of a global variable
 TYPE float
 ARG name int --- alias for an internal variable to be retrieved
 
-DESCRIPTION
+HEAD Description
 \this delivers current internal values to the user.  For \arg name the
 following values are predefined in \tt simplot.h:
 
@@ -39,11 +39,11 @@ EVENT_FUNCTION |TRUE if the last X-event was caused by a function key
 EVENT_UP       |TRUE if the last X-event was caused by a key or button release
 ENDTAB
 
-EXAMPLES
+HEAD Examples
 ang=plget(ANGLE)
 PAR
 height=plget(HEIGHT)
-SEEEX
+HEAD See also
 \rout plfill
 \rout plfunc
 \rout plsmooth

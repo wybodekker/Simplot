@@ -8,7 +8,7 @@ ARG xorg,yorg        float   mm   position of the origin relative to lower left 
 ARG initial_font     char*   ---    initial font name
 ARG alternate_font   char*   ---    alternate font name
 
-DESCRIPTION
+HEAD Description
 \this
 (re)initializes plot package. It chooses a new plotter driver.
 Currently three drivers are available:
@@ -94,8 +94,8 @@ PAR
 \tt "-*-symbol-medium-r-*-*-10-*-*-*-*-*-*-*"
 PAR
 for the \arg alternate_font
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plpoly
 \rout plshade
 \rout plfill

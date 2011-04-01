@@ -4,11 +4,11 @@ TYPE void
 ARG xeye,yeye,zeye   float   uu   position of the eye
 ARG xfoc,yfoc,zfoc   float   uu   position of the eye's focus
 
-DESCRIPTION
+HEAD Description
 \this set eye-position and focus position in user units.
 
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plblock
 
 $Id$

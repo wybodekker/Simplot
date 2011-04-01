@@ -3,15 +3,15 @@ SHORT eject a page or clear the window
 TYPE void
 ARG --- void --- ---
 
-DESCRIPTION
+HEAD Description
 \this ejects a page (Postscript) or clears the plotting window (X-windows)
 and resumes plotting on a new page or in an empty window.
 All settings are reset to the values they had immediately after calling
 \rout plinit, so if changed the linewidth, the scaling, clipping, character
 height etcetera, you'll have to set those again.
 
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plloop
 
 $Id$

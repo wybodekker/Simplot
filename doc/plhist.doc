@@ -7,15 +7,15 @@ ARG type             int     ---    histogram type: BARS, ENVELOPE or STICKS
 ARG baseline         int     ---    if TRUE, a baseline is drawn
 ARG ybase            float   uu   y-position of the baseline, if any
 
-DESCRIPTION
+HEAD Description
 \this plots a histogram using values in arrays \arg x (position) and \arg y (height).
 \arg x must be in ascending order. If \arg baseline is TRUE a
 baseline is drawn at y=\arg ybase. \arg type determines the histogram type
 and can have one of three predefined values: BARS, ENVELOPE and STICKS. See
 the example for further explanation.
 
-EXAMPLES
+HEAD Examples
 FILE plhist.sim
-GIF plhist
+PNG plhist
 
 $Id$

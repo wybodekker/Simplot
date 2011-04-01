@@ -4,7 +4,7 @@ TYPE void
 ARG xpointer,ypointer float   uu   position of the mouse cursor at the moment of the interrupt
 ARG event_code        int     ---    value of the code that caused the interrupt
 
-DESCRIPTION
+HEAD Description
 \this is the user's interrupt routine.  The standard one, delivered with the
 SIMPLOT-package only shows the position of the mouse cursor, until the
 q-key is hit which then causes the application to exit.  The user should use a
@@ -42,14 +42,14 @@ UL
 \item plget(EVENT_UP) is non-zero if the event was caused by a key of button release
 ENDUL
 
-EXAMPLES
+HEAD Examples
 Here is the simplest example, using the default versions of \rout plevent
 and \rout pldraw, It shows an X window with a 'Quit' button and, with one
 of the mouse buttons pressed, horizontal and vertical hairlines plus the
 FILE plevent.c
 
 See \rout plloop for a more complex example program using several event codes.
-SEEEX
+HEAD See also
 \rout plloop
 
 $Id$

@@ -4,21 +4,21 @@ TYPE void
 ARG x1,y1            float   uu   position of one corner of the clipping rectangle
 ARG x2,y2            float   uu   position of the opposite corneruu
 
-DESCRIPTION
+HEAD Description
 \this sets the clipping rectangle in user units.
 
-EXAMPLES
+HEAD Examples
 The following example draws a rectangle, sets clipping to this rectangle and
 then plots two long strings, one in the center of the rectangle and one
 centered on the bottom line.
 
-SEE ALSO
+HEAD See also 
 \rout plclipm
 \rout plunclip
 
 FILE plclip.sim
-GIF plclip
-SEEEX
+PNG plclip
+HEAD See also
 \rout plpoly
 \rout plreserv
 \rout plloop

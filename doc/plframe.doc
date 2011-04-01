@@ -4,16 +4,16 @@ TYPE void
 ARG dist    float mm distance betweeen the box and the extremes of the plot
 ARG radius  float mm radius of the corners
 
-DESCRIPTION
+HEAD Description
 \this plots a box with rounded corners (radius=\arg radius) at a distance
 of dist mm of what was plotted since either the start of the plot or since the
-last call of \arg plframe with dist<0.  If \arg dist<0, the limits are
+last call of \arg plframe with dist \lt 0.  If \arg dist \lt 0, the limits are
 initialized, but nothing is plotted.
 
-EXAMPLES
+HEAD Examples
 FILE plframe.sim
-GIF plframe
-SEEEX
+PNG plframe
+HEAD See also
 \rout plformat
 \rout plarrow
 \rout plfunc

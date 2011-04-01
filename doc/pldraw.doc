@@ -3,14 +3,14 @@ SHORT is the user's drawing routine
 TYPE void
 ARG ---   void ---   ---
 
-DESCRIPTION
+HEAD Description
 \this is the user's drawing routine.  The standard one, delivered with the
 SIMPLOT-package does nothing at all.  The user should use a
 copy of \arg pldraw and change it to his needs.
 
-EXAMPLES
+HEAD Examples
 See \rout plloop for a more complex example of \rout pldraw.
-SEEEX
+HEAD See also
 \rout plloop
 \rout xyplot
 

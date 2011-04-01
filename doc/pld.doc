@@ -3,17 +3,17 @@ SHORT draw a straight line to a position
 TYPE void
 ARG x,y              float   uu   position to which the line is drawn
 
-DESCRIPTION
+HEAD Description
 \this moves the pen to (\arg x,y) in user units, drawing a straight line. It is equivalent
 to \rout plot(\arg x,y,DOWN).
 
 
-SEE ALSO
+HEAD See also 
 \rout plot, \rout plu
 
-EXAMPLES
+HEAD Examples
 
-SEEEX
+HEAD See also
 \rout plreserv
 \rout plfill
 \rout pldot

@@ -5,12 +5,12 @@ ARG x,y              float*  uu   arrays with datapoint coordinates in user unit
 ARG n                int     -    number of datapoints
 ARG linetype         int     -    line format used for outline (see \rout plot)
 
-DESCRIPTION
+HEAD Description
 \this plots a filled and outlined polygon.
 
 
-EXAMPLES
+HEAD Examples
 FILE plpgon.sim
-GIF plpgon
+PNG plpgon
 
 $Id$

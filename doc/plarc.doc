@@ -7,19 +7,19 @@ ARG angl             float   degr angle of radius to the start relative to x-axi
 ARG arc              float   degr size of the arc
 ARG linestyle        int     ---  see \rout plot
 
-DESCRIPTION
+HEAD Description
 \this
 plots an arc, center position and radius in user units.
 For positive \arg arc, the arc is plotted anti-clockwise.
 If \arg arc is larger than 360 degrees it is truncated to that value.
 
-EXAMPLES
+HEAD Examples
 FILE plarc.sim
-GIF plarc
+PNG plarc
 
-SEE ALSO
+HEAD See also 
 \rout plarcr, \rout plarcm, \rout plarcrm
-SEEEX
+HEAD See also
 \rout simplot program
 \rout plfill
 \rout plarcr

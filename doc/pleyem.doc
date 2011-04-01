@@ -4,7 +4,7 @@ TYPE void
 ARG xeye,yeye,zeye   float   mm   position of the eye
 ARG xfoc,yfoc,zfoc   float   mm   position of the eye's focus
 
-DESCRIPTION
+HEAD Description
 \this set eye-position and focus position in millimeter units.
 
 $Id$

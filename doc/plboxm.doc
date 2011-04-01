@@ -5,13 +5,13 @@ ARG x1,y1            float   mm   position of a corner of the box
 ARG x2,y2            float   mm   position of the opposite corner
 ARG r                float   mm   radius of the rounded corner
 
-DESCRIPTION
+HEAD Description
 \this plots a rectangle with rounded corners, radius \arg r. all units in millimeters.
 
-EXAMPLES
+HEAD Examples
 FILE plbox.sim
-GIF plbox
-SEEEX
+PNG plbox
+HEAD See also
 \rout simplot program
 
 $Id$

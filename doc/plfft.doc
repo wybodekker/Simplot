@@ -5,14 +5,14 @@ ARG x   float*  ---    positions of points to be transformed
 ARG n   int     ---    number of points
 ARG dir int     ---    direction of the transform (0=forward)
 
-DESCRIPTION
+HEAD Description
 \this fourier transforms the data in \arg x.
 \arg n is the number of elements in \arg x.
 For \arg dir=0 the transformation in in forward direction, with
 other values a back transform is applied.
 
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout xyplot
 
 $Id$

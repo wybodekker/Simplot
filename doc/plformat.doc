@@ -5,7 +5,7 @@ ARG leftright        float   text horizontal shift
 ARG updown           float   text vertical shift
 ARG format           char*   ---    any standard C-format
 
-DESCRIPTION
+HEAD Description
 \this  plots formatted data centered at the current position, shifted by
 (\arg leftright,updown ) text unit relative to the center. Text units are the
 length and height of the text. Thus \arg leftright =\arg updown =0,5 places
@@ -27,12 +27,12 @@ DL
 \dt #_(hash_mark) toggles between lower and upper ASCII table
 ENDDL
 
-EXAMPLES
+HEAD Examples
 The following script shows how text can be justified relative to the current
 point:
 
 FILE plformat.sim
-GIF plformat
+PNG plformat
 
 The following example plots symbol tables showing the Ascii
 characters in a given font. Both the normal (lower Ascii) and the shifted
@@ -40,11 +40,11 @@ characters in a given font. Both the normal (lower Ascii) and the shifted
 Helvetica, Symbol, ZapfChancery-MediumItalic and ZapfDingbats.
 
 FILE plformat.c
-GIF H
-GIF S
-GIF ZCMI
-GIF ZD
-SEEEX
+PNG H
+PNG S
+PNG ZCMI
+PNG ZD
+HEAD See also
 \rout plfill
 \rout plclip
 \rout plbox

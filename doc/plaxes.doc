@@ -7,7 +7,7 @@ ARG xlen,ylen        float   mm   lengths of the axes
 ARG xtext,ytext      char*   ---  strings plotted at the right/upper end of the axes
 ARG text             char*   ---  string plotted at the left end of the x-axis
 
-DESCRIPTION
+HEAD Description
 \this plots x- and y-axes and sets scale factors and user origin
 
 The placement of axes and numbers along the axes is governed by global
@@ -32,18 +32,18 @@ X/YGRID |F	|T	|grid lines at plotted through the numbered scale marks of the y/x
 ENDTAB
 
 
-BUGS
+HEAD Bugs
 Plaxes plots in GXcopy mode, even if the user has set another mode.
 
 
-EXAMPLES
+HEAD Examples
 several features: plotting of a single axis by setting xl=0 or
 xleft=xright, plotting of scale ticks and number to the left or to the
 right of the axis, and the usage of YMARK:
 
 FILE plaxes.c
-GIF plaxes
-SEEEX
+PNG plaxes
+HEAD See also
 \rout plpoly
 \rout plarc
 \rout plfont

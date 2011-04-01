@@ -11,7 +11,7 @@ ARG filled           int     ---  if TRUE, the pointer is filled
 ARG perp             int     ---  if TRUE, text in the shaft is perpendicular to it
 ARG text             char*   ---  text in the middle of the shaft
 
-DESCRIPTION
+HEAD Description
 \this plots an arrow, starting at the current position, extending to dx,dy, in mm
 If dptr=0, the current symbol height will be used.
 Filling of the pointer is performed inside the polygon 12341 (see the example below).
