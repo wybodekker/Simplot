@@ -28,7 +28,7 @@ void P_ax(float zmi,
           int zlog,
           char *text,
           int isix) {
-   extern float P_dashplits,P_angle,P_sx,P_sy,P_symhig,P_ppmm,P_xangle,P_xorig, P_yangle;
+   extern float P_angle,P_sx,P_sy,P_symhig,P_ppmm,P_xangle,P_xorig, P_yangle;
    extern float P_red,P_green,P_blue;
    extern int P_precision;
    double z,d,fl,p,q,r,rverse,sk,skd,skip,ssx,zmax,zmin,zmk,strpos;
