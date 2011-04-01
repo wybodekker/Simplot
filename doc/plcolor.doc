@@ -3,7 +3,7 @@ SHORT change color
 TYPE void
 ARG red,green,blue   float --- rgb components (0..1)
 
-DESCRIPTION
+HEAD Description
 \this changes the color for subsequent plotting operations. The parameters
 give the red, green and blue fraction, such that black is represented by 0,0,0
 and white by 1,1,1. For many colors, macros have been predefined, thus
@@ -11,7 +11,7 @@ permitting the replacement of the three parameters with one predefined
 constant. Thus white may also be set with plcolor(White) and black with
 plcolor(Black).
 
-The following table shows the predefined colors; a lightblue background color
+The following table shows the predefined colors; a red printed color
 indicates that 1, 2, 3 or 4 may be appended, where 1 is equivalent to nothing
 appended, and 2, 3 and 4 represent darker colors (100, 93, 80 and 55%
 respectively).
@@ -51,8 +51,8 @@ OldLace               |\b OliveDrab           |\b Orange                |\b Oran
 Violet                |\b Wheat               |WhiteSmoke               |White
 \b Yellow             |YellowGreen            ||
 ENDTAB
-EXAMPLES
-SEEEX
+HEAD Examples
+HEAD See also
 \rout plfill
 \rout plsmooth
 \rout plloop
