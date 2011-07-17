@@ -67,7 +67,7 @@ char *name(char *code) {
 int main(int argc, char *argv[]) {
    char *orient,*font0,*font1;
    FILE *out;
-   time_t t=time((time_t)NULL);
+   time_t t=time(NULL);
    if (argc!=8) {
       fprintf(stderr,"%s: illegal parameter count\n",argv[0]);
       exit(1);
