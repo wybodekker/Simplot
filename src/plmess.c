@@ -16,7 +16,7 @@ void plmess(char *format,...) {
       va_start(ap,format);
       vsprintf(message,format,ap);
       va_end(ap);
-      fprintf(stderr,message);
+      fprintf(stderr,message,0);
    } else {
       plsave();
       plunclip();
@@ -46,7 +46,7 @@ void plmess(char *format,...) {
       }
       plformat(0,-.5,message);
       if (P_print)
-         printf(message);
+         printf(message,0);
       plset(PLOTMODE,(int)P_popi());
       XFlush(P_display);
       plunsave();
