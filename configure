@@ -9,13 +9,12 @@ unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
   exit 1;
 }
 
-$install_directory		= '/local'	; # change this eventually
-$web_directory			= "$ENV{HOME}/public_html/dekkerdocumenten/simplot"; # needs SSI!
-$css_file			= '../dd.css'	; # path to css file, relative to $web_directory
-$dots_per_inch			= 600		; # dots/inch for the printer
-$pixels_per_mm			= 1280/368	; # pixels/mm for the screen
-$printer_default_char_height	= 2		; # default symbol height for printer
-$screen_default_char_height	= 3		; # default symbol height for screen
+$install_directory		= '/local'	    ; # change this eventually
+$web_directory			= "/var/www"        ; # for html docs; needs SSI!
+$dots_per_inch			= 600		    ; # dots/inch for the printer
+$pixels_per_mm			= 1280/368	    ; # pixels/mm for the screen
+$printer_default_char_height	= 2		    ; # default symbol height for printer
+$screen_default_char_height	= 3		    ; # default symbol height for screen
 
 use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
 
@@ -24,8 +23,6 @@ for (qw/gs pnmcrop pdflatex convert/) {
 }
 
 -w $install_directory or die "Fatal: $install_directory not found - please update configure\n";
--w $web_directory or die "Fatal: $web_directory not found - please update configure\n";
--r "$web_directory/$css_file" or warn "Warning: $web_directory/$css_file not found\n";
 
 # this does not work:
 # system("echo '#include <xview/xview.h>' |cpp -E - >& /dev/null") and die "xview development package is not installed\n";
@@ -51,8 +48,7 @@ open(MAKE,">Makefile") or die "Could not open Makefile\n";
 select MAKE;
 print <<EOF
 INSTALLDIR=$install_directory
-WEBDIR=$web_directory
-CSSFILE=$css_file
+WEBDIR=$web_directory/simplot
 PATH=/bin:/usr/bin
 SHELL=/bin/bash
 EOF
@@ -93,12 +89,12 @@ install: all tar
 	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
 	cp -af bin/simpl{ot,ter,tps} bin/xyplot $(INSTALLDIR)/bin; \
 	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot; \
-	rsync -a --exclude='*.pdf' --exclude=CVS doc/{graphics,*.shtml,*.inc} $(WEBDIR)/; \
+	rsync -a --delete --exclude='*.pdf' --exclude=CVS doc/{graphics,*.shtml,*.inc} $(WEBDIR)/; \
 	cp -af simplot-*.tar.gz  doc/manual.pdf $(WEBDIR)/; \
-	ln -sf ${CSSFILE} $(WEBDIR)/simplot.css; \
         mkdir -p $(INSTALLDIR)/simplot/fonts; \
 	cp `find fonts -type f -print` $(INSTALLDIR)/simplot/fonts; \
-        echo '#define SIMPLOTFONTDIR "$(INSTALLDIR)/simplot/fonts"' >$(INSTALLDIR)/include/simpltfn.h
+        echo '#define SIMPLOTFONTDIR "$(INSTALLDIR)/simplot/fonts"' >$(INSTALLDIR)/include/simpltfn.h; \
+	chmod -R a+r ${WEBDIR}
 
 clean:
 	bin/cleanup
