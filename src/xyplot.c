@@ -56,7 +56,6 @@ float x1=HUGE,x2=HUGE;
 int n=0,poldeg=0,conn=FALSE,nwin=0;
 int stickmode=FALSE,grid=FALSE;
 int even=FALSE,odd=FALSE;
-int ifirst,idel;
 int print_coef=FALSE;
 int batch=FALSE;
 int leftdigits = 0;
@@ -151,7 +150,7 @@ void extrema(void) {
 void pldraw(void) {
    extern float xmin_cur,ymin_cur,xmax_cur,ymax_cur,*x,*y;
    extern int n,poldeg,conn;
-   int i,poldeg_now;
+   int i,poldeg_now,ifirst,idel;
    float s,ss,d,xx;
    void (*pl)(float x, float y);
    if (xmin_cur==xmax_cur||ymin_cur==ymax_cur) {
@@ -282,7 +281,7 @@ void plevent(float xpointer,float ypointer,int key) {
    static int hair=0,mark_count=0,residuals=FALSE;
    static float area,xstart;
    int i,j,to_plotter=FALSE;
-   int ifirst,idel;
+   int ifirst=0,idel=0;
    float d;
    long lng;
    FILE *out;
