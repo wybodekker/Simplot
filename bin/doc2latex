@@ -50,7 +50,7 @@ print OUT <<'EOF';
 \newpage
 EOF
 
-$intab=$name=$see=$verbatim=0;
+$intab=$name=$verbatim=0;
 while(<>) {
   next if /\$Id/;
   chomp;
