@@ -90,11 +90,13 @@ install: all tar
 	cp -af bin/simpl{ot,ter,tps} bin/xyplot $(INSTALLDIR)/bin; \
 	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot; \
 	rsync -a --delete --exclude='*.pdf' --exclude=CVS doc/{graphics,*.shtml,*.inc} $(WEBDIR)/; \
-	cp -af simplot-*.tar.gz  doc/manual.pdf $(WEBDIR)/; \
+	cp -af simplot-*.tar.gz doc/simplot.css doc/manual.pdf $(WEBDIR)/; \
         mkdir -p $(INSTALLDIR)/simplot/fonts; \
 	cp `find fonts -type f -print` $(INSTALLDIR)/simplot/fonts; \
         echo '#define SIMPLOTFONTDIR "$(INSTALLDIR)/simplot/fonts"' >$(INSTALLDIR)/include/simpltfn.h; \
-	chmod -R a+r ${WEBDIR}
+	chmod -R a+r ${WEBDIR}; \
+	chmod a+x ${WEBDIR}; \
+	chmod a+x ${WEBDIR}/graphics;
 
 clean:
 	bin/cleanup
