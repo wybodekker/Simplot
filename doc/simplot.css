@@ -4,7 +4,7 @@ body {
   padding : 0;
   margin : 0 auto auto auto;
   text-align : left;
-  font-family : Georgia, "DejaVu Serif", "Bitstream Vera Serif", serif;
+  font-family : "Georgia", "DejaVu Serif", "Bitstream Vera Serif", serif;
 }
 html {
   font-size : 90%;
@@ -195,6 +195,6 @@ table.simplot {
 td.simplot {
   color: #b00;
 }
-<!--
+/*
 $Id$
--->
+*/
