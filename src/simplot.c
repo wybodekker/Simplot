@@ -276,11 +276,12 @@ struct stringfloat var[MAXNUMVAR]= {
 
 float xsize[]={841,594,420,297,210,146,105,74};
 float ysize[]={1189,841,594,420,297,210,146,105};
-FILE *in=(FILE *)NULL,*input,*logfile;
+FILE *in=(FILE *)NULL,*input;
 float *xar,*yar,*zar;
 char **labels;
 string_16 *labels16;
 int narr=0;
+int verbose = 0;
 
 void evaluate(char *s);
 void rs(char *str);
@@ -378,8 +379,7 @@ Nextroutine:                   // read name of routine to be executed:
          goto Nextroutine;
    }
    strncpy(rname,s1,LSTRING);
-   fprintf(logfile,"\n%-8s\t",rname);
-   fflush(logfile);
+   if (verbose) printf("\n%-8s\t",rname);
    i=0;
    while (routine[i].value!=MAXINT) {
       if (!strcmp(rname,routine[i].name)) {
@@ -553,7 +553,7 @@ Execute:
          break;
       case PLend:
          plend();
-         fprintf(logfile,"\n");
+         if (verbose) printf("\n");
          exit(0);
          break;
       case PLeye:
@@ -1030,7 +1030,7 @@ Execute:
 // string may contain white space by enclosing it in ""'s.
 
 void rs( char *str) {
-   extern FILE *input,*logfile;
+   extern FILE *input;
    char *s=str;
    do
       *str=fgetc(input); // get next non -white space character
@@ -1047,7 +1047,7 @@ void rs( char *str) {
    }
    *str=0;
    str=s;
-   fprintf(logfile,"\"%s\"\t",s);
+   if (verbose) printf("\"%s\"\t",s);
 }
 
 // _________rv__________
@@ -1055,7 +1055,7 @@ void rs( char *str) {
 // value may be an expression
 
 void rv(float *v) {
-   extern FILE *input,*logfile;
+   extern FILE *input;
    extern char *prog;
    extern char expression[80];
 
@@ -1072,10 +1072,9 @@ try_again:
       return;
    }
    level1(v);
-   fprintf(logfile,"%g\t",*v);
+   if (verbose) printf("%g\t",*v);
 }
 void evaluate(char *s) {
-   extern FILE *logfile;
    extern char *prog;
    float dummy;
 
@@ -1086,7 +1085,7 @@ void evaluate(char *s) {
       return;
    }
    level1(&dummy);
-   fprintf(logfile,"%g\t",dummy);
+   if (verbose) printf("%g\t",dummy);
 }
 
 // __________ level1 __________
@@ -1358,23 +1357,45 @@ void reserve(int n) {
    }
 }
 
+void help(void) {
+  printf("%s\n","Usage: simplot [options] [input file]\n"
+                "Without input file, commands are expected on stdin\n"
+                "options: -h : print this help\n"
+                "         -v : be verbose\n" );
+  exit(0);
+}
+
 int main(int argn,char *argv[]) {
    extern float P_version;
-   switch(argn) {
-      case 1:
-         in=input=stdin;
-         break;
-      case 2:
-         in=input=fopen(argv[1],"rt");
-         break;
-      default:
-         fprintf(stderr,"simplot needs either no "
-                 "or 1 parameter (input file)\n");
+   int i = 0;
+   int nonopt= 0;
+   in=input=stdin;
+   while (++i < argn) {
+     if (!strcmp(argv[i],"-h")) {
+       help();
+     } else if (!strcmp(argv[i],"-v")) {
+        verbose = 1;
+     } else {
+       if (nonopt++ > 1 ) {
+         fprintf(stderr,"Too many arguments\n");
+         help();
+       } 
+       if (!(in=input=fopen(argv[i],"rt"))) {
+         fprintf(stderr,"File %s could not be opened!\n",argv[i]);
          exit(1);
+       }
+     }
    }
-   logfile=fopen("simplot.log","wt");
-   fprintf(logfile,"Simplot version %.2f\n",P_version);
+   if (verbose) {
+     printf("Simplot version %.2f\n",P_version);
+     if (in == stdin ) { 
+        printf("reading from stdin\n");
+     } else {
+        printf("reading from %s\n",argv[i-1]);
+     }
+   }
    pldraw();
+   if (verbose) printf("\nSimplot finished\n");
    exit(0);
 }
 
