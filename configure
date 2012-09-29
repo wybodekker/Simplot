@@ -1,13 +1,21 @@
 #!/usr/bin/perl -w
 
 unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
-  print "missing openwin libraries\n";
-  print "in Ubuntu 32bit, install packages xviewg and xviewg-dev\n";
-  print "or:\n";
-  print "install the xview .deb or .rpm files (included in the distribution) first,\n";
-  print "add /usr/openwin/lib to your /etc/ld.so.conf,\n";
-  print "and run ldconfig\n";
-  print "in Ubuntu 64bit these packages are broken - found no solution yet\n";
+  print <<EOF
+  missing openwin libraries;
+  in Ubuntu 32bit, install packages xviewg and xviewg-dev.
+  In Ubuntu 64bit these packages are broken - found no solution yet;
+  If you only want to run programs linked to simplot (such as the simplot
+  interpreter) and you have 32-bit versions available, you can run those in
+  a 64-bit Linux. You must then copy the necessary libraries from the
+  32-bit system.
+
+  If you have mounted the 32-bit OS on, for example, /ubu-32:
+
+  $ sudo cp -a /ubu-32/usr/lib/{xview,libolgx}* /usr/lib/
+
+EOF
+
   exit 1;
 }
 
