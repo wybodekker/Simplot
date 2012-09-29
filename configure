@@ -2,11 +2,12 @@
 
 unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
   print "missing openwin libraries\n";
-  print "in Ubuntu, install packages xviewg and xviewg-dev\n";
+  print "in Ubuntu 32bit, install packages xviewg and xviewg-dev\n";
   print "or:\n";
   print "install the xview .deb or .rpm files (included in the distribution) first,\n";
   print "add /usr/openwin/lib to your /etc/ld.so.conf,\n";
   print "and run ldconfig\n";
+  print "in Ubuntu 64bit these packages are broken - found no solution yet\n";
   exit 1;
 }
 
