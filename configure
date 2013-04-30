@@ -1,7 +1,7 @@
 #!/usr/bin/perl -w
 
 unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
-  print <<EOF
+  print <<'EOF'
   missing openwin libraries;
   in Ubuntu 32bit, install packages xviewg and xviewg-dev.
   In Ubuntu 64bit these packages are broken - found no solution yet;
@@ -15,7 +15,7 @@ unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
   $ sudo cp -a /ubu-32/usr/lib/{xview,libolgx}* /usr/lib/
 
 EOF
-
+;
   exit 1;
 }
 
