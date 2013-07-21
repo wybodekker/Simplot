@@ -13,4 +13,3 @@ gs -q -dNOPAUSE \
 # make the pdf for the manual:
 ../bin/epstopdf $1 && mv $base.pdf graphics
 
-# $Id$
