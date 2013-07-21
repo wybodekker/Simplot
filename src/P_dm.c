@@ -11,4 +11,3 @@ void P_dm(float xd,float yd,float zd,float *xm,float *ym,float *zm) {
 }
 
 
-// $Id$

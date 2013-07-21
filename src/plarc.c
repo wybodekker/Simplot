@@ -10,4 +10,3 @@ void plarc( float xcentr,
    P_arc(xcentr,ycentr,radius,angl,arc,plot,ic);
 }
 
-// $Id$

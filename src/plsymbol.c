@@ -9,4 +9,3 @@ void plsymbol(int ascii) {
    plformat(shift,shift,text);
 }
 
-// $Id$

@@ -13,5 +13,3 @@ void plarrowm(float dx,
               char *text) {
    plarrow(dx/plget(XU2M),dy/plget(YU2M),dptr,angs,angl,dubbel,open,filled,perp,text);
 }
-
-// $Id:

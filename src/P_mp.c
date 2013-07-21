@@ -7,4 +7,3 @@ void P_mp(float xx,float yy,float *x,float *y) {
    *y = yy*P_ppmm+P_yoff;
 }
 
-// $Id$

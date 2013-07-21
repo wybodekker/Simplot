@@ -15,4 +15,3 @@ void pleye( float P_xeye,
 }
 
 
-// $Id$

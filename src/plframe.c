@@ -26,4 +26,3 @@ void plframe(float dist,float radius) {
    }
 }
 
-// $Id$

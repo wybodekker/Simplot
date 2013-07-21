@@ -32,4 +32,3 @@ void P_clipbs(void)
    }
 }
 
-// $Id$

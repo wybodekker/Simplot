@@ -246,4 +246,3 @@ void plinit(int drvr,char *file,
    plunclip();
 }
 
-// $Id$

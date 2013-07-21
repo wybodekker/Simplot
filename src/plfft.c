@@ -91,4 +91,3 @@ void plfft(float *data, int n, int isign) {
 }
 // (C) Copr. 1986-92 Numerical Recipes Software 7$!6WD#R24.
 
-// $Id$

@@ -6,4 +6,3 @@ void plhist(float *x,float *y,int n,int type, int baseline,float ybase) {
 }
 
 
-// $Id$

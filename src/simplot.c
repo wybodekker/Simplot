@@ -1399,4 +1399,3 @@ int main(int argn,char *argv[]) {
    exit(0);
 }
 
-// $Id$

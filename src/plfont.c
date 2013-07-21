@@ -30,4 +30,3 @@ void plfont(void) {
    }
 }
 
-// $Id$

@@ -14,4 +14,3 @@ void plxbar(float v1,float v2) {
    P_xbar(-v1,-v2);
 }
 
-// $Id$

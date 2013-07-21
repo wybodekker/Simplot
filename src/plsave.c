@@ -25,4 +25,3 @@ void plsave() {
    P_push(P_ycliplo);
 }
 
-// $Id$

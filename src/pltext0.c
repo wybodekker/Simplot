@@ -6,4 +6,3 @@ void pltext0(char *text) {
 }
 
 
-// $Id$

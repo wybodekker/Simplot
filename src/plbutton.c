@@ -9,4 +9,3 @@ void plbutton(char *label,void (*func)(void)) {
                 NULL);
 }
 
-// $Id$

@@ -19,4 +19,3 @@ void plsort(float *x,float *y,int n) {
 }
 
 
-// $Id$

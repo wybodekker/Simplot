@@ -10,4 +10,3 @@ void plloop() {
    xv_main_loop(P_frame);
 }
 
-// $Id$

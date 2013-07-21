@@ -8,4 +8,3 @@ void P_push(float value) {
    *(P_stackptr++) = value;
 }
 
-// $Id$

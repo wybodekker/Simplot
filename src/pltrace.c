@@ -179,4 +179,3 @@ void pltrace( char *ident,
   } // for (x=
 } // trace
 
-// $Id$

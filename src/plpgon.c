@@ -30,4 +30,3 @@ void plpgon(float *x,
    }
 }
 
-// $Id$

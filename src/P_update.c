@@ -126,4 +126,3 @@ void P_update(void) {
    P_last_style=P_style;
 }
 
-// $Id$

@@ -60,4 +60,3 @@ void plhiss(float *x,
       plot(x[0],yy[3],iccont);
 }
 
-// $Id$

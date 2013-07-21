@@ -47,4 +47,3 @@ L20:
    plclip(xloold,yloold,xhiold,yhiold);
 }
 
-// $Id$

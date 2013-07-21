@@ -5,4 +5,3 @@ char *P_nu2str(float num) {
    return s;
 }
 
-// $Id$

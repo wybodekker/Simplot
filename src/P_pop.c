@@ -8,4 +8,3 @@ float P_pop() {
    return *P_stackptr;
 }
 
-// $Id$

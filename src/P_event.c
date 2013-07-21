@@ -25,4 +25,3 @@ void P_event(Xv_Window window, Event *event) {
    plevent(xevent,yevent,P_key);
 }
 
-// $Id$

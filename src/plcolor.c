@@ -33,4 +33,3 @@ void plcolor(float red, float green, float blue) {
    P_blue=blue; // remember current color
 }
 
-// $Id$

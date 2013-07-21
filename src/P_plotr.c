@@ -7,4 +7,3 @@ void P_plotr(float x,float y,int ic) {
    P_p(P_xpen+x,P_ypen+y,ic);
 }
 
-// $Id$

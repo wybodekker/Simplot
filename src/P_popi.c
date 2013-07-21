@@ -8,4 +8,3 @@ int P_popi() {
    return (int)(*P_stackptr);
 }
 
-// $Id$

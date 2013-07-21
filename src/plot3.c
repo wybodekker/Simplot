@@ -8,4 +8,3 @@ void plot3(float x,float y,float z,int ic) {
 }
 
 
-// $Id$

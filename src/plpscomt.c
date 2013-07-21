@@ -8,4 +8,3 @@ void plpscomt(char *comment) {
    fprintf(P_file,"\n%%%s\n",comment);
 }
 
-// $Id$

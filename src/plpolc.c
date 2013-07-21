@@ -39,4 +39,3 @@ void plpolc(double p[MXPOLDEG+1]) {
    }
 }
 
-// $Id$

@@ -28,4 +28,3 @@ void pleyem(float xey,
 }
 
 
-// $Id$

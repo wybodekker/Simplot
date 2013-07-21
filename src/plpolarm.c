@@ -7,4 +7,3 @@ void plpolarm(float size,float angle,int pen) {
    plotrm(size*cos(angle),size*sin(angle),pen);
 }
 
-// $Id$

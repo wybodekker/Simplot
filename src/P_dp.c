@@ -15,4 +15,3 @@ void P_dp(float xx,float yy,float *x,float *y) {
    *y = xx*P_xsin+yy*P_ysin+P_yoff;
 }
 
-// $Id$

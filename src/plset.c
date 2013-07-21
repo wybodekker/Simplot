@@ -170,4 +170,3 @@ void plset(int name,float value) {
    }
 }
 
-// $Id$

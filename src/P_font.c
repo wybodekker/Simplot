@@ -37,4 +37,3 @@ int P_font(char *fontname, float *widths, float *Xsize) {
    return iso;
 }
 
-// $Id$

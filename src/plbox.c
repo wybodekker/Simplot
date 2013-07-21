@@ -22,4 +22,3 @@ void plbox(float xmin,float ymin, float xmax,float ymax,float r) {
    plarcrm(-r,0,90,DOWN);
 }
 
-// $Id$

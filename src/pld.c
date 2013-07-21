@@ -6,4 +6,3 @@ void pld(float x,float y) {
 }
 
 
-// $Id$

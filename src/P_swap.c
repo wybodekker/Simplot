@@ -7,4 +7,3 @@ void P_swap(float *a, float *b) {
    *b=d;
 }
 
-// $Id$

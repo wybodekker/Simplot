@@ -48,4 +48,3 @@ void plsmooth(float *a,int n,int k) {
    free(c);
 }
 
-// $Id$

@@ -6,4 +6,3 @@ void plotm(float x,float y,int ic) {
    P_p(x*P_ppmm+P_xoff,y*P_ppmm+P_yoff,ic);
 }
 
-// $Id$

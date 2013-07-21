@@ -7,4 +7,3 @@ void plpolar(float size,float angle,int pen) {
    plotr(size*cos(angle),size*sin(angle),pen);
 }
 
-// $Id$

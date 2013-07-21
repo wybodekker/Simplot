@@ -13,4 +13,3 @@ void pldotm(float x,float y,float dia) {
    P_pndia=olddia;
 }
 
-// $Id$

@@ -20,4 +20,3 @@ void plpline3(float *x,float *y,float *z,int n,char *marker,int dash) {
    P_text_transparant=P_popi();
 }
 
-// $Id$

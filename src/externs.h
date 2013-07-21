@@ -148,4 +148,3 @@ int	P_yskip;
 int	P_ysquar;
 char	*P_temp;
 
-// $Id$

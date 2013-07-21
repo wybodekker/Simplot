@@ -11,4 +11,3 @@ void plrotate(float ang) {
 }
 
 
-// $Id$

@@ -6,4 +6,3 @@ void plotrm3(float x,float y,float z,int ic) {
    plotm3(P_xpen3+x,P_ypen3+y,P_zpen3+z,ic);
 }
 
-// $Id$

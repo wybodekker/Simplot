@@ -21,4 +21,3 @@ void plscale3(float xmin,
 }
 
 
-// $Id$

@@ -11,4 +11,3 @@ void plotr(float xx,float yy,int ic) {
 }
 
 
-// $Id$

@@ -173,4 +173,3 @@ nextline:
    return width/P_ppmm;
 }
 
-// $Id$

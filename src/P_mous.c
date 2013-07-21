@@ -40,4 +40,3 @@ void P_mous(void) {
 }
 #endif
 
-// $Id$

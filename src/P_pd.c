@@ -18,4 +18,3 @@ void P_pd(float xx,float yy,float *x,float *y) {
 }
 
 
-// $Id$

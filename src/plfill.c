@@ -11,4 +11,3 @@ void plfill(void) {
    }
 }
 
-// $Id$

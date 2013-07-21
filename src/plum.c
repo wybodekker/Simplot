@@ -6,4 +6,3 @@ void plum(float x,float y) {
 }
 
 
-// $Id$

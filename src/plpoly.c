@@ -17,4 +17,3 @@ void plpoly(float *x,
 }
 
 
-// $Id$

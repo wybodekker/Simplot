@@ -87,4 +87,3 @@ void plarrow(float dx,
    plunsave();
 }
 
-// $Id$

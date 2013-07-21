@@ -12,4 +12,3 @@ void P_err(int errno,char *str) {
    exit(1);
 }
 
-// $Id$

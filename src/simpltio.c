@@ -342,4 +342,3 @@ int isin( char c, char *s) {
    return 0;
 }
 
-// $Id$

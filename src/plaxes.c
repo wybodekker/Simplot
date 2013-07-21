@@ -317,4 +317,3 @@ void plaxes(float xleft,
    P_set();
 }
 
-// $Id$

@@ -6,4 +6,3 @@ void plunclip(void) {
 }
 
 
-// $Id$

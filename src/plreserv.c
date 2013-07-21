@@ -14,4 +14,3 @@ void plreserv(float xrg,float yrg,float yhigh) {
    P_p(P_xoff,P_yoff,UP);
 }
 
-// $Id$

@@ -55,4 +55,3 @@ void plpie(float *v,
    plformat(0,-.5,bottomtext);
 }
 
-// $Id$

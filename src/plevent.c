@@ -20,4 +20,3 @@ void plevent(float x, float y, int key) {
    }
 }
 
-// $Id$

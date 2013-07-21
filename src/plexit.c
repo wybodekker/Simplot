@@ -7,4 +7,3 @@ void plexit(char *s) {
    exit(1);
 }
 
-// $Id$

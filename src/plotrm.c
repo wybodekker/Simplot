@@ -7,4 +7,3 @@ void plotrm(float x,float y,int ic) {
    P_plotr(x*P_ppmm,y*P_ppmm,ic);
 }
 
-// $Id$

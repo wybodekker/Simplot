@@ -9,4 +9,3 @@ void plrectr(float dx,float dy) {
    P_rect(x,y,x+dx,y+dy,P_dp);
 }
 
-// $Id$

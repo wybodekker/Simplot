@@ -51,4 +51,3 @@ float plsize(char *s) {
    return width;
 }
 
-// $Id$

@@ -24,4 +24,3 @@ float plpolv(float x) {
 }
 
 
-// $Id$

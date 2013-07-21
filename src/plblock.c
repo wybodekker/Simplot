@@ -23,4 +23,3 @@ void plblock(float x1,
 }
 
 
-// $Id$

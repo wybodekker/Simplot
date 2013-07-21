@@ -10,4 +10,3 @@ void plfcolor(float red, float green, float blue) {
 }
 
 
-// $Id$

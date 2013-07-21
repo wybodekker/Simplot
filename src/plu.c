@@ -6,4 +6,3 @@ void plu(float x,float y) {
 }
 
 
-// $Id$

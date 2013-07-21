@@ -27,4 +27,3 @@ void plunsave() {
    P_clipbs();
 }
 
-// $Id$

@@ -7,4 +7,3 @@ void pltext(char *s) {
    plpolarm(plsize(s),P_angle,UP);
 }
 
-// $Id$

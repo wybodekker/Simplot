@@ -8,4 +8,3 @@ void P_pushi(int value) {
    *(P_stackptr++) = value;
 }
 
-// $Id$
