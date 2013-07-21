@@ -52,7 +52,6 @@ EOF
 
 $intab=$name=$verbatim=0;
 while(<>) {
-  next if /\$Id/;
   chomp;
   replace() unless $verbatim;
 
@@ -154,7 +153,6 @@ sub verbatim {
   open(FILE,$file) or die "$file not found\n";
   print OUT "\\begin{verbatim}\n";
   while(<FILE>) {
-    next if /\$Id/;
     next if /#!/;
     print OUT;
   }
@@ -179,6 +177,3 @@ sub replace {
   s/([_#\$%&])/\\$1/g;
   s/\^/\\^{}/g;
 }
-
-# $Id$
-
