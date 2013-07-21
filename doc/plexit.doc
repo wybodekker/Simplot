@@ -6,4 +6,3 @@ ARG *message         char*   ---    message to be printed
 HEAD Description
 \this prints the message to standard error and exits the progam
 
-$Id$

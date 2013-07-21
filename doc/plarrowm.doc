@@ -17,4 +17,3 @@ If dptr=0, the current symbol height will be used.
 Filling of the pointer is performed inside the polygon 12341 (see the example below).
 An open pointer misses lines 1--2 and 4--1.
 
-$Id$

@@ -181,4 +181,3 @@ x=890 y=119 plot x y UP plformat 0 0 X plarc x y 8 0 400 DOWN
 x=870 y=119 plot x y UP plformat 0 0 X plrect x-6 y-6 x+6 y+6 
 x=950 y=441 plot x y UP plformat 0 0 X plarc x y 8 0 400 DOWN
 
-# $Id$

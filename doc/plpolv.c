@@ -23,4 +23,3 @@ int main() {
    plpscomt("start plframe");
    exit(0);
 }
-// $Id$

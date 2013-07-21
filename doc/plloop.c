@@ -239,4 +239,3 @@ int main(int argc,char *argv[]) { // without an argument, just make a PostScript
    }
    exit(0);
 }
-// $Id$

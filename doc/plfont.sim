@@ -6,4 +6,3 @@ plu 50 60 plformat 0 0 "@Example for plfont (string started with @@)"
 plu 50 30 plformat 0 0 "Example for plfont @(string without initial @@)"
 plframe 5 3
 
-# $Id$

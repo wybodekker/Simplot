@@ -7,4 +7,3 @@ plset PENDIA .5 plarc 5 5 2  0 270 DOWN
 plset PENDIA .1 plarc 5 5 1 90 270 DOWN
 plframe 5 3
 
-# $Id$

@@ -13,4 +13,3 @@ interpolate on it by hand. The program itself interpolates by using:
 FILE plpolv.c
 PNG plpolv
 
-$Id$

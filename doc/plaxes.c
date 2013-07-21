@@ -30,4 +30,3 @@ int main() {
    plframe(5,5);
    exit(0);
 }
-// $Id$

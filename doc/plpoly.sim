@@ -10,4 +10,3 @@ plclip xmin ymin xmax ymax
 plpoly n 2 xmin xmax DOWN
 plpolc
 
-# $Id$

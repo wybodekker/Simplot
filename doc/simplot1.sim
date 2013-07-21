@@ -6,4 +6,3 @@ n=5 plrdxy n 3 10 22 50 40 20 60 80 80 30
 plpline n X DOWN plframe 5 3
 
 
-# $Id$

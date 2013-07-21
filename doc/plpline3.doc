@@ -14,4 +14,3 @@ characters are normally not suitable for use in label strings. Also,
 asymmetric characters would look like not nicely centered. One should
 therefore use characters like X, O, or characters from the ZapfDingbats font.
 
-$Id$

@@ -16,4 +16,3 @@ If \arg arc is larger than 360 degrees it is truncated to that value.
 HEAD See also 
 \rout plarc, \rout plarcr, \rout plarcrm
 
-$Id$

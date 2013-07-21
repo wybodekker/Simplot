@@ -11,4 +11,3 @@ plot3 0 0 0 UP plot3 50 50 50 DOWN #3D-diagonal through origin
 plot3 0 50 0 DOWN #2D-diagonal in y=50 plane
 plot3 50 0 0 DOWN #2D-diagonal in z=0 plane
 
-# $Id$

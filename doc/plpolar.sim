@@ -14,4 +14,3 @@ plpolarm 10 90 DOWN plpolarm 10 30 DOWN plpolarm 10 -30 DOWN
 plpolarm 10 -90 DOWN plpolarm 10 -150 DOWN plpolarm 10 150 DOWN
 plframe 5 3
 
-# $Id$

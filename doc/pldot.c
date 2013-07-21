@@ -10,4 +10,3 @@ int main() {
    plframe(5,3);
    exit(0);
 }
-// $Id$

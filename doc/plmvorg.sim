@@ -6,4 +6,3 @@ plaxes 100 100 200 200 70 70 "" "" "after plmvorg(110,115)"
 pldot 150 150 2 plmvorgm 10 10 pldot 150 150 2
 plframe 5 3
 
-# $Id$

@@ -8,4 +8,3 @@ ARG n  int     --- number of elements
 HEAD Description
 \this sorts x in ascending (n \gt 1) or descending (n \lt -1) order y is sorted concurrently with x
 
-$Id$

@@ -30,4 +30,3 @@ int main(int argc,char *argv[]) { // without an argument, make a PS file and qui
    plloop();
    exit(0);
 }
-// $Id$
