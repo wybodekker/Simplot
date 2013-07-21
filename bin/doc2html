@@ -79,9 +79,6 @@ while(<IN>) {
   /^ENDVERB/ and do {
     print OUT "</pre>\n";
   },next;
-  /^\$Id: / and do {
-    $cvsversion = "<!-- $_ -->";
-  },next;
 
   print OUT "$_\n";
 }
@@ -90,7 +87,6 @@ print OUT <<EOF
 <!--#config timefmt="%Y-%m-%d %X %Z" -->
 <!--#echo var="LAST_MODIFIED" -->
 <!--#include virtual="blok4.inc" -->
-$cvsversion
 EOF
 ;
 
@@ -108,7 +104,6 @@ sub verbatim {
   print OUT "<pre>\n";
   while(<FILE>) {
     next if /^#!/;
-    next if /\$Id:/;
     replace();
     print OUT;
   }
@@ -133,6 +128,3 @@ sub replace { # this is done on the input lines before anyting else
   s|\\it\s+(\S+)|<i>$1</i>|g;
   s|\\tt\s+(\S+)|<tt>$1</tt>|g;
 }
-
-
-# $Id$
