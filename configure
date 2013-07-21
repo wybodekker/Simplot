@@ -283,4 +283,3 @@ sub executable {
     $needed > 1 and exit 1;
     return undef;
 }
-# $Id$

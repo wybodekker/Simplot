@@ -17,4 +17,3 @@
 	the two numbers after changging from PS to PSL. This is counterintuitive.
 030408:	doc/{plfill,plfunc,plhiss}.c generate wrong eps bounding boxes
 
-$Id$
