@@ -924,4 +924,3 @@ void	plxbar(float v1,float v2);
 void	plybar(float v1,float v2);
 #endif
 
-// $Id$

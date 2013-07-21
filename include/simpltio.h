@@ -36,4 +36,3 @@ struct stringint{string name; int value; };
 
 
 
-// $Id$

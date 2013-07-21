@@ -15,4 +15,3 @@ void P_event(Xv_Window window, Event *event);
 #include <simpltsy.h>
 #endif
 
-// $Id$

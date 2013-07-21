@@ -64,4 +64,3 @@ x/yextlo,x/yexthi: outer limits so far reached on page;
 x/ywinlo, x/ywinhi: coordinates of window borders;
 x/ybase: lower left corner of area reserved by plorig
 
-$Id$
