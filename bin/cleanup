@@ -1,27 +1,15 @@
-#!/usr/bin/perl -w
-use strict;
-use File::Find;
-use File::Path;
+#!/bin/bash
 
-sub wanted {
-  return unless -f;
-  return if /index.shtml/;
-  return if /plbutton.png/;
-  return if /logosimplot.png/;			# 
-  return if /simplot.ico/;			# 
-  return unless (				# remove it if 
-    /(.*).shtml$/ &&				# it is an html file, but
-    -f "$1.doc"					# and there is a corresponding .doc file
-  ) ||						# or also remove it if
-  /\.(bak|aux|auk|dep|log|bak|eps|pdf)$/ ||	# it has one of these extensions or
-  ( -B && ! /\.rpm/ ) ||			# it is a non-rpm binary file
-  /^core$/ ||					# it is named core or
-  /~$/ ||					# it is a ~-suffixed file
-  /Makefile/ ||					# it is named Makefile or
-  /manual/ ||					# it is named *manual* or
-  /simpltfn.h/;					# it is named simpltfn.h
+files=$(find . -type f)
 
-  unlink $_;
-}
-find(\&wanted,'.');
-rmtree('lib')
+for i in ${files[@]}; do 
+   f=${i#./}
+   [[ $f =~ \.(c|h|css|doc|sim|inc|ico)$ ]] && continue
+   [[ $f =~ ^(fonts/|\.hg) ]] && continue
+   [[ $f =~ ^doc/(graphics/plbutton.png|index.shtml|logosimplot.png)$ ]] && continue
+   [[ $(file --brief $i) =~ script,\ ASCII\ text\ executable ]] && continue
+   [[ $f =~ ^(history|bugs|xy|xysmall|README|src/Objects|include/readme|bin/doc2latex) ]] && continue
+   rm -f $f
+done
+rm -f include/simpltfn.h
+rmdir lib
