@@ -22,7 +22,7 @@ ul {
 li {
   margin-left : 0;
   padding-left : 6px;
-  list-style-image : url(graphics/bullet.png);
+  list-style-image : url(./graphics/bullet.png);
 }
 a {
   text-decoration : none;
