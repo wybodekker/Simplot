@@ -10,7 +10,7 @@ print OUT <<EOF;
 <!--#include virtual="blok2.inc" -->
 EOF
 
-$cvsversion=$intab=$name=0;
+$intab=$name=0;
 while(<IN>) {
   chomp;
   replace();
