@@ -4,7 +4,7 @@ TYPE void
 ARG x,y              float   mm   position where the point is drawn
 
 HEAD Description
-\this draws a point (i.e. a zero length line) in the position (\arg x,y) millimeter
+\this draws a point (that is: a zero length line) in the position (\arg x,y) millimeter
 units. Normally, plotting a zero
 length line would not do any actual plotting, but pldot forces the pen down
 on the paper. The size of the point is determined by the current pen diameter,

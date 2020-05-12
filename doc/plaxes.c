@@ -14,13 +14,13 @@ int main() {
       plaxes(0,Fmin,0,Fmax,0,200,"","   #0#Celsius","");
       // plots vertical scale; x-axis not used
       plset(YIN,TRUE);
-      // numbers will be plotted "inside", i.e. right of y-axis
+      // numbers will be plotted "inside", that is: right of y-axis
       plmvorgm(2,0);
       // moves origin 2 mm to the right
       plaxes(0,Cmin,0,Cmax,0,200," ","#0#Fahrenheit   "," ");
       // plots celsius scale 2 mm right of fahrenheit scale
       plset(YIN,FALSE);
-      // resets plotting 'outside' i.e. left of y-axis
+      // resets plotting 'outside' that is: left of y-axis
       plset(YMARK,TRUE);
       // causes plotting of scale marks at each degree
    }

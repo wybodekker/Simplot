@@ -12,7 +12,7 @@ length and height of the text. Thus \arg leftright =\arg updown =0,5 places
 the lower left of the text box at the current position.
 
 \arg format can be any valid C-language format string. As expected,
-the sequence \n inserts a newline, i.e. a new line of
+the sequence \n inserts a newline, that is: a new line of
 text is started below the initial position.
 
 Some symbols: @ ^ _ # \ and % will be

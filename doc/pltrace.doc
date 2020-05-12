@@ -17,7 +17,7 @@ plots a circle with a radius of 5 user units
 and the centre at the origin. But, of course, pltrace is not the most
 efficient method for plotting a circle.
 
-\arg resol is the resolution of the plot in mm, i.e., the curve will be
+\arg resol is the resolution of the plot in mm, that is: the curve will be
 plotted in steps of \arg resol mm long. It can not be set to less than 0.05 mm.
 \arg grid is the line-distance of
 an imaginary grid placed over the plotting area. It is used for searching

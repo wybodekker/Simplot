@@ -24,10 +24,10 @@ Without one of the options -w, -o or -n, an ascii input file is assumed, and
 \this reads the columns that are plotted in an x-y frame. The number of
 columns in an ASCII file depends on the options -1 and -m:
 DL
-\dt (no_options) two columns, with x and y values; a third column, with markers, may be present, but will not be used.
+\dt (no options) two columns, with x and y values; a third column, with markers, may be present, but will not be used.
 \dt -1 one column, with y-values; the corresponding x-values are assumed to be 0, 1, 2, ... etcetera.
 \dt -m three columns: x-value, y-value, and a marker which is plotted instead of a dot.
-\dt -1_-m two columns: y-value and a marker.
+\dt -1 -m two columns: y-value and a marker.
 ENDDL
 A marker may have up to 7 characters. The last one of these characters may be
 given a special significance: If a file .xycolors exists in the current
@@ -107,7 +107,7 @@ TAB lp{127mm}
 \arg Escape             | Clear current number.
 \arg Left               | Move left by half a screen.
 \arg Right              | Move right by half a screen.
-\arg MouseLeftdrag      | Expand. A rectangle dragged with the left mouse button is expanded. Normally one presses the button on the lower left corner and releases it at the upper right corner. Starting and ending in other corners inverts the x- and/or y-axes. Pressing the left button and releasing at in the same position undoes the expansion, i.e. the axes are fitted to the extremes of the data.
+\arg MouseLeftdrag      | Expand. A rectangle dragged with the left mouse button is expanded. Normally one presses the button on the lower left corner and releases it at the upper right corner. Starting and ending in other corners inverts the x- and/or y-axes. Pressing the left button and releasing at in the same position undoes the expansion, that is: the axes are fitted to the extremes of the data.
 \arg MouseMiddleDrag    | Track position and integrate. Dragging the mouse with the middle button pressed shows the current x,y position in the upper left corner, followed by the sum of the y-values of the datapoints that are between the initial position and the current position.
 ENDTAB
 

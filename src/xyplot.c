@@ -52,7 +52,7 @@ float hsym = 3;
 float dx,dy; //origin position
 
 float xmin_cur,ymin_cur,xmax_cur,ymax_cur,xmin,ymin,xmax,ymax,number=0;
-float x1=HUGE,x2=HUGE;
+float x1=MAXFLOAT,x2=MAXFLOAT;
 int n=0,poldeg=0,conn=FALSE,nwin=0;
 int stickmode=FALSE,grid=FALSE;
 int even=FALSE,odd=FALSE;
@@ -854,9 +854,9 @@ next:
    }
    extrema();
    shrink(.1);
-   if (x1!=HUGE)
+   if (x1!=MAXFLOAT)
       xmin_cur=x1;
-   if (x2!=HUGE)
+   if (x2!=MAXFLOAT)
       xmax_cur=x2;
    dx = hsym*4+5;
    dy = hsym*3.6667+5;
