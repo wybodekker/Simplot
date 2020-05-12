@@ -5,7 +5,7 @@ use vars qw($d);
 open(OUT,">manual.tex") or die "could not open $file.html\n";
 print OUT <<'EOF';
 \documentclass[a4page,english,twoside]{article}
-\usepackage{paralist,multicol,fancyhdr,longtable,txfonts,booktabs,colortbl,graphicx,hyperref}
+\usepackage{xspace,paralist,multicol,fancyhdr,longtable,txfonts,booktabs,colortbl,graphicx,hyperref}
 
 \usepackage[
    pdftex,
@@ -66,10 +66,10 @@ while(<>) {
     print OUT "\\newpage\n";
   },next;
   /^$/ and do {
-    #print OUT "<p>\n";
   },next;
   /^NAME/ and do {
     s|^NAME\s+||;
+    print OUT "\\def\\this{\\textbf{$_}\\xspace}\n";
     print OUT "\\newpage\\section[$_]{\\hypertarget{$_}{$_} - ";
     $name=$_;
   },next;
@@ -165,7 +165,6 @@ sub replace {
   s/\\gt /\$>\$ /g;
   s/\\le /\$<=\$ /g;
   s/\\ge /\$>=\$ /g;
-  s/\\this/\\textbf{$name}/g if $name;
   s/\\arg\s+([A-Za-z0-9,]+)/\\textbf{$1}/g;
   s/\\arg( -[A-Za-z0-9])/\\textbf{$1}/;
   s/\\arg( \[0-9.-\])/\\textbf{$1}/;

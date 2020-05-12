@@ -1,71 +1,61 @@
-#!/usr/bin/perl -w
+#!/bin/bash
 
-unless (2 == `/sbin/ldconfig -v 2>/dev/null|egrep '(libolgx|libxview)'|wc -l`) {
-  print <<'EOF'
-  missing openwin libraries;
-  in Ubuntu 32bit, install packages xviewg and xviewg-dev.
-  In Ubuntu 64bit these packages are broken - found no solution yet;
-  If you only want to run programs linked to simplot (such as the simplot
-  interpreter) and you have 32-bit versions available, you can run those in
-  a 64-bit Linux. You must then copy the necessary libraries from the
-  32-bit system.
+Version=0.00
+ Myname="${0##*/}"
 
-  If you have mounted the 32-bit OS on, for example, /ubu-32:
+:<<'DOC'
+= X - Y
+= Synopsis
+X [options]
 
-  $ sudo cp -a /ubu-32/usr/lib/{xview,libolgx}* /usr/lib/
+== Options
+= Description
+DOC
 
+Red='\e[38;5;1m'
+    die() { local i; for i; do echo -e "$Myname: $Red$i"; done 1>&2; exit 1; }
+
+if [[ $(/sbin/ldconfig -v 2>/dev/null|grep -cE '(libolgx|libxview)') -ne 2 ]]; then
+   die 'missing openwin libraries; please install the following packages:
+      - xviewg:     see https://packages.debian.org/en/jessie/xviewg
+      - xviewg-dev: see https://packages.debian.org/en/jessie/xviewg-dev
+   '
+fi
+install_directory='/usr/local'	# change this eventually
+web_directory='/var/www'	# for html docs; needs SSI!
+dots_per_inch=600		# dots/inch for the printer
+hprint=2			# default symbol height for printer
+hscreen=3			# default symbol height for screen
+pixels_per_mm="$(xdpyinfo |sed -n 's/.*dimensions[^0-9]*\([0-9]\+\)x.*(\([0-9]\+\)x.*/\1\/\2/p')"
+				# pixels/mm for the screen
+needed='gs pnmcrop pdflatex convert '
+
+for i in $needed; do
+   command -v "$i" >/dev/null && needed=${needed/$i /}
+done
+[[ -z $needed ]] || die "Missing executables: $needed" 
+
+[[ -d $install_directory ]] || die "$install_directory not found - please update configure"
+
+cat <<-EOF >include/simpltfn.h
+	#define SIMPLOTFONTDIR "$install_directory/simplot/fonts"
+	#define DOTSPERINCH $dots_per_inch. // dots/inch for the printer
+	#define SCREEN_PIXELS_PER_MM $pixels_per_mm // pixels/mm for the screen
+	#define SYMHIG (P_driver==X?$hscreen:$hprint) // symbol height for printer and screen
 EOF
-;
-  exit 1;
-}
 
-$install_directory		= '/local'	    ; # change this eventually
-$web_directory			= "/var/www"        ; # for html docs; needs SSI!
-$dots_per_inch			= 600		    ; # dots/inch for the printer
-$pixels_per_mm			= 1280/368	    ; # pixels/mm for the screen
-$printer_default_char_height	= 2		    ; # default symbol height for printer
-$screen_default_char_height	= 3		    ; # default symbol height for screen
+mkdir -p -m 0755 lib
 
-use File::Spec::Functions qw/devnull catfile tmpdir rootdir path curdir/;
-
-for (qw/gs pnmcrop pdflatex convert/) {
-   executable($_,1) or exit 1;
-}
-
--w $install_directory or die "Fatal: $install_directory not found - please update configure\n";
-
-# this does not work:
-# system("echo '#include <xview/xview.h>' |cpp -E - >& /dev/null") and die "xview development package is not installed\n";
-
-open(OUT,">include/simpltfn.h") or
-   die "could not open include/simpltfn.h for writing: $!\n";
-print OUT <<EOF
-#define SIMPLOTFONTDIR "$install_directory/simplot/fonts"
-#define DOTSPERINCH $dots_per_inch. // dots/inch for the printer
-#define SCREEN_PIXELS_PER_MM $pixels_per_mm // pixels/mm for the screen
-#define SYMHIG (P_driver==X?$screen_default_char_height:$printer_default_char_height) // symbol height for printer and screen
-EOF
-;
-close OUT;
-
-mkdir('lib',0755);
-%handles=(DOT=>'.',DOC=>'doc',SRC=>'src');
-for (keys %handles) {
-  open($_,">$handles{$_}/Makefile") or
-    die "Could not open $handles{$_}/Makefile for output\n";
-}
-open(MAKE,">Makefile") or die "Could not open Makefile\n";
-select MAKE;
-print <<EOF
+{ # following lines redirected to Makefile
+cat <<EOF
 INSTALLDIR=$install_directory
 WEBDIR=$web_directory/simplot
 PATH=/bin:/usr/bin
 SHELL=/bin/bash
+
 EOF
-;
 
-print <<'EOF';
-
+cat <<'EOF'
 all:  lib simplter simpltps simplot xyplot simple manpages
 
 nodoc:  lib simplter simpltps simplot xyplot simple
@@ -99,8 +89,9 @@ install: all tar
 	cp -af include/simpl{ot,tsy}.h $(INSTALLDIR)/include; \
 	cp -af bin/simpl{ot,ter,tps} bin/xyplot $(INSTALLDIR)/bin; \
 	strip $(INSTALLDIR)/bin/simpl{ot,ter,tps} $(INSTALLDIR)/bin/xyplot; \
+	mkdir -p $(WEBDIR); \
 	rsync -a --delete --exclude='*.pdf' --exclude=CVS doc/{graphics,*.shtml,*.inc} $(WEBDIR)/; \
-	cp -af simplot-*.tar.gz doc/simplot.css doc/manual.pdf $(WEBDIR)/; \
+	cp -af simplot-*.tar.gz doc/simplot.css doc/manual.pdf xy $(WEBDIR)/; \
         mkdir -p $(INSTALLDIR)/simplot/fonts; \
 	cp `find fonts -type f -print` $(INSTALLDIR)/simplot/fonts; \
         echo '#define SIMPLOTFONTDIR "$(INSTALLDIR)/simplot/fonts"' >$(INSTALLDIR)/include/simpltfn.h; \
@@ -108,8 +99,23 @@ install: all tar
 	chmod a+x ${WEBDIR}; \
 	chmod a+x ${WEBDIR}/graphics;
 
+uninstall:
+	rm -rf $(INSTALLDIR)/simplot $(WEBDIR)
+	rm $(INSTALLDIR)/lib/libsimplot.a
+	rm $(INSTALLDIR)/include/simpl{ot,tsy}.h
+	rm $(INSTALLDIR)/bin/simpl{ot,ter,tps}
+	rm $(INSTALLDIR)/bin/xyplot
+
 clean:
-	bin/cleanup
+	rm -rf lib
+	find doc/graphics -type f |grep -vE '(button.png|simplot.ico)' | xargs rm -f
+	find doc -name *.c|sed 's/\.c//' | xargs rm -f
+	find doc -name *.shtml -not -name index.shtml | xargs rm -f
+	rm -f src/*.o \
+	   doc/{*.eps,manual.*} \
+	   {.,doc,src}/Makefile \
+	   bin/{simpl{e,ot,tps,ter},xyplot} \
+	   include/simpltfn.h
 
 tar:
 	v=`grep = include/version.h|tr -dc "[0-9.]"`; \
@@ -125,12 +131,11 @@ tar:
 	rm -r simplot-$$v 
 
 EOF
-;
+} > Makefile
 
-open(MAKE,">doc/Makefile") or die "Could not open doc/Makefile\n";
-chdir('doc');
-print "PATH=.:../bin:$ENV{PATH}\n";
-print MAKE <<'EOF';
+{ # following many lines redirected to doc/Makefile
+echo "PATH=.:../bin:$PATH"
+cat <<'EOF'
 export SIMPLOTFONTDIR=../fonts
 export TEXINPUTS=.::
 LIBDIR  = -L../lib -L/usr/openwin/lib -L/usr/X11R6/lib
@@ -155,60 +160,63 @@ LDFLAGS	= $(LIBDIR) $(LIBS)
 manual:	manpages
 	../bin/doc2latex
 
+manpages: \
 EOF
+cd doc || die 'Could not chdir to doc'
+ls -x ./*.doc |expand|sed 's/$/ \\/;s/\.doc/.shtml/g'
 
-print "manpages: \\\n";
-$_=join " ",grep(s|(.*).doc|$1.shtml|,glob("*.doc"));
-write;
+echo
+echo '# dependencies of manpages on program texts and eps-files'
+for i in *.doc; do
+  ( echo "$i:"; grep -E '(^FILE |^PNG)' "$i" ) |
+    sed -E '
+       :a
+       N
+       s/PNG (.*)/graphics\/\1.png/g
+       s/FILE (.*)/\1/g
+       s/\n/ /g
+       ta
+    ' |
+    grep -v ":$"
+done
 
-print "# dependencies of manpages on program texts and eps-files\n";
-for $f (glob "*.doc")
-{ $_=`egrep '(^FILE |^PNG)' "$f"`;
-  s/ +$//gm;
-  s/PNG (.*?)\n/graphics\/$1.png /gm;
-  s/FILE (.*?)\n/$1 /gm;
-  print "$f: $_\n" if ($_);
-}
+echo
+echo '# dependencies of png files'
+for i in *.c; do
+   [[ $i == plformat.c ]] && continue # treated separately below
+   b=${i%.c}
+   file=$(
+      grep plinit "$i" |
+      head -1 |
+      sed 's/[^"]*"\([^"]*\).*/\1/'
+   )
+   if [[ -z $file ]]; then
+      echo "graphics/$b.png: $b; $b > $b.eps; ../bin/p2g $b.eps"
+   else
+      echo "graphics/$file.png: $b; $b; ../bin/p2g $file.eps"
+   fi
+done
+for i in *.sim; do
+   b=${i%.sim}
+   file=$(grep plinit "$i" | awk '{print $3}')
+   echo "graphics/$file.png: $i; $i; ../bin/p2g $file.eps"
+done
+for i in H S ZCMI ZD A AB T; do
+   echo "graphics/$i.png: plformat; plformat; ../bin/p2g $i.eps"
+done
+cat <<EOF
+graphics/xy.png:
+	../bin/xyplot -b -x 'East Longitude' -y Latitude -t 'Dutch cities' ../xy
+	convert -crop 0x0 ../xy.pdf graphics/xy.png
+	mv ../xy.pdf graphics/xy.pdf
+EOF
+} > doc/Makefile
 
-print "\n# dependencies of png files\n";
-for $f (glob "*.c *.sim") {
-  open(IN,$f);
-  while(<IN>) {
-    next unless /plinit/;
-    next if /\[/;		# skip plformat: handled separately
-    chomp;
-    $suffix='';
-    s/.*plinit[ (]//;		# ...plinit PS file yyy...  -> PS file yyy ...
-                                # ...plinit(PS,"file",yyy...-> PS,"file",yyy,...
-    tr/ //d if /,/;		# remove spaces in .c case
-    s/,/ /g;			# PS,"file",yyy,...         -> PS "file" yyy ...
-    s/.*? (\S+?) .*/$1/;	# PS file yyy...            -> file
-                                # PS "file" yyy ...         -> "file"
-    s/"//g;			# "file"                    -> file
-                                # we now have either file or an empty string
-    # if it's empty, it writes the eps data to stdout and we use the name 
-    # of the source, without its extension, for the eps and png files, and we
-    # reroute the eps file:
-    $_ or do { ($_=$f)=~s/\..*//; $suffix=" > $_.eps" };
-    # the executable is the source without any .c extension:
-    ($exec=$f)=~s/\.c//;
-    print "graphics/$_.png: $exec; $exec$suffix; ../bin/p2g $_.eps\n";
-    last;
-  }
-}
-for (qw(H S ZCMI ZD A AB T)) {
-  print "graphics/$_.png: plformat; plformat; ../bin/p2g $_.eps\n";
-}
-print "graphics/xy.png:\n";
-print "\t../bin/xyplot -b -x 'East Longitude' -y Latitude -t 'Dutch cities' ../xy\n";
-print "\tconvert -crop 0x0 ../xy.pdf graphics/xy.png\n";
-print "\tmv ../xy.pdf graphics/xy.pdf\n";
+cd ..
 
-chdir("..");
-
-open(MAKE,">src/Makefile") or die "Could not open src/Makefile\n";
-print "PATH=../bin:$ENV{PATH}\n";
-print <<'EOF';
+{ # following lines redirected to src/Makefile
+echo "PATH=../bin:$PATH"
+cat <<'EOF'
 export SIMPLOTFONTS=..
 LIBDIR  = -L../lib -L/usr/openwin/lib -L/usr/X11R6/lib
 LIBS    = -lsimplot -lxview -lolgx -lX11 -lm
@@ -244,42 +252,7 @@ depend:
 
 # DO NOT DELETE
 EOF
-;
+} > src/Makefile
 
-close MAKE;
-chdir('src');
-warn "Running make depend...\n";
-system("make depend");
-
-format MAKE =
-^<<<<<<<<<<<<< ^<<<<<<<<<<<<< ^<<<<<<<<<<<<< ^<<<<<<<<<<<<< \ ~~
-$_,$_,$_,$_
-
-.
-
-sub executable {
-    # executable return the full path of a named executable if it exists
-    # if it does not, it returns undef, or it dies, depending on the second argument
-    # arguments:
-    # 1. name of an executable
-    # 2. if 1, warn if executable is missing, if 2, make it lethal
-    my ( $ex, $needed ) = @_;
-    $needed||=0;
-    $ex =~ s/\s+.*//;
-    my $root = rootdir;
-    for my $dir (path) {
-        opendir( DT, $dir =~ /^$root/ ? $dir
-                                       : catfile($ENV{PWD},$dir)
-               ) || next;
-        while ( my $e = readdir(DT) ) {
-            next unless $e eq $ex;
-            $e = catfile($dir,$e);
-            next unless -f $e;
-            next unless -x $e;
-            return $e;
-        }
-    }
-    $needed and warn "executable $ex needed but not found\n";
-    $needed > 1 and exit 1;
-    return undef;
-}
+cd src || die 'Could not cd to src'
+make depend
