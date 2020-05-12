@@ -103,6 +103,8 @@ int main(int argc, char *argv[]) {
          OUT("plinit",	"unknown font %s",s)
       case 49:
          OUT("plformat",      "string too large %s",s)
+      case 50:
+         OUT("plinit",        "X11 output currently does not work, due to incompatibility of XView with Xlib%s",s)
       default:
          OUT("simplot",	"unknown error %s",s)
    }

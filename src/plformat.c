@@ -43,7 +43,7 @@ float plformat(float rl,float ud,char *format,...) {
    // (these sequences may occur instead of real newlines after user-input
    // of strings, like in the simplot program)
 
-   while ((int)(newln=strstr(temp,"\\n"))) {
+   while ((long)(newln=strstr(temp,"\\n"))) {
       strcpy(newln,newln+1);
       *newln='\n';
    }
@@ -51,7 +51,7 @@ float plformat(float rl,float ud,char *format,...) {
 
    // find the text height in units of character height:
    h=1;
-   while((int)(s=strchr(s+1,'\n')))
+   while((long)(s=strchr(s+1,'\n')))
       h+=P_lineskip;
 
    s=temp;

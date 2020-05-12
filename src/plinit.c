@@ -188,6 +188,7 @@ void plinit(int drvr,char *file,
 
          break;
       case X:
+	 P_err(50,"xyz");
          P_ppmm = SCREEN_PIXELS_PER_MM;
          P_xsize = xsize*P_ppmm;
          P_ysize = ysize*P_ppmm;
