@@ -138,10 +138,10 @@ echo "PATH=.:../bin:$PATH"
 cat <<'EOF'
 export SIMPLOTFONTDIR=../fonts
 export TEXINPUTS=.::
-LIBDIR  = -L../lib -L/usr/openwin/lib -L/usr/X11R6/lib
+LIBDIR  = -L../lib
 LIBS    = -lsimplot -lxview -lolgx -lX11 -lm
 DBXFLAGS= -g -Wall
-INCLUDES= -I/usr/openwin/include -I../include
+INCLUDES= -I../include
 CFLAGS  = $(DBXFLAGS) $(INCLUDES) -Dlinux
 LDFLAGS	= $(LIBDIR) $(LIBS)
 .SUFFIXES : .c .o .sim .doc .eps .png .shtml
@@ -218,9 +218,9 @@ cd ..
 echo "PATH=../bin:$PATH"
 cat <<'EOF'
 export SIMPLOTFONTS=..
-LIBDIR  = -L../lib -L/usr/openwin/lib -L/usr/X11R6/lib
+LIBDIR  = -L../lib
 LIBS    = -lsimplot -lxview -lolgx -lX11 -lm
-INCLUDE	= -I/usr/openwin/include -I../include
+INCLUDE	= -I../include
 CFLAGS  = -g -Wall $(DBXFLAGS) -Dlinux $(INCLUDE)
 CPPFLAGS  = -g -Dlinux -Wall $(DBXFLAGS) $(INCLUDE)
 LDFLAGS = $(LIBDIR) $(LIBS)
@@ -248,7 +248,7 @@ lib: ../lib/libsimplot.a
 clean:
 	rm -f *.o *~ core *.bak 
 depend:
-	gcc -I ../include -I /usr/openwin/include/ -M *.c >>Makefile
+	gcc -I../include -M *.c >>Makefile
 
 # DO NOT DELETE
 EOF
