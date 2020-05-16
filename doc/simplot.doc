@@ -101,9 +101,9 @@ a|\rout plarc      |xcenter,ycenter,radius,start_angle,arc ,line_style \b
  |\rout plarcm     |xcenter,ycenter,radius,start_angle,arc ,line_style \b
  |                 |plot an arc using user units
  |\rout plarcr     |dxcenter,dycenter,arc ,line_style \b
- |                 |plot an arc relative to the current position, in user uits
+ |                 |plot an arc relative to the current position, in user units
  |\rout plarcrm    |dxcenter,dycenter,arc ,line_style \b
- |                 |plot an arc relative to the current position, in millimeter uits
+ |                 |plot an arc relative to the current position, in millimeter units
  |\rout plarrow    |dx,dy,len_pointer,ang_small,ang_large ,both_ends ,open,filled,perpendicular ,*text \b
  |                 |plot an annotated arrow
  |\rout plaxes     |xleft,ybot,xright,ytop,xlen,ylen ,*xtext,*ytext,*text \b
@@ -213,7 +213,7 @@ p|\rout plpage     |(void)\b
  |\rout plpolf     |*x,*y ,n,kk \b
  |                 |calculate a polynomial
  |\rout plpolv     |x \b
- |                 |evaluate the cureent polynomial in x
+ |                 |evaluate the current polynomial in x
  |\rout plpoly     |*x,*y ,n,kk ,xmin,xmax ,line_style \b
  |                 |calculate and plot a polynomial
 r|\rout plrect     |x1,y1,x2,y2 \b
@@ -225,7 +225,7 @@ r|\rout plrect     |x1,y1,x2,y2 \b
  |\rout plrectrm   |dx,dy \b
  |                 |plot a (filled) relative rectangle in millimeter units
  |\rout pldraw     |(void)\b
- |                 |user-defined routine redawing the canvas in X-applications
+ |                 |user-defined routine redrawing the canvas in X-applications
  |\rout plreserv   |xrg,yrg,yhigh \b
  |                 |move origin for concatenation of sub-plots
  |\rout plrotate   |dx,dy \b

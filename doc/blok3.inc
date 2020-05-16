@@ -11,6 +11,12 @@ alt="Valid CSS!" />
 </a>
 </li>
 <li><a href="../index.shtml" title="home">Home</a></li>
+<li>Downloads
+<ul>
+<li><a href="manual.pdf">Manual (pdf)</a></li>
+<li><a href="simplot-2.50.tar.gz">tar archive</a></li>
+</ul>
+</li>
 <li>Programs
 <ul>
 <li><a href="index.shtml">Overview</a></li>

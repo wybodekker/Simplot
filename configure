@@ -16,7 +16,7 @@ Red='\e[38;5;1m'
     die() { local i; for i; do echo -e "$Myname: $Red$i"; done 1>&2; exit 1; }
 
 if [[ $(/sbin/ldconfig -v 2>/dev/null|grep -cE '(libolgx|libxview)') -ne 2 ]]; then
-   die 'missing openwin libraries; please install the following packages:
+   die 'missing xview libraries; please install the following packages:
       - xviewg:     see https://packages.debian.org/en/jessie/xviewg
       - xviewg-dev: see https://packages.debian.org/en/jessie/xviewg-dev
    '

@@ -29,7 +29,7 @@ UL
 ENDUL
 
 HEAD Limitations
-Some facilities ccan not be used in the interpreter:
+Some facilities can not be used in the interpreter:
 UL
 \item the 's' and '[]' formats may not be used; strings to be plotted must be incorporated in the format-string.
 \item the maximum number of parameters is 11, including the format-string.

@@ -1,7 +1,7 @@
 NAME plframe
 SHORT draw a box around current plot
 TYPE void
-ARG dist    float mm distance betweeen the box and the extremes of the plot
+ARG dist    float mm distance between the box and the extremes of the plot
 ARG radius  float mm radius of the corners
 
 HEAD Description

@@ -2,7 +2,7 @@ NAME plclipm
 SHORT set clipping rectangle in mm
 TYPE void
 ARG x1,y1            float   mm   position of one corner of the clipping rectangle
-ARG x2,y2            float   mm   position of the opposite corneruu
+ARG x2,y2            float   mm   position of the opposite corner
 
 HEAD Description
 \this sets the clipping rectangle in millimeter units.

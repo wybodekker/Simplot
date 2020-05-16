@@ -101,9 +101,9 @@ detail:
 <tr><td></td><td><a href="plarcm.shtml">plarcm</a>&nbsp;</td><td>xcenter,ycenter,radius,start_angle,arc ,line_style </td></tr>
 <tr><td> </td><td></td><td>plot an arc using user units</td></tr>
 <tr><td></td><td><a href="plarcr.shtml">plarcr</a>&nbsp;</td><td>dxcenter,dycenter,arc ,line_style </td></tr>
-<tr><td> </td><td></td><td>plot an arc relative to the current position, in user uits</td></tr>
+<tr><td> </td><td></td><td>plot an arc relative to the current position, in user units</td></tr>
 <tr><td></td><td><a href="plarcrm.shtml">plarcrm</a>&nbsp;</td><td>dxcenter,dycenter,arc ,line_style </td></tr>
-<tr><td> </td><td></td><td>plot an arc relative to the current position, in millimeter uits</td></tr>
+<tr><td> </td><td></td><td>plot an arc relative to the current position, in millimeter units</td></tr>
 <tr><td></td><td><a href="plarrow.shtml">plarrow</a>&nbsp;</td><td>dx,dy,len_pointer,ang_small,ang_large ,both_ends ,open,filled,perpendicular ,*text </td></tr>
 <tr><td> </td><td></td><td>plot an annotated arrow</td></tr>
 <tr><td></td><td><a href="plaxes.shtml">plaxes</a>&nbsp;</td><td>xleft,ybot,xright,ytop,xlen,ylen ,*xtext,*ytext,*text </td></tr>
@@ -213,7 +213,7 @@ detail:
 <tr><td></td><td><a href="plpolf.shtml">plpolf</a>&nbsp;</td><td>*x,*y ,n,kk </td></tr>
 <tr><td> </td><td></td><td>calculate a polynomial</td></tr>
 <tr><td></td><td><a href="plpolv.shtml">plpolv</a>&nbsp;</td><td>x </td></tr>
-<tr><td> </td><td></td><td>evaluate the cureent polynomial in x</td></tr>
+<tr><td> </td><td></td><td>evaluate the current polynomial in x</td></tr>
 <tr><td></td><td><a href="plpoly.shtml">plpoly</a>&nbsp;</td><td>*x,*y ,n,kk ,xmin,xmax ,line_style </td></tr>
 <tr><td> </td><td></td><td>calculate and plot a polynomial</td></tr>
 <tr><td>r</td><td><a href="plrect.shtml">plrect</a>&nbsp;</td><td>x1,y1,x2,y2 </td></tr>
@@ -225,7 +225,7 @@ detail:
 <tr><td></td><td><a href="plrectrm.shtml">plrectrm</a>&nbsp;</td><td>dx,dy </td></tr>
 <tr><td> </td><td></td><td>plot a (filled) relative rectangle in millimeter units</td></tr>
 <tr><td></td><td><a href="pldraw.shtml">pldraw</a>&nbsp;</td><td>(void)</td></tr>
-<tr><td> </td><td></td><td>user-defined routine redawing the canvas in X-applications</td></tr>
+<tr><td> </td><td></td><td>user-defined routine redrawing the canvas in X-applications</td></tr>
 <tr><td></td><td><a href="plreserv.shtml">plreserv</a>&nbsp;</td><td>xrg,yrg,yhigh </td></tr>
 <tr><td> </td><td></td><td>move origin for concatenation of sub-plots</td></tr>
 <tr><td></td><td><a href="plrotate.shtml">plrotate</a>&nbsp;</td><td>dx,dy </td></tr>

@@ -18,7 +18,7 @@ current x-axis.  The distance between the lines is \arg wmesh millimeters.
 
 HEAD Examples
 The following script draws a polygon with \rout plpline and hatches it
-with solid as well as dased lines in two directions.
+with solid as well as dashed lines in two directions.
 FILE plshade.sim
 PNG plshade
 

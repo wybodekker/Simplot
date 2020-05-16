@@ -14,7 +14,7 @@ The user is responsible for delivering the \rout plevent routine. See
 
 If the plotter driver is PostScript (PS or PSL) then plloop is equivalent to
 calling \rout pldraw and \rout plend. The user is responsible for
-supplying the \rout pldraw-routine. This facality has been built in for
+supplying the \rout pldraw-routine. This facility has been built in for
 users who want to temporarily convert an X-windows program into a PostScript
 plotting program without having to make it dynamically switchable .
 

@@ -4,5 +4,5 @@ TYPE void
 ARG *message         char*   ---    message to be printed
 
 HEAD Description
-\this prints the message to standard error and exits the progam
+\this prints the message to standard error and exits the program
 
